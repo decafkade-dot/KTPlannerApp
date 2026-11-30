@@ -303,6 +303,22 @@ select:focus-visible {
   background: #DEF1FF;
   border-color: #A8D7FB;
 }
+/* View / Edit switch (where Dark Mode used to be). The lit half is the mode in use. */
+.mode-toggle {
+  display: inline-flex; align-items: center; height: 34px; padding: 3px; gap: 2px;
+  border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-sm);
+}
+.mode-opt {
+  height: 26px; min-width: 44px; padding: 0 10px; border-radius: 999px; border: 0;
+  background: transparent; color: var(--text-muted); cursor: pointer;
+  font-family: var(--font-display); font-size: 13px; letter-spacing: 0.03em; line-height: 1;
+  transition: background 0.2s, color 0.2s;
+}
+.mode-opt[aria-pressed="true"] { background: var(--pal-purple-strong); color: #3A2F28; }
+.mode-opt:focus-visible { outline: 2px solid var(--pal-blue-strong); outline-offset: 1px; }
+/* A safety net: anything marked edit-only takes no room in View mode. */
+body.view-mode .edit-only { display: none !important; }
 .brain-count {
   position: absolute; right: -3px; top: -3px;
   min-width: 15px; height: 15px; padding: 0 4px;
@@ -2281,7 +2297,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 @media (min-width: 800px) { .book-tab.care-tab .care-tab-icon { width: 36px; height: 36px; } }
 </style>
 </head>
-<body>
+<body class="view-mode">
 <div class="loading-screen" id="loading-screen" aria-hidden="true"><img src="details/app/loading-book.svg" alt=""></div>
 <script>/* Never leave the loading screen up if start-up hits an error. */ setTimeout(() => document.getElementById('loading-screen')?.classList.add('done'), 6000);</script>
 
@@ -2300,6 +2316,10 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
   <button class="top-btn sync-btn" id="btn-force-sync" title="Force sync now" aria-label="Force sync now" onclick="forceSyncAll()">
     <img class="top-btn-sticker" data-icon="save" alt="" aria-hidden="true">
   </button>
+  <div class="mode-toggle" id="mode-toggle" role="group" aria-label="View or edit">
+    <button type="button" class="mode-opt" id="mode-view" aria-pressed="true" onpointerdown="holdPendingEdit()" onclick="setAppMode('view')">View</button>
+    <button type="button" class="mode-opt" id="mode-edit" aria-pressed="false" onpointerdown="holdPendingEdit()" onclick="setAppMode('edit')">Edit</button>
+  </div>
   <button class="top-btn" id="btn-settings" title="Settings" onclick="openSettings()">
     <img class="top-btn-sticker" data-icon="gears" alt="" aria-hidden="true">
   </button>
@@ -4174,7 +4194,7 @@ function brainDumpItemsHtml(items) {
     <div class="brain-dump-text">${esc(item.text)}</div>
     ${item.createdAt ? `<div class="entry-stamp">${esc(formatStamp(item.createdAt))}</div>` : ''}
     <div class="brain-dump-actions">
-      <button class="cat-btn" onclick="organizeBrainDumpItem('${item.id}','personal')">To-do</button>
+      ${editOnly(`<button class="cat-btn" onclick="organizeBrainDumpItem('${item.id}','personal')">To-do</button>`)}
       <button class="cat-btn" onclick="organizeBrainDumpItem('${item.id}','sticky')">Sticky</button>
       <button class="tx-del" style="opacity:0.65;" onclick="deleteBrainDumpItem('${item.id}')" title="Delete" aria-label="Delete thought">&times;</button>
     </div>
@@ -4198,6 +4218,7 @@ function organizeBrainDumpItem(id, target) {
   const items = getBrainDumpItems();
   const item = items.find(x => x.id === id);
   if (!item) return;
+  if (target === 'personal' && !isEditMode()) { editModeNeeded(); return; }
   if (target === 'personal') {
     const todos = getTodos();
     todos.push({ id: 'td' + Date.now(), title: item.text, urgency: 'medium', notes: '', done: false });
@@ -4394,6 +4415,101 @@ function formatStamp(iso) {
 function ring(done, total) {
   const c = 2 * Math.PI * 18, offset = c * (1 - (total > 0 ? done/total : 0));
   return `<div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 44 44"><circle class="ring-bg" cx="22" cy="22" r="18"/><circle class="ring-fill" cx="22" cy="22" r="18" stroke-dasharray="${c}" stroke-dashoffset="${offset}" transform="rotate(-90 22 22)"/></svg><div class="ring-text"><span class="ring-count">${done}</span> / ${total}</div></div>`;
+}
+
+/* ═══════════════════════ VIEW / EDIT MODE ═══════════════════════
+   The app opens in View mode every time: read, check things off, complete
+   or skip a reminder, mark a bill paid. Edit mode shows the add forms and
+   the controls that rename, change, reschedule or delete. The mode lives in
+   memory only (never saved, never synced) and stays put between pages.
+   Notes and Settings work the same in both modes. */
+let appEditMode = false;
+function isEditMode() { return appEditMode; }
+/* Markup that only exists in Edit mode (nothing is left behind in View). */
+function editOnly(html) { return appEditMode ? html : ''; }
+
+/* Sheets that add or change things. Leaving Edit closes them unsaved. */
+const EDIT_SHEET_IDS = ['income-add-modal', 'bill-edit-modal', 'random-expense-modal', 'deposit-modal', 'event-modal',
+  'shift-modal', 'syllabus-modal', 'due-soon-modal', 'chores-modal', 'reschedule-modal'];
+
+function updateModeToggle() {
+  document.getElementById('mode-view')?.setAttribute('aria-pressed', String(!appEditMode));
+  document.getElementById('mode-edit')?.setAttribute('aria-pressed', String(appEditMode));
+}
+
+/* Pressing the switch while a field is being typed in: drop that field's
+   save-on-blur, so switching never saves a half-entered value. Notes (the
+   Notes page, a day's notes, the weekly journal) still save as usual. */
+function holdPendingEdit() {
+  const el = document.activeElement;
+  if (!el || !/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return;
+  if (el.closest('#page-notes, #settings-panel, #brain-dump-modal, #sticky-modal') || el.matches('.day-notes-text, #weekly-journal')) return;
+  el.onblur = null;
+  el.onchange = null;
+  el.oninput = null;
+}
+
+function setAppMode(mode) {
+  const edit = mode === 'edit';
+  if (edit === appEditMode) { updateModeToggle(); return; }
+  appEditMode = edit;
+  document.body.classList.toggle('view-mode', !edit);
+  document.body.classList.toggle('edit-mode', edit);
+  updateModeToggle();
+  if (!edit) {
+    EDIT_SHEET_IDS.forEach(id => document.getElementById(id)?.classList.remove('open'));
+    closeCleaningPicker();
+    routineEditing.morning = false;
+    routineEditing.evening = false;
+    [...careEditing].forEach(listId => { if (!careListInNotes(listId)) careEditing.delete(listId); });
+  }
+  renderActivePage();
+  const day = document.getElementById('day-modal');
+  if (day?.classList.contains('open') && day.dataset.dateKey) renderDayModal(day.dataset.dateKey);
+  if (isHardDayOpen()) renderHardDay();
+  if (isDopamineOpen()) renderDopamine();
+  renderBrainDumpModal();
+}
+
+/* Everything that adds, renames, changes, reschedules or deletes. In View
+   mode these do nothing (their buttons aren't drawn either), so no shortcut
+   or leftover button can create anything. Check-offs, Done/Skip, paid and
+   received ticks are not on this list. */
+const EDIT_ONLY_ACTIONS = [
+  // To-dos, plans and the calendar
+  'addTodoForDate', 'deleteTodoForDate', 'openEventModal', 'saveEvent', 'deleteEventEdit',
+  'openShiftImportModal', 'saveBulkShifts', 'openSchoolTimeModal', 'openSyllabusImportModal', 'saveSyllabusImport',
+  'openChoresModal', 'openReschedule', 'applyReschedule',
+  // Routines, school and chores
+  'setRoutineEditing', 'addRoutineStep', 'removeRoutineStep', 'updateRoutineStep', 'updateRoutineStart', 'resetRoutineSetup',
+  'addSchoolTask', 'finishAcademicClass', 'openDueSoonEdit', 'saveDueSoonEdit', 'deleteDueSoonItem',
+  'addCleaningTask', 'unassignCleaningTaskFromUI', 'openCleaningAssignPicker', 'pickCleaningDay',
+  // Money
+  'openBillEditModal', 'saveBillEdit', 'deleteBillEdit', 'setBillCard', 'onBillToCardDragStart', 'onBillToCardDrop',
+  'openIncomeAddModal', 'saveIncomeAdd', 'updateIncomeSource', 'removeIncomeSource',
+  'openRandomExpenseModal', 'saveRandomExpense', 'deleteRandomExpense',
+  'openDepositModal', 'saveDeposit', 'deleteDeposit', 'submitDepositAmount',
+  'submitPaycheckAmount', 'clearPaycheckAmountOverride', 'submitPaycheckBillAmt', 'submitPaycheckExtra', 'removePaycheckExtra',
+  'unassignBillOcc', 'pickPaycheckForBill', 'movePaycheckRow',
+  'submitCardPayment', 'toggleCardPaymentSkip', 'submitCheckingBalance', 'submitCreditCardField',
+  'addCreditEstimate', 'updateCreditEstimate', 'removeCreditEstimate', 'setCreditEstimateFreq', 'toggleCreditSkip',
+  // Hard Day people and message
+  'addHardDayPerson', 'updateHardDayPerson', 'removeHardDayPerson', 'saveHardDayMessage',
+];
+function editModeNeeded() {
+  if (typeof showCareToast === 'function') showCareToast('Switch to Edit to change this.', 1800);
+}
+function guardEditOnlyActions() {
+  EDIT_ONLY_ACTIONS.forEach(name => {
+    const fn = window[name];
+    if (typeof fn !== 'function' || fn.editOnly) return;
+    const guarded = function (...args) {
+      if (!appEditMode) { editModeNeeded(); return undefined; }
+      return fn.apply(this, args);
+    };
+    guarded.editOnly = true;
+    window[name] = guarded;
+  });
 }
 
 /* ═══════════════════════ TAB SWITCH ═══════════════════════ */
@@ -5011,8 +5127,11 @@ function renderHome() {
     html += buildHomeHomework(dk);
     html += buildHomeFreeTimes(dk);
     html += mode === 'morning' ? buildHomeMorning(dk) : mode === 'day' ? buildHomeDay(dk) : buildHomeEvening(dk);
-    html += buildHomeAddTodo(dk);
-    html += buildHomeAddExpense();
+    html += buildHomeBillsToCheck(dk);
+    if (isEditMode()) {
+      html += buildHomeAddTodo(dk);
+      html += buildHomeAddExpense();
+    }
     html += buildHomeRest(mode, dk);
   }
   document.getElementById('page-home').innerHTML = html;
@@ -5278,6 +5397,40 @@ function buildHomeEvening(dk) {
   return html;
 }
 
+/* ── Bills to check ──
+   Bills due today or in the last two weeks that aren't marked paid on Money
+   (older ones are still on Money's month view).
+   Ticking one here marks it paid there (works in View mode too). Budget
+   lines (Variable) and card payments, which live on the paychecks, stay
+   off. Nothing to check: no card at all. */
+const HOME_BILL_LOOKBACK_DAYS = 14;
+function billsToCheckRows(dk = todayKey()) {
+  const today = dateFromKey(dk);
+  const rows = [];
+  for (let i = HOME_BILL_LOOKBACK_DAYS; i >= 0; i--) {
+    const date = addDays(today, -i);
+    BILLS.filter(b => b.category !== 'Variable' && !billIsCardPayment(b) && billOccursOnDate(b, date)).forEach(b => {
+      if (!isBillPaidOn(b.key, date)) rows.push({ b, date });
+    });
+  }
+  return rows;
+}
+function buildHomeBillsToCheck(dk) {
+  BILLS = getBillsList();
+  const rows = billsToCheckRows(dk);
+  if (!rows.length) return '';
+  const total = rows.reduce((sum, r) => sum + Number(r.b.amount || 0), 0);
+  const list = rows.map(({ b, date }) => todoRowHtml({
+    title: b.name, done: false,
+    meta: `${localDateKey(date) === dk ? 'Due today' : `Due ${formatShortDate(date)}`} · ${formatMoney(Number(b.amount || 0))}`,
+    toggle: `toggleBill('${attr(b.key)}','${localDateKey(date)}',true);renderActivePage()`,
+  })).join('');
+  return `<div class="card theme-card home-bills-card">
+    <div class="card-title-row"><div class="card-title">Bills to check</div><span class="due-list-left">${formatMoney(total)}</span></div>
+    ${list}
+  </div>`;
+}
+
 /* The To do card's add box on its own. */
 function buildHomeAddTodo(dk) {
   return `<div class="card theme-card"><div class="card-title-row"><div class="card-title">Add a to-do</div></div>
@@ -5372,7 +5525,7 @@ function buildDueListCard(weekStart) {
 function renderCalendar() {
   let html = themePageHeader('Calendar', 'One day at a time.', ['calendarTab']);
   html += homeSection('week', 'This week', '', buildScheduleSection(), 'calendarTab');
-  html += buildCalendarActions();
+  if (isEditMode()) html += buildCalendarActions();
   html += buildMonthCalendar();
   html += buildDueListCard(getScheduleWeekStart());
   document.getElementById('page-calendar').innerHTML = html;
@@ -5459,7 +5612,7 @@ function buildTodayTodoBody(dateKey) {
   const mine = getTodosForDate(dateKey).map(t => ({
     title: t.title, done: !!t.done,
     toggle: `toggleTodoForDate('${attr(dateKey)}','${attr(t.id)}');renderActivePage()`,
-    remove: `deleteTodoForDate('${attr(dateKey)}','${attr(t.id)}');renderActivePage()`,
+    remove: isEditMode() ? `deleteTodoForDate('${attr(dateKey)}','${attr(t.id)}');renderActivePage()` : '',
   }));
   const all = groups.flatMap(g => g.rows).concat(mine);
   const done = all.filter(r => r.done).length;
@@ -5471,15 +5624,15 @@ function buildTodayTodoBody(dateKey) {
       ${g.rows.map(todoRowHtml).join('')}
     </div>`;
   });
-  html += `<div class="todo-group" style="--group-color:${TODO_GROUPS.mine.color}">
+  if (mine.length || isEditMode()) html += `<div class="todo-group" style="--group-color:${TODO_GROUPS.mine.color}">
       <div class="todo-group-label">${esc(TODO_GROUPS.mine.label)}</div>
       ${mine.map(todoRowHtml).join('')}
-      <form class="day-todo-add" onsubmit="event.preventDefault();const i=this.querySelector('input');addTodoForDate('${attr(dateKey)}',i.value);i.value='';renderActivePage()">
+      ${editOnly(`<form class="day-todo-add" onsubmit="event.preventDefault();const i=this.querySelector('input');addTodoForDate('${attr(dateKey)}',i.value);i.value='';renderActivePage()">
         <input type="text" placeholder="Add a to-do…" maxlength="140" autocomplete="off" aria-label="Add a to-do" />
         <button type="submit" aria-label="Add to-do">+</button>
-      </form>
-    </div>
-  </div>`;
+      </form>`)}
+    </div>`;
+  html += `</div>`;
   return { html, done, total: all.length };
 }
 
@@ -5514,7 +5667,7 @@ function buildTodayTimeList(dateKey) {
   if (focusIdx === -1 && now > -1) focusIdx = timed.findIndex(b => span(b).start > now);
 
   let html = `<div class="card theme-card today-times">
-    <div class="card-title-row"><div class="card-title">What to do when</div><button class="today-add-btn" type="button" onclick="openEventModal('${dateKey}')">+ Add</button></div>`;
+    <div class="card-title-row"><div class="card-title">What to do when</div>${editOnly(`<button class="today-add-btn" type="button" onclick="openEventModal('${dateKey}')">+ Add</button>`)}</div>`;
   if (anyTime.length) {
     html += `<div class="time-row anytime">
       <div class="time-row-time">Any time</div>
@@ -5598,10 +5751,10 @@ function timeRowDetails(b, dateKey) {
       ${kind ? `<div class="time-row-sub">${esc(kind)}${b.recurring ? ' · repeats weekly' : ''}</div>` : ''}
       ${dueText ? `<div class="time-row-sub">${esc(dueText)}</div>` : ''}
       ${assignment && !assignment.done ? btn('Finished it', `toggleDueSoonDone(${jsArg(assignment.id)})`) : ''}
-      ${btn('Edit', `openEventModal('${dateKey}', ${jsArg(b.id)})`)}`;
+      ${editOnly(btn('Edit', `openEventModal('${dateKey}', ${jsArg(b.id)})`))}`;
   } else {
     const kind = { appointment: 'Appointment', personal: 'Personal' }[b.type] || 'Plan';
-    body = `<div class="time-row-sub">${esc(kind)}${b.recurring ? ' · repeats weekly' : ''}</div>${btn('Edit', `openEventModal('${dateKey}', ${jsArg(b.id)})`)}`;
+    body = `<div class="time-row-sub">${esc(kind)}${b.recurring ? ' · repeats weekly' : ''}</div>${editOnly(btn('Edit', `openEventModal('${dateKey}', ${jsArg(b.id)})`))}`;
   }
   return `<div class="time-row-sub">${when}</div>${body}`;
 }
@@ -5970,9 +6123,9 @@ function buildScheduleSection() {
   }
   html += `</div>`;
 
-  html += `<div class="week-action-row">
+  html += editOnly(`<div class="week-action-row">
     <button class="add-btn week-action-btn" onclick="openEventModal('${todayK}')">+ Add Event</button>
-  </div>`;
+  </div>`);
 
   html += `</div>`;
   return html;
@@ -5983,7 +6136,7 @@ function weekItemHtml(b, dateKey) {
   const time = b.allDay
     ? `<span class="wg-time wg-allday">all day</span>`
     : `<span class="wg-time">${formatTime(b.time)}${hasEnd ? `<small>${formatTime(b.end)}</small>` : ''}</span>`;
-  const open = b.source === 'event' ? `openEventModal('${dateKey}','${attr(b.id)}')` : `openDayModal('${dateKey}')`;
+  const open = b.source === 'event' && isEditMode() ? `openEventModal('${dateKey}','${attr(b.id)}')` : `openDayModal('${dateKey}')`;
   const detail = b.detail ? `<span class="wg-detail">${esc(b.detail)}</span>` : '';
   return `<div class="wg-item" style="--block-color:${evColor(b.type)}">
     <button class="wg-item-main" type="button" onclick="${open}">
@@ -6202,7 +6355,7 @@ function buildTimelineHtml(dateKey, allowEdit = true) {
   if (cluster.length) finishCluster();
 
   placed.forEach(b => {
-    const canEdit = allowEdit && b.editable !== false;
+    const canEdit = allowEdit && isEditMode() && b.editable !== false;
     const top = Math.max(0, (b.start - windowStart) * pxPerMinute);
     const height = Math.max(MIN_BLOCK_PX, b.duration * pxPerMinute);
     const compact = height < 44 ? ' compact' : height < 64 ? ' mid' : '';
@@ -6320,10 +6473,10 @@ function renderDayModal(dateKey) {
     </div>
   </div>
   ${buildDayMoneyHtml(dateKey)}
-  <div class="day-modal-actions">
+  ${editOnly(`<div class="day-modal-actions">
     <button class="add-btn" onclick="openReschedule()" style="border-style:solid;margin:0;">Reschedule</button>
     <button class="modal-submit" onclick="closeDayModal();openEventModal('${dateKey}')">Add Event</button>
-  </div>`;
+  </div>`)}`;
 }
 
 /* TO DO panel: what's due that day, chores put on the day, and freeform
@@ -6338,14 +6491,14 @@ function buildDayTodoListHtml(dateKey) {
       <button class="day-todo-check" type="button" onclick="toggleCleaningTask('${attr(c.cleaningTaskId)}');refreshDayModalIfOpen()">${checkSvg()}</button>
       ${cleaningIcon({ id: c.cleaningTaskId, title: c.title }, 'small')}
       <span class="day-todo-text">${esc(c.title)}</span>
-      <button class="day-todo-x" type="button" title="Unassign from this day" onclick="unassignCleaningTaskFromUI('${attr(c.cleaningTaskId)}','${attr(c.date)}');refreshDayModalIfOpen()">&times;</button>
+      ${editOnly(`<button class="day-todo-x" type="button" title="Unassign from this day" onclick="unassignCleaningTaskFromUI('${attr(c.cleaningTaskId)}','${attr(c.date)}');refreshDayModalIfOpen()">&times;</button>`)}
     </div>`;
   });
   todos.forEach(t => {
     body += `<div class="day-todo-row ${t.done?'checked':''}">
       <button class="day-todo-check" type="button" onclick="toggleTodoForDate('${attr(dateKey)}','${attr(t.id)}');refreshDayModalIfOpen()">${checkSvg()}</button>
       <span class="day-todo-text">${esc(t.title)}</span>
-      <button class="day-todo-x" type="button" title="Delete" onclick="deleteTodoForDate('${attr(dateKey)}','${attr(t.id)}');refreshDayModalIfOpen()">&times;</button>
+      ${editOnly(`<button class="day-todo-x" type="button" title="Delete" onclick="deleteTodoForDate('${attr(dateKey)}','${attr(t.id)}');refreshDayModalIfOpen()">&times;</button>`)}
     </div>`;
   });
   if (!due.length && !cleaning.length && !todos.length) {
@@ -6355,10 +6508,10 @@ function buildDayTodoListHtml(dateKey) {
     <div class="day-panel-title">TO DO</div>
     <div class="day-panel-body">
       ${body}
-      <form class="day-todo-add" onsubmit="event.preventDefault();const i=this.querySelector('input');addTodoForDate('${attr(dateKey)}',i.value);i.value='';refreshDayModalIfOpen()">
+      ${editOnly(`<form class="day-todo-add" onsubmit="event.preventDefault();const i=this.querySelector('input');addTodoForDate('${attr(dateKey)}',i.value);i.value='';refreshDayModalIfOpen()">
         <input type="text" placeholder="Add a to-do…" maxlength="140" autocomplete="off" />
         <button type="submit" aria-label="Add to-do">+</button>
-      </form>
+      </form>`)}
     </div>
   </div>`;
 }
@@ -6726,14 +6879,14 @@ function renderRoutines() {
   let html = themePageHeader('Routines', 'Just do the next thing.', ['routinesTab']);
 
   html += buildCollapseSection('morning', 'Morning Routine', morningRoutineSub(mDone, morningItems.length, morningBlock), routineOpenState.morning,
-    (routineEditing.morning ? buildRoutineEditor('morning') :
+    (routineEditing.morning && isEditMode() ? buildRoutineEditor('morning') :
     `<div class="edit-hint routine-auto-hint">Set for 6:00–8:00 AM every day, for now.</div>` +
     ring(mDone, morningItems.length) + buildRoutineChecklist('morning', morningItems, morn, morningBlock) + routineEditButton('morning')),
     'morning'
   );
 
   html += buildCollapseSection('evening', 'Evening Routine', eveningRoutineSub(eDone, EVENING_ITEMS.length, eveningBlock), routineOpenState.evening,
-    (routineEditing.evening ? buildRoutineEditor('evening') :
+    (routineEditing.evening && isEditMode() ? buildRoutineEditor('evening') :
     `<div class="edit-hint routine-auto-hint">Starts at ${formatTime(minutesToClock(EVENING_ROUTINE_START))}, or once a plan running over it ends, if there's still time before sleep.</div>` +
     ring(eDone, EVENING_ITEMS.length) + buildRoutineChecklist('evening', EVENING_ITEMS, eve, eveningBlock) + routineEditButton('evening')),
     'moon'
@@ -6754,6 +6907,7 @@ function renderRoutines() {
 /* ── Editing a routine: start time, and each step's name, minutes and note ── */
 const routineEditing = { morning: false, evening: false };
 function routineEditButton(type) {
+  if (!isEditMode()) return '';
   return `<button class="add-btn routine-edit-btn" type="button" onclick="setRoutineEditing('${type}', true)">${type === 'morning' ? 'Edit steps' : 'Edit steps &amp; time'}</button>`;
 }
 function setRoutineEditing(type, on) {
@@ -6860,7 +7014,9 @@ function buildSchoolContent() {
     const blocks = academicBlocksForAssignment(assignment, events).filter(b => (b.date || '') >= todayKey());
     const id = assignment.id || '';
     const links = blocks.length
-      ? blocks.slice(0, 4).map(b => `<button class="due-soon-link" type="button" title="Change this block" onclick="openEventModal('${attr(b.date)}','${attr(b.id || '')}')">${esc(academicBlockLinkLabel(b))}</button>`).join('') + (blocks.length > 4 ? `<span class="due-soon-muted">+${blocks.length - 4} more</span>` : '')
+      ? blocks.slice(0, 4).map(b => isEditMode()
+        ? `<button class="due-soon-link" type="button" title="Change this block" onclick="openEventModal('${attr(b.date)}','${attr(b.id || '')}')">${esc(academicBlockLinkLabel(b))}</button>`
+        : `<span class="due-soon-link">${esc(academicBlockLinkLabel(b))}</span>`).join('') + (blocks.length > 4 ? `<span class="due-soon-muted">+${blocks.length - 4} more</span>` : '')
       : '';
     return `<div class="due-soon-row ${assignment.done ? 'checked' : ''}">
       <button class="check-box due-soon-check" type="button" onclick="toggleDueSoonDone(${jsArg(id)})" aria-label="${assignment.done ? 'Mark not done' : 'Mark done'}">${checkSvg()}</button>
@@ -6873,7 +7029,7 @@ function buildSchoolContent() {
         <div class="due-soon-date">Due ${formatShortDate(due)}</div>
         ${links ? `<div class="due-soon-links">${links}</div>` : ''}
       </div>
-      ${pencilBtn('Edit school task', `openDueSoonEdit(${jsArg(id)})`, 'inline-edit-btn due-soon-edit')}
+      ${editOnly(pencilBtn('Edit school task', `openDueSoonEdit(${jsArg(id)})`, 'inline-edit-btn due-soon-edit'))}
     </div>`;
   };
 
@@ -6883,15 +7039,16 @@ function buildSchoolContent() {
     ${enrolled.map(c => {
       const left = open.filter(a => normalizeAcademicClassName(a.className) === c).length;
       return `<div class="school-class-row"><div><div class="school-class-name">${esc(c)}</div><div class="due-soon-date">${left ? `${left} open` : 'All caught up'}</div></div>
-        <button class="add-btn school-class-end" type="button" onclick="finishAcademicClass(${jsArg(c)})">Class is over</button></div>`;
+        ${editOnly(`<button class="add-btn school-class-end" type="button" onclick="finishAcademicClass(${jsArg(c)})">Class is over</button>`)}</div>`;
     }).join('')}
   </div>` : '';
   html += open.length
     ? `<div class="due-soon-list school-list">${open.map(row).join('')}</div>`
-    : `<div class="day-panel-empty">No open assignments. Add one below or import a syllabus.</div>`;
+    : `<div class="day-panel-empty">${isEditMode() ? 'No open assignments. Add one below or import a syllabus.' : 'No open assignments.'}</div>`;
   if (done.length) {
     html += `<details class="school-done"><summary>Recently done (${done.length})</summary><div class="due-soon-list">${done.map(row).join('')}</div></details>`;
   }
+  if (!isEditMode()) return html + `<div class="edit-hint" style="margin:6px 0 0;">Each week's due list is on the Calendar page.</div>`;
   html += `<div class="edit-hint" style="margin:6px 0 10px;">Each week's due list is on the Calendar page. To set time aside for one, tap School there.</div>
     <form class="school-add" onsubmit="event.preventDefault();addSchoolTask(this)">
       <div class="school-add-title">Add a school or internship task</div>
@@ -6996,7 +7153,7 @@ function buildCleaningBlock(tasks, week) {
   Object.keys(assignments).filter(dk => currentMondayKey(dateFromKey(dk)) === thisWeek).forEach(dk => {
     (assignments[dk] || []).forEach(a => { dateToDay[a.taskId] = dk; });
   });
-  let html = `<div class="edit-hint" style="margin-bottom:8px;">${weeklyRangeLabel()} · tap + day (or Chores on the Calendar page) to put it on that day's to-do list.</div>`;
+  let html = `<div class="edit-hint" style="margin-bottom:8px;">${weeklyRangeLabel()}${isEditMode() ? " · tap + day (or Chores on the Calendar page) to put it on that day's to-do list." : ''}</div>`;
   tasks.forEach(task => {
     const done = !!week.done[task.id];
     const assignedKey = dateToDay[task.id];
@@ -7005,8 +7162,10 @@ function buildCleaningBlock(tasks, week) {
       const d = dateFromKey(assignedKey);
       const dayShort = DAY_NAMES[d.getDay()].slice(0,3);
       const dateLabel = `${dayShort} ${d.getMonth()+1}/${d.getDate()}`;
-      badge = `<button class="cleaning-day-badge" type="button" title="Tap to unassign" aria-label="Unassign from ${esc(dateLabel)}" onclick="event.stopPropagation();unassignCleaningTaskFromUI('${attr(task.id)}','${attr(assignedKey)}')">${esc(dateLabel)} ✕</button>`;
-    } else {
+      badge = isEditMode()
+        ? `<button class="cleaning-day-badge" type="button" title="Tap to unassign" aria-label="Unassign from ${esc(dateLabel)}" onclick="event.stopPropagation();unassignCleaningTaskFromUI('${attr(task.id)}','${attr(assignedKey)}')">${esc(dateLabel)} ✕</button>`
+        : `<span class="cleaning-day-badge">${esc(dateLabel)}</span>`;
+    } else if (isEditMode()) {
       badge = `<button class="cleaning-assign-btn" type="button" title="Assign to a day" aria-label="Assign to a day" onclick="event.stopPropagation();openCleaningAssignPicker('${attr(task.id)}')">+ day</button>`;
     }
     html += `<div class="check-item cleaning-task-row ${done?'checked':''}" onclick="toggleCleaningTask('${attr(task.id)}')">
@@ -7017,10 +7176,10 @@ function buildCleaningBlock(tasks, week) {
     </div>`;
   });
 
-  html += `<div class="cleaning-add-row">
+  html += editOnly(`<div class="cleaning-add-row">
     <input type="text" class="text-input" id="cleaning-task-input" placeholder="Add a cleaning task..." onkeydown="if(event.key==='Enter')addCleaningTask()">
     <button class="modal-submit" type="button" onclick="addCleaningTask()">Add</button>
-  </div>`;
+  </div>`);
   return html;
 }
 
@@ -7740,7 +7899,7 @@ function depositRowHtml(d) {
     </div>
     <div class="bill-edit-right">
       <div class="bill-edit-amt">${formatMoney(Number(d.amount || 0))}</div>
-      <button class="bill-edit-btn" onclick="openDepositModal('${id}')" title="Edit deposit">&#9998;</button>
+      ${editOnly(`<button class="bill-edit-btn" onclick="openDepositModal('${id}')" title="Edit deposit">&#9998;</button>`)}
     </div>
   </div>`;
 }
@@ -8026,6 +8185,7 @@ function toggleCardPaymentSkip(paycheckId, card, skip) {
 }
 
 function cardPayAmtInput(paycheckId, card, c) {
+  if (!isEditMode()) return `<div class="paycheck-row-amt-display">${formatMoney(Number(c.amount || 0))}</div>`;
   return `<label class="paycheck-row-amt-edit" title="${attr(card)} payment from this paycheck">
     <span class="paycheck-row-amt-currency">$</span>
     <input type="number" step="0.01" min="0" inputmode="decimal" class="paycheck-row-amt-input"
@@ -8071,7 +8231,7 @@ function cardPaymentRowHtml(p, card) {
       ${cardPayAmtInput(p.id, card, c)}
     </div>
     <div class="card-cap ${over ? 'over' : ''}">${chargeList}</div>
-    ${c.amount > 0 ? `<div class="paycheck-row-tools">
+    ${c.amount > 0 && isEditMode() ? `<div class="paycheck-row-tools">
       <button type="button" class="paycheck-tool-btn ${c.skip ? 'on' : ''}" aria-pressed="${c.skip}" title="Not sending this one: leave it out of the math"
         onclick="toggleCardPaymentSkip(${pid},${cardArg},${!c.skip})">Skip</button>
     </div>` : ''}
@@ -8178,7 +8338,9 @@ function renderMoneyCredit() {
 
     html += `<div class="card theme-card credit-card">
       <div class="card-title-row"><div class="card-title credit-card-title">${cardIconSvg(card, 'card-icon lg')}${esc(card)}</div></div>
-      <div class="credit-settings">
+      <div class="credit-settings">${!isEditMode() ? `
+        <div class="credit-field"><span>Credit limit</span><span class="paycheck-row-amt-display">${formatMoney(Number(s.limit))}</span></div>
+        <div class="credit-field"><span>Owed${s.asOf ? ' as of ' + esc(shortDate(dateFromKey(s.asOf))) : ' today'}</span><span class="paycheck-row-amt-display">${formatMoney(Number(s.owed))}</span></div>` : `
         <label class="credit-field"><span>Credit limit</span>
           <span class="paycheck-row-amt-edit"><span class="paycheck-row-amt-currency">$</span>
             <input type="number" step="0.01" min="0" inputmode="decimal" class="paycheck-row-amt-input" value="${Number(s.limit).toFixed(2)}"
@@ -8188,9 +8350,9 @@ function renderMoneyCredit() {
           <span class="paycheck-row-amt-edit"><span class="paycheck-row-amt-currency">$</span>
             <input type="number" step="0.01" min="0" inputmode="decimal" class="paycheck-row-amt-input" value="${Number(s.owed).toFixed(2)}"
               onfocus="this.select()" onblur="submitCreditCardField('${attr(card)}','owed',this.value,${Number(s.owed)})" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}"></span>
-        </label>
+        </label>`}
       </div>
-      ${s.asOf ? '' : `<div class="credit-hint">Enter what you owe on ${esc(card)} today so the numbers below start from the real balance.</div>`}
+      ${s.asOf || !isEditMode() ? '' : `<div class="credit-hint">Enter what you owe on ${esc(card)} today so the numbers below start from the real balance.</div>`}
       <div class="paycheck-card-totals">
         <div><span>${from > billMonth ? 'Open now' : 'Open ' + esc(shortDate(billMonth))}</span><strong class="${availClass(monthOpen)}">${formatMoney(monthOpen)}</strong></div>
         <div><span>Lowest${low.date ? ' · ' + esc(shortDate(low.date)) : ''}</span><strong class="${availClass(low.available)}">${formatMoney(low.available)}</strong></div>
@@ -8208,7 +8370,7 @@ function renderMoneyCredit() {
         <div class="credit-row-info">
           <div class="credit-row-name">${esc(r.name)}</div>
           <div class="credit-row-kind">${kind}</div>
-          ${r.counts ? `<button type="button" class="paycheck-tool-btn credit-skip-btn ${r.skipped ? 'on' : ''}" aria-pressed="${!!r.skipped}"
+          ${r.counts && isEditMode() ? `<button type="button" class="paycheck-tool-btn credit-skip-btn ${r.skipped ? 'on' : ''}" aria-pressed="${!!r.skipped}"
             title="${r.skipped ? 'Count this again' : 'Not happening as planned: leave it out of the math'}" onclick="${r.skip}">Skip</button>` : ''}
         </div>
         <div class="credit-row-right">
@@ -8225,6 +8387,16 @@ function renderMoneyCredit() {
   html += `<div class="card theme-card credit-card">
     <div class="card-title-row"><div class="card-title">Regular card spending</div></div>
     <div class="credit-hint" style="margin-top:0;">Estimates for spending that isn't a bill. Each one repeats weekly, every 2 weeks or monthly from its start date.</div>`;
+  if (!isEditMode()) {
+    html += estimates.length ? estimates.map(e => `<div class="credit-row">
+        <div class="credit-row-info">
+          <div class="credit-row-name">${esc(e.name || 'Estimate')}</div>
+          <div class="credit-row-kind">${esc(e.card || '')} · ${esc(creditEstimateFreq(e).label)}${e.start ? ` · from ${esc(shortDate(dateFromKey(e.start)))}` : ''}</div>
+        </div>
+        <div class="credit-row-right"><div class="credit-row-amt">${formatMoney(Number(e.amount || 0))}</div></div>
+      </div>`).join('') : `<div class="credit-empty">No estimates yet.</div>`;
+    return html + `</div>`;
+  }
   estimates.forEach(e => {
     const freq = creditEstimateFreq(e);
     html += `<div class="credit-est-row">
@@ -8368,7 +8540,7 @@ function renderMoneyBills() {
     catBills.forEach(b => {
       // Subscriptions and Variable bills can be dragged onto a card (Discover / Capital One)
       // section further down. Other categories are informational only from here.
-      const draggableToCard = cat === 'Subscriptions' || cat === 'Variable';
+      const draggableToCard = isEditMode() && (cat === 'Subscriptions' || cat === 'Variable');
       const dragAttrs = draggableToCard
         ? ` draggable="true" ondragstart="onBillToCardDragStart(event,'${attr(b.key)}')" ondragend="onBillToCardDragEnd(event)"`
         : '';
@@ -8381,7 +8553,7 @@ function renderMoneyBills() {
           </div>
           <div class="bill-edit-right">
             <div class="bill-edit-amt">${formatMoney(b.amount)}</div>
-            <button class="bill-edit-btn" onclick="openBillEditModal('${b.key}')" title="Edit bill">&#9998;</button>
+            ${editOnly(`<button class="bill-edit-btn" onclick="openBillEditModal('${b.key}')" title="Edit bill">&#9998;</button>`)}
           </div>
         </div>`;
       } else billEntries(b).forEach(({ date, index }) => {
@@ -8402,18 +8574,16 @@ function renderMoneyBills() {
           </div>
           <div class="bill-edit-right">
             <div class="bill-edit-amt" style="${isPaid ? 'opacity:0.5;' : ''}">${formatMoney(b.amount)}</div>
-            <button class="bill-edit-btn" onclick="openBillEditModal('${b.key}')" title="Edit bill">&#9998;</button>
+            ${editOnly(`<button class="bill-edit-btn" onclick="openBillEditModal('${b.key}')" title="Edit bill">&#9998;</button>`)}
           </div>
         </div>`;
       });
     });
 
-    html += isCardCat
-      ? `<button class="add-btn" style="margin-top:8px;" onclick="moneySubTab='paychecks';renderMoney()">Set card payments on the Paychecks tab</button>
-      </div>
-    </div>`
-      : `<button class="add-btn" style="margin-top:8px;" onclick="openBillEditModal(null,'${cat}')">+ Add Bill</button>
-      </div>
+    if (isEditMode()) html += isCardCat
+      ? `<button class="add-btn" style="margin-top:8px;" onclick="moneySubTab='paychecks';renderMoney()">Set card payments on the Paychecks tab</button>`
+      : `<button class="add-btn" style="margin-top:8px;" onclick="openBillEditModal(null,'${cat}')">+ Add Bill</button>`;
+    html += `</div>
     </div>`;
   });
 
@@ -8440,7 +8610,7 @@ function renderMoneyBills() {
       </div>
       <div class="bill-cat-body">`;
     if (!cardBills.length) {
-      html += `<div class="bill-card-empty">Drag a subscription or variable expense here to assign it to ${esc(card.label)}.</div>`;
+      html += `<div class="bill-card-empty">${isEditMode() ? `Drag a subscription or variable expense here to assign it to ${esc(card.label)}.` : `No bills on ${esc(card.label)}.`}</div>`;
     }
     cardBills.forEach(b => {
       const freqTag = b.frequency === 'biweekly' ? `<span class="bill-freq-tag">Biweekly</span>` : '';
@@ -8452,7 +8622,7 @@ function renderMoneyBills() {
         </div>
         <div class="bill-edit-right">
           <div class="bill-edit-amt">${formatMoney(b.amount)}</div>
-          <button class="bill-card-remove" onclick="setBillCard('${attr(b.key)}','')" title="Remove from ${esc(card.label)}">&times;</button>
+          ${editOnly(`<button class="bill-card-remove" onclick="setBillCard('${attr(b.key)}','')" title="Remove from ${esc(card.label)}">&times;</button>`)}
         </div>
       </div>`;
     });
@@ -8483,7 +8653,7 @@ function buildRandomExpensesSection(billMonth) {
       ${chevron}
     </div>
     <div class="bill-cat-body">${body}
-      <button class="add-btn" style="margin-top:8px;" onclick="openRandomExpenseModal(null,'${defaultDate}')">+ Add random expense</button>
+      ${editOnly(`<button class="add-btn" style="margin-top:8px;" onclick="openRandomExpenseModal(null,'${defaultDate}')">+ Add random expense</button>`)}
     </div>
   </div>`;
 }
@@ -8503,7 +8673,7 @@ function randomExpenseRowHtml(e) {
     </div>
     <div class="bill-edit-right">
       <div class="bill-edit-amt" style="${e.paid ? 'opacity:0.5;' : ''}">${formatMoney(Number(e.amount || 0))}</div>
-      <button class="bill-edit-btn" onclick="openRandomExpenseModal('${id}')" title="Edit expense">&#9998;</button>
+      ${editOnly(`<button class="bill-edit-btn" onclick="openRandomExpenseModal('${id}')" title="Edit expense">&#9998;</button>`)}
     </div>
   </div>`;
 }
@@ -8699,14 +8869,14 @@ function buildCheckingBalance(billMonth, proj) {
   return `<div class="checking-balance">
     <div class="checking-balance-row">
       <label class="checking-balance-field"><span>In checking</span>
-        <span class="paycheck-row-amt-edit"><span class="paycheck-row-amt-currency">$</span>
+        ${!isEditMode() ? `<span class="paycheck-row-amt-display">${bal ? formatMoney(Number(bal.amount)) : '—'}</span>` : `<span class="paycheck-row-amt-edit"><span class="paycheck-row-amt-currency">$</span>
           <input type="number" step="0.01" inputmode="decimal" class="paycheck-row-amt-input checking-balance-input" aria-label="What's in checking now"
             value="${bal ? Number(bal.amount).toFixed(2) : ''}" placeholder="0.00"
             oninput="this.dataset.typed='1'" onfocus="this.select()"
             onblur="submitCheckingBalance(this.value,this.dataset.typed==='1')"
-            onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}"></span>
+            onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}"></span>`}
       </label>
-      <div class="checking-balance-asof">${bal ? `as of ${esc(asOf)}` : 'Type it in from your bank'}</div>
+      <div class="checking-balance-asof">${bal ? `as of ${esc(asOf)}` : isEditMode() ? 'Type it in from your bank' : 'Not entered yet'}</div>
     </div>
     ${proj ? `<div class="checking-ledger">
       <div><span>Should be in checking now</span><strong class="${proj.now < 0 ? 'over' : ''}">${formatMoney(proj.now)}</strong></div>
@@ -8715,7 +8885,7 @@ function buildCheckingBalance(billMonth, proj) {
       ${proj.depositsComing >= 0.005 ? `<div><span>Deposits still coming</span><strong>+${formatMoney(proj.depositsComing)}</strong></div>` : ''}
       <div><span>Still to pay${through}</span><strong>${formatMoney(-proj.toPay)}</strong></div>
       <div class="ledger-total ${proj.left < 0 ? 'over' : ''}"><span>Left at end of ${esc(monthName)}</span><strong>${formatMoney(proj.left)}</strong></div>
-    </div>` : `<div class="credit-hint">Type what's in checking now to see what should be left at the end of ${esc(monthName)}.</div>`}
+    </div>` : editOnly(`<div class="credit-hint">Type what's in checking now to see what should be left at the end of ${esc(monthName)}.</div>`)}
   </div>`;
 }
 
@@ -8948,9 +9118,9 @@ function renderMoneyPaychecks() {
 
   if (!paychecks.length) {
     html += `<div class="card theme-card" style="text-align:center;padding:24px;">${themeIcon('money', 'theme-corner')}
-      <div style="font-size:15px;color:var(--text-muted);margin-bottom:12px;">No paychecks for this month yet.</div>
-      <button class="modal-submit" onclick="moneySubTab='income';renderMoney()">Add Income Source</button>
-      <button class="add-btn" style="margin:10px 0 0;" onclick="openDepositModal(null,'${randomExpenseDefaultDate(monthDate)}')">+ Add a one-off deposit</button>
+      <div style="font-size:15px;color:var(--text-muted);${isEditMode() ? 'margin-bottom:12px;' : ''}">No paychecks for this month yet.</div>
+      ${editOnly(`<button class="modal-submit" onclick="moneySubTab='income';renderMoney()">Add Income Source</button>
+      <button class="add-btn" style="margin:10px 0 0;" onclick="openDepositModal(null,'${randomExpenseDefaultDate(monthDate)}')">+ Add a one-off deposit</button>`)}
     </div>`;
     return html;
   }
@@ -8992,7 +9162,7 @@ function renderMoneyPaychecks() {
         <div class="paycheck-instance-controls">
           ${p.deposit ? `<div class="paycheck-amount-row">
             <div class="field-label">Deposit amount</div>
-            <div class="paycheck-amount-inputs">
+            <div class="paycheck-amount-inputs">${!isEditMode() ? `<div class="paycheck-row-amt-display">${formatMoney(paycheckAmt)}</div>` : `
               <label class="paycheck-row-amt-edit" title="Change the deposit's amount">
                 <span class="paycheck-row-amt-currency">$</span>
                 <input type="number" step="0.01" min="0" inputmode="decimal"
@@ -9003,14 +9173,14 @@ function renderMoneyPaychecks() {
                   onblur="submitDepositAmount('${attr(p.depositId)}',this.value,${Number(paycheckAmt)})"
                   onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}">
               </label>
-              <button type="button" class="paycheck-tool-btn" onclick="openDepositModal('${attr(p.depositId)}')" title="Rename, move or delete this deposit">Edit</button>
+              <button type="button" class="paycheck-tool-btn" onclick="openDepositModal('${attr(p.depositId)}')" title="Rename, move or delete this deposit">Edit</button>`}
             </div>
           </div>
           <button type="button" class="paycheck-received-btn ${isReceived ? 'on' : ''}"
             onclick="toggleDepositReceived('${attr(p.depositId)}',${!isReceived})">${isReceived ? '✓ Received' : 'Mark received'}</button>` : `
           <div class="paycheck-amount-row">
             <div class="field-label">Amount for this payday${instance.amountOverride !== null ? ' <span class="paycheck-edited-badge">edited</span>' : ''}</div>
-            <div class="paycheck-amount-inputs">
+            <div class="paycheck-amount-inputs">${!isEditMode() ? `<div class="paycheck-row-amt-display">${formatMoney(paycheckAmt)}</div>` : `
               <label class="paycheck-row-amt-edit${instance.amountOverride !== null ? ' is-override' : ''}" title="Set the amount for this payday only (clear to reset to base ${formatMoney(Number(p.amount || 0))})">
                 <span class="paycheck-row-amt-currency">$</span>
                 <input type="number" step="0.01" min="0" inputmode="decimal"
@@ -9023,7 +9193,7 @@ function renderMoneyPaychecks() {
               </label>
               ${instance.amountOverride !== null
                 ? `<button type="button" class="paycheck-tool-btn" onclick="clearPaycheckAmountOverride('${attr(p.id)}')" title="Reset to ${formatMoney(Number(p.amount || 0))}">Reset</button>`
-                : ''}
+                : ''}`}
             </div>
           </div>
           <button type="button" class="paycheck-received-btn ${isReceived ? 'on' : ''}"
@@ -9034,7 +9204,7 @@ function renderMoneyPaychecks() {
         <div class="paycheck-bill-list">`;
 
     if (!assigned.length && !otherExtras.length) {
-      html += `<div class="paycheck-bill-empty">Long-press an expense from the Unassigned list to drag it here, or use "+ Add other expense" below.</div>`;
+      html += `<div class="paycheck-bill-empty">${isEditMode() ? 'Long-press an expense from the Unassigned list to drag it here, or use "+ Add other expense" below.' : 'No bills on this paycheck.'}</div>`;
     }
 
     // Assigned bills
@@ -9053,7 +9223,7 @@ function renderMoneyPaychecks() {
       const freqSuffix = b.frequency === 'biweekly' ? ' · biweekly' : '';
       const isCC = b.category === 'Credit Card Payments';
       const hasAmtOverride = ov.amount !== undefined;
-      const amtCell = isCC
+      const amtCell = isCC && isEditMode()
         ? `<label class="paycheck-row-amt-edit${hasAmtOverride ? ' is-override' : ''}" title="Edit amount for this paycheck only (clear to reset)">
              <span class="paycheck-row-amt-currency">$</span>
              <input type="number" step="0.01" min="0" inputmode="decimal"
@@ -9076,14 +9246,14 @@ function renderMoneyPaychecks() {
           </div>
           ${amtCell}
         </div>
-        <div class="paycheck-row-tools">
+        ${editOnly(`<div class="paycheck-row-tools">
           <button type="button" class="paycheck-tool-btn ${ov.reschedule?'on':''}" title="Highlight to reschedule"
             onclick="overrideBillOnPaycheck('${attr(p.id)}','${attr(b.key)}',{reschedule:${!ov.reschedule}});renderMoney()">Reschedule</button>
           <button type="button" class="paycheck-tool-btn ${ov.skip?'on':''}" title="Skip on this paycheck's math"
             onclick="overrideBillOnPaycheck('${attr(p.id)}','${attr(b.key)}',{skip:${!ov.skip}});renderMoney()">Skip</button>
           <button type="button" class="paycheck-tool-btn danger-soft" title="Send back to Unassigned"
             onclick="unassignBillOcc('${attr(o.occId)}');renderMoney()">Unassign</button>
-        </div>
+        </div>`)}
       </div>`;
     });
 
@@ -9106,24 +9276,24 @@ function renderMoneyPaychecks() {
           </div>
           <div class="paycheck-row-amt-display">${formatMoney(Number(extra.amount || 0))}</div>
         </div>
-        <div class="paycheck-row-tools">
+        ${editOnly(`<div class="paycheck-row-tools">
           <button type="button" class="paycheck-tool-btn ${extra.reschedule?'on':''}"
             onclick="updatePaycheckExtra('${attr(p.id)}','${attr(extra.id)}',{reschedule:${!extra.reschedule}});renderMoney()">Reschedule</button>
           <button type="button" class="paycheck-tool-btn ${extra.skip?'on':''}"
             onclick="updatePaycheckExtra('${attr(p.id)}','${attr(extra.id)}',{skip:${!extra.skip}});renderMoney()">Skip</button>
           <button type="button" class="paycheck-tool-btn danger-soft" title="Delete"
             onclick="removePaycheckExtra('${attr(p.id)}','${attr(extra.id)}');renderMoney()">Delete</button>
-        </div>
+        </div>`)}
       </div>`;
     });
 
     html += `</div>`;
     // + Add "Other" one-off expense
-    html += `<div class="paycheck-add-extra">
+    html += editOnly(`<div class="paycheck-add-extra">
       <input type="text" class="text-input compact" id="ext-name-${attr(p.id)}" placeholder="e.g. Birthday gift">
       <input type="number" class="text-input compact" id="ext-amt-${attr(p.id)}" step="0.01" inputmode="decimal" placeholder="$0">
       <button type="button" class="add-btn" style="margin:0;" onclick="submitPaycheckExtra('${attr(p.id)}')">+ Add other</button>
-    </div>`;
+    </div>`);
 
     // Card payments, apart from the bills
     html += `<div class="paycheck-section-label">Card payments</div>
@@ -9140,27 +9310,27 @@ function renderMoneyPaychecks() {
     html += `</div></div>`;
   });
   html += `</div>`;
-  html += `<button class="add-btn" onclick="openDepositModal(null,'${randomExpenseDefaultDate(monthDate)}')">+ Add a one-off deposit</button>`;
+  html += editOnly(`<button class="add-btn" onclick="openDepositModal(null,'${randomExpenseDefaultDate(monthDate)}')">+ Add a one-off deposit</button>`);
 
   // Unassigned pool — everything starts here and stays here until dragged.
   if (unassigned.length) {
     const total = unassigned.reduce((s, o) => s + Number(o.bill?.amount || 0), 0);
     html += `<div class="card theme-card paycheck-pool">${themeIcon('bill', 'theme-corner')}
       <div class="card-title-row"><div class="card-title">Unassigned</div><div class="paycheck-pool-total">${formatMoney(total)}</div></div>
-      <div class="paycheck-pool-hint">Long-press to drag onto a paycheck. Assignments stay put until you move them again.</div>
+      <div class="paycheck-pool-hint">${isEditMode() ? 'Long-press to drag onto a paycheck. Assignments stay put until you move them again.' : 'Not on a paycheck yet.'}</div>
       <div class="paycheck-pool-list">`;
     unassigned.sort((a, b) => a.date - b.date);
     unassigned.forEach(o => {
       const b = o.bill;
       const freqSuffix = b.frequency === 'biweekly' ? ' · biweekly' : '';
       html += `<div class="paycheck-pool-row ${o.fromNextMonth?'next-month':''}" data-occ="${attr(o.occId)}">
-        <span class="paycheck-pool-grip" aria-hidden="true">⋮⋮</span>
+        ${editOnly('<span class="paycheck-pool-grip" aria-hidden="true">⋮⋮</span>')}
         <div class="paycheck-pool-info">
           <div class="paycheck-pool-name">${esc(b.name)}${o.fromNextMonth ? ` <span class="paycheck-pool-chip">${esc(nextMonthShort)}</span>` : ''}</div>
           <div class="paycheck-pool-meta">Due ${esc(formatOccDate(o))}${o.fromNextMonth ? ' · next month' : ''}${freqSuffix}${b.category ? ' · ' + esc(b.category) : ''}</div>
         </div>
         <div class="paycheck-pool-amt">${formatMoney(b.amount)}</div>
-        <button class="cleaning-assign-btn" type="button" onclick="pickPaycheckForBill('${attr(o.occId)}')">Assign</button>
+        ${editOnly(`<button class="cleaning-assign-btn" type="button" onclick="pickPaycheckForBill('${attr(o.occId)}')">Assign</button>`)}
       </div>`;
     });
     html += `</div></div>`;
@@ -9173,7 +9343,7 @@ function renderMoneyPaychecks() {
     <div class="card-title-row"><div class="card-title">Random expenses</div><div class="paycheck-pool-total">${formatMoney(randomLeft)}</div></div>
     <div class="paycheck-pool-hint">Not on a paycheck. Tick each one off once it's paid.</div>
     ${randoms.length ? randoms.map(randomExpenseRowHtml).join('') : `<div style="font-size:14px;color:var(--text-muted);padding:4px 0 8px;">No random expenses this month.</div>`}
-    <button class="add-btn" style="margin-top:8px;" onclick="openRandomExpenseModal(null,'${randomExpenseDefaultDate(monthDate)}')">+ Add random expense</button>
+    ${editOnly(`<button class="add-btn" style="margin-top:8px;" onclick="openRandomExpenseModal(null,'${randomExpenseDefaultDate(monthDate)}')">+ Add random expense</button>`)}
   </div>`;
 
   return html;
@@ -9262,6 +9432,7 @@ function paycheckDragCleanup() {
 }
 
 function onPaycheckPointerDown(ev) {
+  if (!isEditMode()) return;
   // Only left button / primary touch. Ignore text-select on inputs.
   if (ev.button && ev.button !== 0) return;
   const source = paycheckDragFindSource(ev.target);
@@ -9365,25 +9536,25 @@ function renderMoneyIncome() {
   let html = '';
 
   if (!sources.length) {
-    html += `<div class="card" style="text-align:center;padding:24px;"><div style="font-size:15px;color:var(--text-muted);margin-bottom:12px;">No income sources yet. Add one to start tracking.</div></div>`;
+    html += `<div class="card" style="text-align:center;padding:24px;"><div style="font-size:15px;color:var(--text-muted);">No income sources yet.${isEditMode() ? ' Add one to start tracking.' : ''}</div></div>`;
   }
 
   sources.forEach((src, i) => {
-    const isOpen = moneyIncomeOpen === src.id;
+    const isOpen = isEditMode() && moneyIncomeOpen === src.id;
     const estimate = monthlyIncomeEstimateForSource(src);
     const cadenceLabel = src.schedule === 'biweekly' ? 'Biweekly' : 'Monthly';
     const acct = accounts.find(a => a.id === src.accountId);
     html += `<div class="acct-card theme-card ${isOpen?'open':''}">
-      <div class="acct-card-header" onclick="moneyIncomeOpen=moneyIncomeOpen==='${src.id}'?null:'${src.id}';renderMoney()">
+      <div class="acct-card-header"${isEditMode() ? ` onclick="moneyIncomeOpen=moneyIncomeOpen==='${src.id}'?null:'${src.id}';renderMoney()"` : ''}>
         <div class="acct-card-dot" style="background:var(--success);"></div>
         <div class="acct-card-info">
           <div class="acct-card-name">${esc(src.name)}</div>
           <div class="acct-card-bal">${cadenceLabel}${acct ? ' · ' + esc(acct.name) : ''}</div>
         </div>
         <div class="acct-card-amount">${formatMoney(estimate)}</div>
-        ${chevron}
+        ${editOnly(chevron)}
       </div>
-      <div class="acct-card-body">
+      ${isEditMode() ? `<div class="acct-card-body">
         <div class="acct-edit-row">
           <div class="field-label">Income Source Name</div>
           <input type="text" class="text-input" value="${attr(src.name)}" onchange="updateIncomeSource('${src.id}','name',this.value);renderMoney()">
@@ -9415,11 +9586,11 @@ function renderMoneyIncome() {
           </select>
         </div>
         <button class="modal-danger" style="margin-top:4px;" onclick="removeIncomeSource('${src.id}')">Delete Income Source</button>
-      </div>
+      </div>` : ''}
     </div>`;
   });
 
-  html += `<button class="add-btn" onclick="openIncomeAddModal()">+ Add Income Source</button>`;
+  html += editOnly(`<button class="add-btn" onclick="openIncomeAddModal()">+ Add Income Source</button>`);
 
   if (totalMonthly > 0) {
     html += `<div class="card theme-card" style="margin-top:14px;">${themeIcon('money', 'theme-corner')}<div class="card-title">Estimated Monthly Total</div>
@@ -9451,7 +9622,7 @@ function renderMoneyIncome() {
     <div class="card-title-row"><div class="card-title">One-off deposits</div>${deposits.length ? `<div class="paycheck-pool-total">${formatMoney(depositTotal)}</div>` : ''}</div>
     <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">Money in that isn't a paycheck, like a cash gift or a refund. Each one shows on the Paychecks tab so you can put bills on it.</div>
     ${deposits.length ? deposits.map(depositRowHtml).join('') : `<div style="font-size:14px;color:var(--text-muted);padding:4px 0 8px;">No one-off deposits in ${esc(billMonthName)}.</div>`}
-    <button class="add-btn" style="margin:8px 0 0;" onclick="openDepositModal(null,'${randomExpenseDefaultDate(billMonth)}')">+ Add deposit</button>
+    ${editOnly(`<button class="add-btn" style="margin:8px 0 0;" onclick="openDepositModal(null,'${randomExpenseDefaultDate(billMonth)}')">+ Add deposit</button>`)}
   </div>`;
 
   return html;
@@ -9893,11 +10064,17 @@ function getCareList(listId) {
 function saveCareList(listId, items) { lsSave(CARE_LISTS[listId].key, items); }
 
 const careEditing = new Set();
+/* Lists shown on the Notes page, which stays editable in View mode too. */
+const CARE_LISTS_IN_NOTES = new Set(['starters']);
+function careListInNotes(listId) { return CARE_LISTS_IN_NOTES.has(listId); }
+function careListEditable(listId) { return isEditMode() || careListInNotes(listId); }
 function toggleCareEdit(listId) {
+  if (!careListEditable(listId)) { editModeNeeded(); return; }
   if (careEditing.has(listId)) careEditing.delete(listId); else careEditing.add(listId);
   careRefresh();
 }
 function careEditBtn(listId, label = 'Edit') {
+  if (!careListEditable(listId)) return '';
   const on = careEditing.has(listId);
   return `<button class="routine-link-btn" type="button" aria-pressed="${on}" onclick="toggleCareEdit('${listId}')">${on ? 'Done' : esc(label)}</button>`;
 }
@@ -9916,6 +10093,7 @@ function careListEditorHtml(listId, opts = {}) {
   </div>`;
 }
 function addCareItem(listId, input) {
+  if (!careListEditable(listId)) { editModeNeeded(); return; }
   const text = String(input?.value || '').trim();
   if (!text) { input?.focus(); return; }
   const items = getCareList(listId);
@@ -9926,6 +10104,7 @@ function addCareItem(listId, input) {
 }
 /* Saves quietly (no redraw), so tapping into the next box keeps focus. */
 function updateCareItem(listId, itemId, text) {
+  if (!careListEditable(listId)) return;
   const clean = String(text || '').trim();
   const items = getCareList(listId);
   const item = items.find(i => i.id === itemId);
@@ -9934,6 +10113,7 @@ function updateCareItem(listId, itemId, text) {
   saveCareList(listId, items);
 }
 function toggleCareItemCost(listId, itemId) {
+  if (!careListEditable(listId)) return;
   const items = getCareList(listId);
   const item = items.find(i => i.id === itemId);
   if (!item) return;
@@ -9942,6 +10122,7 @@ function toggleCareItemCost(listId, itemId) {
   careRefresh();
 }
 function removeCareItem(listId, itemId) {
+  if (!careListEditable(listId)) return;
   saveCareList(listId, getCareList(listId).filter(i => i.id !== itemId));
   careRefresh();
 }
@@ -10245,11 +10426,11 @@ function removeHardDayPerson(id) {
 
 function hardDayListSection(listId, title, hint, soft = false, icon = '') {
   const items = getCareList(listId);
-  const body = careEditing.has(listId)
+  const body = careEditing.has(listId) && careListEditable(listId)
     ? careListEditorHtml(listId)
     : items.length
       ? `<ul class="care-list${soft ? ' soft' : ''}">${items.map(i => `<li>${esc(i.text)}</li>`).join('')}</ul>`
-      : `<div class="care-empty">Nothing here yet. Tap Edit to add some.</div>`;
+      : `<div class="care-empty">Nothing here yet.${isEditMode() ? ' Tap Edit to add some.' : ''}</div>`;
   return `<div class="care-section">
     <div class="care-section-head"><div><div class="care-section-title">${icon ? themeIcon(icon, 'care-title-icon') : ''}${esc(title)}</div><div class="care-hint">${esc(hint)}</div></div>${careEditBtn(listId)}</div>
     ${body}
@@ -10259,7 +10440,7 @@ function hardDayPeopleSection() {
   const people = getHardDayPeople();
   const msg = getHardDayMessage();
   let body;
-  if (careEditing.has('people')) {
+  if (careEditing.has('people') && isEditMode()) {
     body = `<div class="care-editor">
       ${people.map(p => `<div class="care-person-edit">
         <input type="text" class="modal-input" value="${attr(p.name)}" maxlength="60" aria-label="Name" onchange="updateHardDayPerson(${jsArg(p.id)}, 'name', this.value)">
@@ -10271,9 +10452,9 @@ function hardDayPeopleSection() {
     body = `<div class="care-people">${people.map(p => `<a class="care-person" href="${attr(smsHref(p.phone, msg))}" onclick="this.href=hardDaySmsHref(${jsArg(p.id)})">
       <b>${esc(p.name)}</b><span>Text</span></a>`).join('')}</div>`;
   } else {
-    body = `<div class="care-empty">Add someone you can text when it's a lot.</div>`;
+    body = `<div class="care-empty">${isEditMode() ? "Add someone you can text when it's a lot." : 'No one added yet.'}</div>`;
   }
-  const addForm = careEditing.has('people') || !people.length
+  const addForm = isEditMode() && (careEditing.has('people') || !people.length)
     ? `<form class="care-person-add" onsubmit="event.preventDefault();addHardDayPerson(this)">
         <input type="text" class="modal-input" name="name" placeholder="Name" maxlength="60" autocomplete="off" aria-label="Name">
         <input type="tel" class="modal-input" name="phone" placeholder="Phone" maxlength="30" autocomplete="off" aria-label="Phone number">
@@ -10283,9 +10464,9 @@ function hardDayPeopleSection() {
   return `<div class="care-section">
     <div class="care-section-head"><div><div class="care-section-title">${themeIcon('reachOut', 'care-title-icon')}Reach out</div><div class="care-hint">Tap someone to start a text.</div></div>${people.length ? careEditBtn('people') : ''}</div>
     ${body}${addForm}
-    <label class="care-msg"><span class="care-hint">Message (change it any time)</span>
+    ${isEditMode() ? `<label class="care-msg"><span class="care-hint">Message (change it any time)</span>
       <textarea class="text-area" id="hard-day-message" rows="2" maxlength="300" onblur="saveHardDayMessage(this.value)">${esc(msg)}</textarea>
-    </label>
+    </label>` : `<div class="care-msg"><span class="care-hint">Message</span><div>${esc(msg)}</div></div>`}
   </div>`;
 }
 
@@ -10519,8 +10700,8 @@ function buildDopamineMenu() {
 function dopamineCourseHtml(c) {
   const items = getCareList(c.id);
   let body;
-  if (careEditing.has(c.id)) body = careListEditorHtml(c.id, { cost: true, placeholder: `Add to ${c.title.toLowerCase()}…` });
-  else if (!items.length) body = `<div class="care-empty">Empty plate. Tap Edit to add something.</div>`;
+  if (careEditing.has(c.id) && careListEditable(c.id)) body = careListEditorHtml(c.id, { cost: true, placeholder: `Add to ${c.title.toLowerCase()}…` });
+  else if (!items.length) body = `<div class="care-empty">Empty plate.${isEditMode() ? ' Tap Edit to add something.' : ''}</div>`;
   else if (c.id === 'desserts') body = `<div>${items.map(dessertRowHtml).join('')}</div>`;
   else body = `<div class="dm-items">${items.map(i => `<span class="dm-item">${esc(i.text)}${i.cost ? dopamineCostTag() : ''}</span>`).join('')}</div>`;
   return `<div class="dm-course">
@@ -10942,6 +11123,8 @@ function buildWeeklyResetCareExtras() {
   purgeRemovedHealthData();
   await loadIconManifest(); // icon paths come from the manifest; draw after it's in
   applyTheme(savedTheme());
+  guardEditOnlyActions();
+  updateModeToggle();
   ensureCreditCardAccount('Discover', 800);
   ensureCreditCardAccount('Capital One', 1000);
   updateBrainDumpCount();
