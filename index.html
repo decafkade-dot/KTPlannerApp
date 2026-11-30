@@ -317,6 +317,11 @@ select:focus-visible {
 }
 .mode-opt[aria-pressed="true"] { background: var(--pal-purple-strong); color: #3A2F28; }
 .mode-opt:focus-visible { outline: 2px solid var(--pal-blue-strong); outline-offset: 1px; }
+/* Home: the shot reminder's Skip, and the meds card's two icons. */
+.shot-reminder-row .shot-skip-btn { margin-left: 4px; flex-shrink: 0; }
+.home-meds-card .day-todo-row { border-bottom: 0; }
+.meds-card-icons { display: inline-flex; gap: 6px; margin-left: auto; flex-shrink: 0; }
+.meds-card-icon { width: 26px; height: 26px; object-fit: contain; }
 /* A safety net: anything marked edit-only takes no room in View mode. */
 body.view-mode .edit-only { display: none !important; }
 .brain-count {
@@ -4373,9 +4378,14 @@ function getTimeGreeting() {
 }
 
 function formatDate(d) { return (d || new Date()).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
-/* Day of the weekly shot reminder (0=Sun … 6=Sat): Fridays. */
-const SHOT_DOW = 5;
-function isShotDay(date = new Date()) { return date.getDay() === SHOT_DOW; }
+/* Day of the weekly shot reminder (0=Sun … 6=Sat): Tuesdays, from
+   SHOT_TUESDAYS_FROM on. Days before that keep the old Friday, so past
+   weeks on the calendar (and their check marks) stay where they were. */
+const SHOT_DOW = 2;
+const SHOT_TUESDAYS_FROM = '2026-12-01';
+const SHOT_DOW_BEFORE = 5;
+function shotDowFor(date) { return localDateKey(date) < SHOT_TUESDAYS_FROM ? SHOT_DOW_BEFORE : SHOT_DOW; }
+function isShotDay(date = new Date()) { return date.getDay() === shotDowFor(date); }
 
 function ordinal(n) { const s = ['th','st','nd','rd']; const v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); }
 
@@ -5122,11 +5132,14 @@ function renderHome() {
   </div>`;
   if (bmd) {
     html += buildBareMinimumCard(dk);
+    html += buildHomeShotReminder(dk);
     html += homeSection('everything', 'Everything else', '', buildTodayTodoBody(dk).html + buildTodayTimeList(dk) + buildTodayNotesCard(dk), 'todayTab');
   } else {
     html += buildHomeHomework(dk);
     html += buildHomeFreeTimes(dk);
     html += mode === 'morning' ? buildHomeMorning(dk) : mode === 'day' ? buildHomeDay(dk) : buildHomeEvening(dk);
+    html += buildHomeShotReminder(dk);
+    html += buildHomeMedsCard(dk);
     html += buildHomeBillsToCheck(dk);
     if (isEditMode()) {
       html += buildHomeAddTodo(dk);
@@ -5395,6 +5408,53 @@ function buildHomeEvening(dk) {
     html += buildHomeCommitmentLine('Later today', dk, now);
   }
   return html;
+}
+
+/* ── Weekly shot reminder on Home ──
+   Today's shot (on a shot day) and any missed one, each with its own date,
+   until it's done or skipped. Both work in View mode. */
+function buildHomeShotReminder(dk) {
+  const dates = openShotDates(dk);
+  if (!dates.length) return '';
+  const rows = dates.map(k => {
+    const when = k === dk ? 'Today' : dateFromKey(k).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    return `<div class="day-todo-row todo-row shot-reminder-row">
+      <button class="day-todo-check" type="button" onclick="completeShot('${attr(k)}')" aria-label="Mark done: ${attr(SHOT_LABEL)}, ${attr(when)}">${checkSvg()}</button>
+      <span class="day-todo-text">${esc(SHOT_LABEL)}</span>
+      <span class="todo-meta">${esc(when)}</span>
+      <button class="today-add-btn shot-skip-btn" type="button" onclick="skipShot('${attr(k)}')" aria-label="Skip ${attr(SHOT_LABEL)}, ${attr(when)}">Skip</button>
+    </div>`;
+  }).join('');
+  return `<div class="card theme-card home-shot-card">
+    <div class="card-title-row"><div class="card-title">Reminder</div></div>
+    ${rows}
+  </div>`;
+}
+
+/* ── Take your meds ──
+   One check a day, on Home only; no list. A single synced key holds the
+   day it was last ticked, so it starts fresh every morning. */
+const MEDS_CARD_KEY = 'gnd-meds-card';
+/* The card's two decorative icons: a manifest id each (e.g. 'pill').
+   None picked yet, so null shows nothing. */
+const MEDS_CARD_ICON_1 = null;
+const MEDS_CARD_ICON_2 = null;
+function medsTakenOn(dk = todayKey()) { return (ls(MEDS_CARD_KEY, null) || {}).takenOn === dk; }
+function toggleMedsCard() {
+  const dk = todayKey();
+  lsSave(MEDS_CARD_KEY, { takenOn: medsTakenOn(dk) ? '' : dk });
+  renderActivePage();
+}
+function buildHomeMedsCard(dk) {
+  const done = medsTakenOn(dk);
+  const icons = [MEDS_CARD_ICON_1, MEDS_CARD_ICON_2].map(id => pngSticker(iconPath(id), 'meds-card-icon')).join('');
+  return `<div class="card theme-card home-meds-card">
+    <div class="day-todo-row todo-row ${done ? 'checked' : ''}">
+      <button class="day-todo-check" type="button" onclick="toggleMedsCard()" aria-label="${done ? 'Mark not done' : 'Mark done'}: Take your meds">${checkSvg()}</button>
+      <span class="day-todo-text">Take your meds</span>
+      ${icons ? `<span class="meds-card-icons">${icons}</span>` : ''}
+    </div>
+  </div>`;
 }
 
 /* ── Bills to check ──
@@ -5856,8 +5916,8 @@ function buildMonthCalendar() {
 
 /* The month marks work (and older internship shifts), school time and
    assignments due (each with its own icon; the notebook covers both due
-   dates and homework time), cleaning days, personal plans, appointments
-   and paydays —
+   dates and homework time), cleaning days, personal plans, appointments,
+   paydays and the weekly shot —
    everything else lives in the week view and the day popup. */
 function monthIconsForDate(dateKey, events = getEvents(), assignments = getAcademicAssignments()) {
   const dayEvents = getEventsForDateFromList(dateKey, events).filter(e => !schoolTimeFreed(e, dateKey, assignments));
@@ -5871,6 +5931,7 @@ function monthIconsForDate(dateKey, events = getEvents(), assignments = getAcade
   if (dayEvents.some(e => e.type === 'personal')) out.push('personal');
   if (dayEvents.some(e => e.type !== 'work' && e.type !== 'academic' && e.type !== 'personal')) out.push('calendarTab');
   if (incomeOccurrencesForDate(dateFromKey(dateKey)).length) out.push('payday');
+  if (isShotDay(dateFromKey(dateKey))) out.push('syringe');
   return out;
 }
 
@@ -6258,9 +6319,10 @@ function getWeeklyResetBlockForDate(dateKey) {
   return { id: `reset-${dateKey}`, source: 'reset', time: '21:00', end: '21:30', title: 'Weekly Reset', type: 'health', detail: 'Reload meds for the week · journal', editable: false };
 }
 
-/* Weekly shot — a fixed reminder block on shot day (Fri). */
+/* Weekly shot — a fixed reminder block on shot day (Tue). */
 function getShotBlockForDate(dateKey) {
-  if (dateFromKey(dateKey).getDay() !== SHOT_DOW) return null;
+  if (!isShotDay(dateFromKey(dateKey))) return null;
+  const status = shotStatus(dateKey);
   return {
     id: `shot-${dateKey}`,
     source: 'shot',
@@ -6268,9 +6330,44 @@ function getShotBlockForDate(dateKey) {
     end: '08:00',
     title: SHOT_LABEL,
     type: 'health',
-    detail: '',
+    detail: status === 'done' ? 'Done' : status === 'skipped' ? 'Skipped' : '',
     editable: false
   };
+}
+
+/* ── Weekly shot: done, skipped or still open ──
+   Each shot day is its own occurrence, worked out from the date (nothing
+   is stored until it's done or skipped). Done is the morning routine's
+   weeklyShot tick for that day, as before; Skip sits beside it in the same
+   day's record. A shot day that passes open stays on Home, with its own
+   date, until it's done or skipped; the next one is still the next
+   Tuesday. Since each one is tied to its date, reopening the app or a sync
+   from another device can't make a second copy. */
+function shotMorningKey(dateKey) { return `gnd-${dateKey}-morning`; }
+function shotStatus(dateKey) {
+  const m = ls(shotMorningKey(dateKey), null) || {};
+  return m.weeklyShot ? 'done' : m.weeklyShotSkipped ? 'skipped' : 'open';
+}
+function setShotStatus(dateKey, status) {
+  const m = ls(shotMorningKey(dateKey), null) || defRoutine('morning');
+  m.weeklyShot = status === 'done';
+  m.weeklyShotSkipped = status === 'skipped';
+  lsSave(shotMorningKey(dateKey), m);
+  renderActivePage();
+  refreshDayModalIfOpen();
+}
+function completeShot(dateKey) { setShotStatus(dateKey, 'done'); }
+function skipShot(dateKey) { setShotStatus(dateKey, 'skipped'); }
+/* Shot days from SHOT_TUESDAYS_FROM through today that are still open. */
+function openShotDates(dk = todayKey()) {
+  const out = [];
+  let d = dateFromKey(SHOT_TUESDAYS_FROM);
+  while (d.getDay() !== SHOT_DOW) d = addDays(d, 1);
+  for (; localDateKey(d) <= dk; d = addDays(d, 7)) {
+    const k = localDateKey(d);
+    if (shotStatus(k) === 'open') out.push(k);
+  }
+  return out;
 }
 
 function timeToMinutes(t) {
@@ -6848,7 +6945,7 @@ function eveningRoutineSub(done, total, block) {
 }
 
 function getMorningItemsForDate(dateKey = todayKey()) {
-  if (isShotDay(dateFromKey(dateKey))) {
+  if (isShotDay(dateFromKey(dateKey)) && shotStatus(dateKey) !== 'skipped') {
     return [
       ...MORNING_ITEMS,
       { key: 'weeklyShot', label: SHOT_LABEL, weekly: true }
@@ -7136,7 +7233,7 @@ function buildWeeklyResetContent() {
   const r = getWeeklyReset();
   return `<div class="check-item ${r.meds ? 'checked' : ''}" onclick="toggleWeeklyResetMeds()">
       <div class="check-box">${checkSvg()}</div>
-      <div style="flex:1"><div class="check-label">Reload and prep meds for the week</div><div class="check-detail">Fill the pill organizer · check there's enough for Friday's shot</div></div>
+      <div style="flex:1"><div class="check-label">Reload and prep meds for the week</div><div class="check-detail">Fill the pill organizer · check there's enough for Tuesday's shot</div></div>
     </div>
     ${buildWeeklyResetCareExtras()}
     <div class="reset-journal">
