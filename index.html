@@ -2109,6 +2109,64 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
   background: var(--success-light); border: 1px solid var(--success);
 }
 
+/* ── Scheduler (batch entry, Calendar in Edit mode) ── */
+.sched-entry { margin-bottom: 10px; }
+.sched-entry-head { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--espresso); margin-bottom: 6px; }
+.sched-entry-icon { --sticker-size: 24px; width: 24px; height: 24px; }
+.sched-entry textarea { width: 100%; box-sizing: border-box; }
+.sched-entry-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
+.sched-entry-row .modal-submit { width: auto; padding: 10px 22px; }
+.sched-progress { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin: -6px 0 10px; }
+.sched-preview { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--bg-input); border-left: 4px solid var(--block-color, var(--nude)); }
+.sched-p-title { font-size: 19px; font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
+.sched-p-date { font-size: 15px; color: var(--text); margin-top: 4px; }
+.sched-p-time { font-size: 15px; font-weight: 600; color: var(--text); }
+.sched-p-type { font-size: 12.5px; color: var(--text-secondary); margin-top: 4px; }
+.sched-p-raw { font-size: 12px; color: var(--text-muted); margin-top: 6px; overflow-wrap: anywhere; }
+.sched-missing { color: var(--danger); font-weight: 600; }
+.sched-note { font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+.sched-q { padding: 10px 12px; margin-bottom: 10px; border-radius: var(--radius-sm); border: 1.5px dashed var(--border); }
+.sched-q-text { font-size: 14px; font-weight: 700; color: var(--text); }
+.sched-q-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.sched-q-row .modal-input { flex: 1; min-width: 0; }
+.sched-icons { display: flex; gap: 8px; flex-wrap: wrap; }
+.sched-icon-opt {
+  width: 58px; height: 58px; border-radius: var(--radius-sm); border: 1.5px solid var(--border);
+  background: var(--bg-card); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 6px;
+}
+.sched-icon-opt.active { border: 2.5px solid var(--espresso); background: var(--bg-input); }
+.sched-icon-img { --sticker-size: 38px; width: 38px; height: 38px; }
+.sched-icon-none { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+.sched-actions { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; margin-top: 14px; align-items: stretch; }
+.sched-actions .modal-submit, .sched-actions .add-btn { margin: 0; }
+.sched-actions .add-btn { border-style: solid; }
+.sched-actions .modal-submit:disabled { opacity: 0.45; cursor: not-allowed; }
+.sched-allday { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); margin: -4px 0 12px; }
+.sched-edit { margin-top: 4px; }
+.sched-conflict { margin-top: 14px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--danger); background: var(--bg-card); }
+.sched-conflict-head { display: flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.sched-clash { font-size: 13.5px; color: var(--text); padding: 4px 0; overflow-wrap: anywhere; }
+.sched-clash-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
+.sched-slot-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin-top: 10px; }
+.sched-result { margin-top: 10px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-input); }
+.sched-result-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
+.sched-result ul, .sched-summary { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--text); line-height: 1.45; }
+.sched-summary { padding-left: 0; list-style: none; margin-bottom: 10px; }
+.sched-summary li.skipped { color: var(--text-muted); }
+.sched-blocked { margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--danger); }
+/* Icon grid (editing an event) */
+.ev-icon-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ev-icon-chosen-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; min-height: 32px; }
+.ev-icon-chosen { --sticker-size: 28px; width: 28px; height: 28px; }
+.ev-icon-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px;
+  max-height: 240px; overflow-y: auto; margin-top: 8px; padding: 6px; border-radius: var(--radius-sm); background: var(--bg-input);
+}
+.ev-icon-cell { aspect-ratio: 1; border-radius: 10px; border: 1.5px solid transparent; background: var(--bg-card); cursor: pointer; padding: 6px; display: flex; align-items: center; justify-content: center; }
+.ev-icon-cell img { width: 100%; height: 100%; object-fit: contain; }
+.ev-icon-cell.active { border-color: var(--espresso); box-shadow: 0 0 0 1.5px var(--espresso); }
+.ev-icon-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+
 /* ── Reschedule sheet ── */
 .rs-lead { font-size: 14.5px; line-height: 1.4; color: var(--text-secondary); margin: -6px 0 10px; }
 .rs-group { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); margin: 14px 0 6px; }
@@ -2637,7 +2695,8 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
       <div class="field-label">Date</div>
       <input type="date" class="modal-input" id="ev-date">
     </div>
-    <div style="display:flex;gap:10px;">
+    <label class="sched-allday"><input type="checkbox" id="ev-allday" onchange="showEventTypeFields()"> All day</label>
+    <div style="display:flex;gap:10px;" id="ev-times">
       <div class="modal-field" style="flex:1">
         <div class="field-label">Start Time</div>
         <input type="time" class="modal-input" id="ev-start">
@@ -2661,6 +2720,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
         <button class="cat-btn" data-evtype="academic" onclick="setEvType(this)">School</button>
       </div>
     </div>
+    <div class="modal-field" id="ev-icons-wrap" style="display:none"></div>
     <div class="modal-field" id="ev-recurring-wrap">
       <div class="field-label">Recurring Weekly?</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;" id="ev-days-grid"></div>
@@ -2779,6 +2839,13 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
   <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="reschedule-title">
     <div class="modal-handle"></div>
     <div id="reschedule-body"></div>
+  </div>
+</div>
+<!-- Scheduler review sheet (Calendar, Edit mode) — filled in by renderScheduler() -->
+<div class="modal-overlay" id="sched-modal">
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="sched-title">
+    <div class="modal-handle"></div>
+    <div id="sched-body"></div>
   </div>
 </div>
 <!-- Hard Day sheet (Home) — filled in by renderHardDay() -->
@@ -3243,6 +3310,7 @@ const THEME_ICONS = {
    these first, so a name here (e.g. 'work') wins over an inline THEME_ICONS drawing. */
 const ICON_MANIFEST_URL = 'details/icons/icon-manifest.json';
 let ICON_PATHS = {}; // manifest id -> path, filled by loadIconManifest()
+let ICON_MANIFEST = []; // the manifest's entries (aliases, keywords) for icon suggestions and the icon grid
 async function loadIconManifest() {
   try {
     const res = await fetch(ICON_MANIFEST_URL, { cache: 'no-cache' });
@@ -3251,6 +3319,7 @@ async function loadIconManifest() {
     const map = {};
     (Array.isArray(list) ? list : []).forEach(e => { if (e && e.id && e.path) map[e.id] = e.path; });
     ICON_PATHS = map;
+    ICON_MANIFEST = (Array.isArray(list) ? list : []).filter(e => e && e.id && e.path);
   } catch (e) {
     console.warn('Icon manifest failed to load', e);
   }
@@ -3347,6 +3416,11 @@ function urgentPair(label = 'Due today or overdue') {
 }
 
 function themeIcon(name, cls = '') {
+  // 'icon:<manifest id>' draws that manifest icon directly (an event's own icons).
+  if (typeof name === 'string' && name.startsWith('icon:')) {
+    const src = iconPath(name.slice(5));
+    return src ? `<img class="theme-sticker img-sticker ${cls}" src="${attr(src)}" alt="" aria-hidden="true">` : '';
+  }
   if (Object.prototype.hasOwnProperty.call(IMG_ICONS, name)) {
     const src = iconPath(IMG_ICONS[name]);
     return src ? `<img class="theme-sticker img-sticker ${cls}" src="${attr(src)}" alt="" aria-hidden="true">` : '';
@@ -4607,7 +4681,7 @@ function editOnly(html) { return appEditMode ? html : ''; }
 
 /* Sheets that add or change things. Leaving Edit closes them unsaved. */
 const EDIT_SHEET_IDS = ['income-add-modal', 'bill-edit-modal', 'random-expense-modal', 'deposit-modal', 'event-modal',
-  'shift-modal', 'syllabus-modal', 'due-soon-modal', 'chores-modal', 'reschedule-modal'];
+  'shift-modal', 'syllabus-modal', 'due-soon-modal', 'chores-modal', 'reschedule-modal', 'sched-modal'];
 
 function updateModeToggle() {
   document.getElementById('mode-view')?.setAttribute('aria-pressed', String(!appEditMode));
@@ -4657,6 +4731,9 @@ const EDIT_ONLY_ACTIONS = [
   'addTodoForDate', 'deleteTodoForDate', 'openEventModal', 'saveEvent', 'deleteEventEdit',
   'openShiftImportModal', 'saveBulkShifts', 'openSchoolTimeModal', 'openSyllabusImportModal', 'saveSyllabusImport',
   'openChoresModal', 'openReschedule', 'applyReschedule',
+  // Scheduler (batch entry) and the event icon grid
+  'startSchedulerBatch', 'resumeScheduler', 'schedConfirm', 'schedSkip', 'schedAnswer', 'schedPickIcon',
+  'schedStartEdit', 'schedSaveEdit', 'schedPickConflict', 'schedPickSlot', 'toggleEventIcon', 'clearEventIcons',
   // Routines, school and chores
   'setRoutineEditing', 'addRoutineStep', 'removeRoutineStep', 'updateRoutineStep', 'updateRoutineStart', 'resetRoutineSetup',
   'addSchoolTask', 'finishAcademicClass', 'openDueSoonEdit', 'saveDueSoonEdit', 'deleteDueSoonItem',
@@ -5816,6 +5893,7 @@ function buildCalendarActions() {
     { icon: 'clock', label: 'Reschedule', onclick: 'openReschedule()' },
   ];
   return `<div class="card cal-actions">
+    ${buildSchedulerEntry()}
     <div class="cal-action-row">${actions.map(a => `<button class="cal-action-btn" type="button" onclick="${a.onclick}">${themeIcon(a.icon)}<span class="cal-action-label">${esc(a.label)}</span></button>`).join('')}</div>
   </div>`;
 }
@@ -5913,6 +5991,9 @@ function buildTodayTodoBody(dateKey) {
 /* Which icon a schedule block gets in lists (What to do when, This week). */
 const BARBER_WORDS = /\b(haircut|hair cut|barber)/i;
 function blockIconName(b) {
+  // An event's own icons (picked in the scheduler or the icon grid) win;
+  // an empty list means "no icon" on purpose.
+  if (Array.isArray(b.icons)) return b.icons.length ? `icon:${b.icons[0]}` : null;
   if (b.source === 'shot') return 'syringe';
   if (b.source === 'reset') return 'dailyJournal';
   if (b.type !== 'work' && BARBER_WORDS.test(b.title || '')) return 'barber';
@@ -6151,7 +6232,11 @@ function buildMonthCalendar() {
    paydays and the weekly shot —
    everything else lives in the week view and the day popup. */
 function monthIconsForDate(dateKey, events = getEvents(), assignments = getAcademicAssignments()) {
-  const dayEvents = getEventsForDateFromList(dateKey, events).filter(e => !schoolTimeFreed(e, dateKey, assignments));
+  const allEvents = getEventsForDateFromList(dateKey, events).filter(e => !schoolTimeFreed(e, dateKey, assignments));
+  // Events with their own icons show the first one; the rest are worked out
+  // from their type as before.
+  const own = allEvents.filter(e => Array.isArray(e.icons));
+  const dayEvents = allEvents.filter(e => !Array.isArray(e.icons));
   const out = [];
   const internship = e => e.type === 'academic' && e.academicKind === 'internship';
   if (dayEvents.some(e => e.type === 'work' || internship(e))) out.push('work');
@@ -6165,6 +6250,7 @@ function monthIconsForDate(dateKey, events = getEvents(), assignments = getAcade
   if (plans.some(e => !BARBER_WORDS.test(e.title || ''))) out.push('calendarTab');
   if (incomeOccurrencesForDate(dateFromKey(dateKey)).length) out.push('payday');
   if (isShotDay(dateFromKey(dateKey))) out.push('syringe');
+  own.forEach(e => { if (e.icons.length && !out.includes(`icon:${e.icons[0]}`)) out.push(`icon:${e.icons[0]}`); });
   return out;
 }
 
@@ -6555,11 +6641,13 @@ function getScheduleBlocksForDate(dateKey, events = getEvents()) {
   const assignments = getAcademicAssignments();
   getEventsForDateFromList(dateKey, events).forEach(ev => {
     if (schoolTimeFreed(ev, dateKey, assignments)) return;
-    const block = { id: ev.id, source: 'event', time: ev.start, end: ev.end || ev.start, title: ev.title, type: ev.type, detail: ev.detail, date: ev.date, recurring: ev.recurring, recurDays: ev.recurDays, academicKind: ev.academicKind };
+    const block = { id: ev.id, source: 'event', time: ev.allDay ? '' : ev.start, end: ev.allDay ? '' : (ev.end || ev.start), title: ev.title, type: ev.type, detail: ev.detail, date: ev.date, recurring: ev.recurring, recurDays: ev.recurDays, academicKind: ev.academicKind };
+    if (ev.allDay) block.allDay = true;
+    if (Array.isArray(ev.icons)) block.icons = ev.icons;
     // Appointments with a commute start when it's time to leave, so you
     // arrive 10 minutes early.
     const commute = Number(ev.commute) || 0;
-    if (commute > 0 && ev.start) {
+    if (commute > 0 && ev.start && !ev.allDay) {
       const leave = Math.max(0, timeToMinutes(ev.start) - commute - APPOINTMENT_EARLY_MINUTES);
       block.time = minutesToClock(leave);
       block.detail = [`Leave by ${formatTime(block.time)} · appointment at ${formatTime(ev.start)}`, ev.detail].filter(Boolean).join(' · ');
@@ -6595,10 +6683,17 @@ function blockMinutes(start, end, noEndMinutes = 30) {
    conflict checks.) */
 function findFreeStart(blocks, duration, dayStart, dayEnd) {
   const busy = blocks.filter(b => !b.allDay && b.time).map(b => blockMinutes(b.time, b.end, 15));
-  for (let start = Math.ceil(dayStart / 30) * 30; start + duration <= dayEnd; start += 30) {
-    if (!busy.some(iv => start < iv.e && start + duration > iv.s)) return start;
-  }
-  return null;
+  return freeStartsInDay(busy, duration, dayStart, dayEnd)[0] ?? null;
+}
+/* Every start where `duration` minutes fit between dayStart and dayEnd
+   without touching a busy span ({s, e} minutes): the half hours, plus (with
+   `afterBusy`) the moment each busy span ends. Earliest first. Ending
+   exactly when something starts is fine. */
+function freeStartsInDay(busy, duration, dayStart, dayEnd, afterBusy = false) {
+  const starts = new Set();
+  for (let start = Math.ceil(dayStart / 30) * 30; start + duration <= dayEnd; start += 30) starts.add(start);
+  if (afterBusy) busy.forEach(iv => { if (iv.e >= dayStart && iv.e + duration <= dayEnd) starts.add(iv.e); });
+  return [...starts].filter(start => !busy.some(iv => start < iv.e && start + duration > iv.s)).sort((a, b) => a - b);
 }
 
 /* ── Weekly reset (Sunday evenings) ──
@@ -6947,6 +7042,9 @@ function refreshDayModalIfOpen() {
 function getEventsForDateFromList(dateKey, events = getEvents()) {
   const dow = new Date(dateKey + 'T00:00:00').getDay();
   return events.filter(e => {
+    // A repeating event can have single days taken out (moved or replaced
+    // from the scheduler); only that occurrence is gone.
+    if (Array.isArray(e.skipDates) && e.skipDates.includes(dateKey)) return false;
     if (e.date === dateKey) return true;
     if (e.recurring && e.recurDays && e.recurDays.includes(dow)) return true;
     return false;
@@ -7964,6 +8062,777 @@ function rescheduleAround(saved) {
     });
   });
   if (clashes.size) showCareToast(`${saved.title || 'This'} overlaps ${listText([...clashes])}. Reschedule on the Calendar page has options.`, 8000);
+}
+
+/* ═══════════════════════ SCHEDULER (batch entry) ═══════════════════════
+   Edit mode, Calendar page: type several events at once (one per line).
+   They're read into a review queue in the order typed and shown one at a
+   time: title, the full date, the time (or all day) and three suggested
+   icons. Anything unclear is asked when its event comes up; the rest of the
+   batch waits. Confirm saves that one event right away, so whatever was
+   confirmed stays saved if the review stops partway.
+   Before a timed event is saved it's checked against the calendar (work
+   shifts, repeating events on that day, everything already confirmed in
+   this batch). An overlap offers: replace the other event, move the other
+   one, or move this one, with the exact result shown before anything is
+   saved. A repeating event only changes on that one day. */
+const SCHED_SLOT_START = 7 * 60;   // suggested times: 7 AM …
+const SCHED_SLOT_END = 22 * 60;    // … to 10 PM
+const SCHED_LOOKAHEAD_DAYS = 7;    // the requested day first, then a week after it
+const SCHED_CLICK_LOCK_MS = 700;   // a double-click can't confirm the next event too
+
+let sched = null;          // { items: [...], index }
+let schedBusy = false;
+let schedLockUntil = 0;
+
+const SCHED_MONTH_RE = '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+const SCHED_DAY_RE = '(sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:r(?:s(?:day)?)?)?|fri(?:day)?|sat(?:urday)?)';
+const SCHED_MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+const SCHED_DAYS = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+const SCHED_TIME_RE = '(noon|midnight|\\d{1,2}(?::\\d{2})?(?:\\s*(?:a\\.?m\\.?|p\\.?m\\.?)|[ap]\\b)?)';
+
+function schedDateLong(dk) {
+  return dateFromKey(dk).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+}
+function schedDateShort(dk) {
+  return dateFromKey(dk).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+}
+function schedTimeText(start, end) {
+  if (!start) return '';
+  if (!end || end === start) return formatTime(start);
+  const overnight = timeToMinutes(end) < timeToMinutes(start);
+  return `${formatTime(start)} – ${formatTime(end)}${overnight ? ' (next day)' : ''}`;
+}
+function schedWhenText(dk, start, end, allDay) {
+  return `${schedDateShort(dk)} · ${allDay ? 'All day' : schedTimeText(start, end)}`;
+}
+
+/* One time like "3pm", "3:30 p.m.", "15:00", "noon". `ambiguous` means no
+   AM/PM and not clearly a 24-hour time. */
+function schedParseTime(raw) {
+  const t = String(raw || '').trim().toLowerCase().replace(/\./g, '');
+  if (t === 'noon') return { h: 12, m: 0, sfx: 'pm', ambiguous: false };
+  if (t === 'midnight') return { h: 0, m: 0, sfx: 'am', ambiguous: false };
+  const m = t.match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm|a|p)?$/);
+  if (!m) return null;
+  const h = Number(m[1]), min = Number(m[2] || 0);
+  const sfx = m[3] ? (m[3][0] === 'a' ? 'am' : 'pm') : '';
+  if (min > 59 || h > 23 || (sfx && (h < 1 || h > 12))) return null;
+  const is24 = !sfx && (h === 0 || h > 12 || /^0\d/.test(m[1]));
+  return { h, m: min, sfx, ambiguous: !sfx && !is24 };
+}
+function schedClock(t, sfx = t.sfx) {
+  let h = t.h;
+  if (sfx === 'pm' && h < 12) h += 12;
+  if (sfx === 'am' && h === 12) h = 0;
+  return minutesToClock(h * 60 + t.m);
+}
+/* Start/end for a range. Returns { start, end } when it's clear, or
+   { choices: [...] } when AM/PM has to be asked. */
+function schedResolveRange(a, b) {
+  if (!a.ambiguous && !b.ambiguous) return { start: schedClock(a), end: schedClock(b) };
+  const mins = c => timeToMinutes(c);
+  if (a.ambiguous && !b.ambiguous) {
+    const end = schedClock(b);
+    const same = schedClock(a, b.sfx || (b.h >= 12 ? 'pm' : 'am'));
+    if (mins(same) < mins(end)) return { start: same, end };
+    const other = schedClock(a, (b.sfx || (b.h >= 12 ? 'pm' : 'am')) === 'pm' ? 'am' : 'pm');
+    return { start: other, end };
+  }
+  if (!a.ambiguous && b.ambiguous) {
+    const start = schedClock(a);
+    const sfx = a.sfx || (a.h >= 12 ? 'pm' : 'am');
+    const same = schedClock(b, sfx);
+    if (mins(same) > mins(start)) return { start, end: same };
+    return { start, end: schedClock(b, sfx === 'am' ? 'pm' : 'am') };
+  }
+  const choices = [];
+  ['am', 'pm'].forEach(sfx => {
+    const start = schedClock(a, sfx);
+    let end = schedClock(b, sfx);
+    if (mins(end) <= mins(start)) end = schedClock(b, sfx === 'am' ? 'pm' : 'am');
+    if (mins(end) > mins(start) && !choices.some(c => c.start === start)) choices.push({ start, end });
+  });
+  return choices.length === 1 ? choices[0] : { choices };
+}
+
+/* Next date on or after today for a month and day without a year. */
+function schedDateFromMonthDay(month, day, year, today) {
+  let y = year || today.getFullYear();
+  let d = new Date(y, month, day);
+  if (d.getMonth() !== month || d.getDate() !== day) return null;
+  if (!year && d < today) {
+    d = new Date(y + 1, month, day);
+    if (d.getMonth() !== month) return null;
+  }
+  return localDateKey(d);
+}
+
+function schedTitleCase(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
+
+const SCHED_TYPE_RULES = [
+  { type: 'work', re: /\b(work|shift)\b/i },
+  { type: 'academic', re: /\b(class|lecture|homework|study|studying|exam|midterm|final|quiz|school|tutoring|tutor|seminar|lab|zoom class)\b/i },
+  { type: 'appointment', re: /\b(appt|appointment|doctor|dr|dentist|optometrist|eye doctor|therapy|therapist|haircut|barber|vet|clinic|check-?up|interview|dmv|meeting)\b/i },
+];
+function schedGuessType(title) {
+  const hit = SCHED_TYPE_RULES.find(r => r.re.test(title));
+  return hit ? hit.type : 'personal';
+}
+function schedGuessSchoolKind(title) {
+  if (/\bzoom\b/i.test(title)) return 'zoom';
+  if (/\b(homework|study|studying)\b/i.test(title)) return 'homework';
+  return 'session';
+}
+
+/* Reads one line into a proposal. Whatever can't be read for sure is left
+   empty, with choices to ask about when it comes up. */
+function schedParseLine(line, now = new Date()) {
+  const today = dateFromKey(localDateKey(now));
+  let text = ` ${line} `;
+  const cut = re => { const m = text.match(re); if (m) text = text.replace(m[0], ' '); return m; };
+  const item = { raw: line.trim(), title: '', date: '', allDay: false, start: '', end: '', dateChoices: null, timeChoices: null, durationMins: null, notes: [] };
+
+  if (cut(/\ball[- ]day\b/i)) item.allDay = true;
+
+  const dur = cut(/\b(?:for\s+)?(an?|one|two|three|half an?|\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?)\b/i);
+  if (dur) {
+    const n = { a: 1, an: 1, one: 1, two: 2, three: 3, 'half a': 0.5, 'half an': 0.5 }[dur[1].toLowerCase()] ?? Number(dur[1]);
+    item.durationMins = Math.round(/^h/i.test(dur[2]) ? n * 60 : n);
+  }
+
+  // Dates
+  let dateKey = '';
+  let m;
+  if ((m = cut(/\b(today|tonight)\b/i))) dateKey = localDateKey(today);
+  else if ((m = cut(/\btomorrow\b/i))) dateKey = localDateKey(addDays(today, 1));
+  else if ((m = cut(/\b(\d{4})-(\d{2})-(\d{2})\b/))) {
+    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (d.getDate() === Number(m[3])) dateKey = localDateKey(d); else item.notes.push(`“${m[0].trim()}” isn't a real date.`);
+  } else if ((m = cut(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/))) {
+    let y = m[3] ? Number(m[3]) : 0;
+    if (y && y < 100) y += 2000;
+    dateKey = schedDateFromMonthDay(Number(m[1]) - 1, Number(m[2]), y, today) || '';
+    if (!dateKey) item.notes.push(`“${m[0].trim()}” isn't a real date.`);
+  } else if ((m = cut(new RegExp(`\\b${SCHED_MONTH_RE}\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+(\\d{4}))?\\b`, 'i')))) {
+    dateKey = schedDateFromMonthDay(SCHED_MONTHS[m[1].slice(0, 3).toLowerCase()], Number(m[2]), m[3] ? Number(m[3]) : 0, today) || '';
+    if (!dateKey) item.notes.push(`“${m[0].trim()}” isn't a real date.`);
+  } else if ((m = cut(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?${SCHED_MONTH_RE}\\b(?:,?\\s+(\\d{4}))?`, 'i')))) {
+    dateKey = schedDateFromMonthDay(SCHED_MONTHS[m[2].slice(0, 3).toLowerCase()], Number(m[1]), m[3] ? Number(m[3]) : 0, today) || '';
+    if (!dateKey) item.notes.push(`“${m[0].trim()}” isn't a real date.`);
+  }
+  const wd = cut(new RegExp(`\\b(?:(next|this)\\s+)?${SCHED_DAY_RE}\\b`, 'i'));
+  if (wd) {
+    const dow = SCHED_DAYS[wd[2].slice(0, 3).toLowerCase()];
+    const ahead = (dow - today.getDay() + 7) % 7;
+    const upcoming = localDateKey(addDays(today, ahead));
+    const weekAfter = localDateKey(addDays(today, ahead + 7));
+    const word = (wd[1] || '').toLowerCase();
+    if (dateKey) {
+      if (dateFromKey(dateKey).getDay() !== dow) {
+        item.dateChoices = [dateKey, upcoming];
+        item.notes.push(`${schedDateLong(dateKey)} isn't a ${FULL_DAY_NAMES[dow]}.`);
+        dateKey = '';
+      }
+    } else if (word === 'next' || (!word && ahead === 0)) {
+      // "next Tuesday", or "Tuesday" said on a Tuesday: this one or the one after?
+      item.dateChoices = [upcoming, weekAfter];
+    } else {
+      dateKey = upcoming;
+    }
+  }
+  item.date = dateKey;
+
+  // Times
+  if (!item.allDay) {
+    const range = cut(new RegExp(`(?:\\bfrom\\s+)?\\b${SCHED_TIME_RE}\\s*(?:-|–|—|to|until|till)\\s*${SCHED_TIME_RE}`, 'i'));
+    let one = null;
+    if (range) {
+      const a = schedParseTime(range[1]), b = schedParseTime(range[2]);
+      if (a && b) {
+        const r = schedResolveRange(a, b);
+        if (r.choices) item.timeChoices = r.choices; else { item.start = r.start; item.end = r.end; }
+      }
+    } else if ((one = cut(new RegExp(`(?:\\bat\\s+|@\\s*)?\\b(noon|midnight|\\d{1,2}:\\d{2}(?:\\s*(?:a\\.?m\\.?|p\\.?m\\.?)|[ap]\\b)?|\\d{1,2}\\s*(?:a\\.?m\\.?|p\\.?m\\.?)|\\d{1,2}[ap]\\b)`, 'i')))
+      || (one = cut(/(?:\bat\s+|@\s*)(\d{1,2})\b(?![\/:])/i))) {
+      const t = schedParseTime(one[1]);
+      if (t && t.ambiguous) item.timeChoices = [{ start: schedClock(t, 'am') }, { start: schedClock(t, 'pm') }];
+      else if (t) item.start = schedClock(t);
+    }
+    if (item.start && !item.end && item.durationMins) item.end = minutesToClock((timeToMinutes(item.start) + item.durationMins) % (24 * 60));
+  }
+
+  // Title: what's left, without the joining words around the date and time.
+  let title = text.replace(/\s+/g, ' ').trim();
+  const edge = /^(?:on|at|from|for|to|by|the|this|next|@|,|-|–|—)\s+|\s+(?:on|at|from|for|to|by|the|this|next|@|,|-|–|—)$|^[,\-–—@]+|[,\-–—@]+$/i;
+  for (let i = 0; i < 6 && edge.test(title); i++) title = title.replace(edge, '').trim();
+  item.title = schedTitleCase(title);
+  item.type = schedGuessType(item.title || line);
+  if (item.type === 'academic') item.academicKind = schedGuessSchoolKind(item.title || line);
+  return item;
+}
+
+function schedSplitEntries(text) {
+  return String(text || '').split(/\n|;/)
+    .map(s => s.replace(/^\s*(?:[-*•]|\d+[.)])\s+/, '').trim())
+    .filter(Boolean);
+}
+
+/* ── Icon suggestions ──
+   The manifest's aliases and keywords first, then looser links (school →
+   homework, apple, graduation), then a few that suit the event's type. */
+const SCHED_RELATED = [
+  [/\b(school|class|lecture|study|studying|homework|exam|midterm|final|quiz|teacher|tutor|tutoring|campus|course|seminar|lab)\b/i, ['homework', 'apple', 'graduation']],
+  [/\b(doctor|dr|dentist|clinic|check-?up|appointment|appt|therapy|therapist|optometrist|eye)\b/i, ['calendar', 'clock', 'clipboard']],
+  [/\b(vaccine|flu|booster|shot)\b/i, ['syringe']],
+  [/\b(lunch|dinner|breakfast|brunch|eat|food|restaurant|cook|bbq)\b/i, ['waffles', 'chicken', 'beef', 'coffee']],
+  [/\b(party|celebrat\w*|bday|birthday|shower|wedding)\b/i, ['party', 'birthday', 'cake']],
+  [/\b(gym|workout|run|walk|yoga|exercise)\b/i, ['target', 'timer', 'music']],
+  [/\b(call|phone|zoom|teams|meeting|interview)\b/i, ['meeting', 'call', 'briefcase']],
+  [/\b(trip|travel|flight|airport|vacation|beach|cruise|hotel)\b/i, ['flight', 'suitcase', 'waves']],
+  [/\b(clean|cleaning|chores|laundry|dishes|trash)\b/i, ['mop', 'laundry', 'dishes']],
+  [/\b(movie|tv|show|game|bowling|concert|music)\b/i, ['youtube', 'bowling', 'music']],
+  [/\b(bank|pay|bill|rent|budget|taxes)\b/i, ['money', 'pay', 'cards']],
+  [/\b(drive|commute|car|bus|pick ?up|drop ?off)\b/i, ['commute']],
+  [/\b(friend|family|mom|dad|visit|hang ?out|date)\b/i, ['reachout', 'party', 'coffee']],
+  [/\b(rest|nap|relax|self[- ]care|spa)\b/i, ['slowdown', 'senses', 'moon']],
+  [/\b(pet|cat|vet)\b/i, ['litterbox']],
+  [/\b(fix|repair|diy|build|move|moving)\b/i, ['drill', 'packing', 'legos']],
+  [/\b(gift|present|shopping|store)\b/i, ['gift', 'money']],
+];
+const SCHED_TYPE_ICONS = {
+  work: ['briefcase', 'clipboard', 'clock'],
+  academic: ['homework', 'apple', 'graduation'],
+  appointment: ['calendar', 'clock', 'clipboard'],
+  personal: ['calendar', 'target', 'clock'],
+};
+const SCHED_WEAK_WORDS = new Set(['appointment', 'work', 'time', 'day', 'plan', 'list', 'notes', 'write', 'school', 'call']);
+function schedHasPhrase(text, phrase) {
+  const p = String(phrase || '').toLowerCase().trim();
+  if (!p) return false;
+  return new RegExp(`\\b${p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}s?\\b`).test(text);
+}
+function schedSuggestIcons(title, type) {
+  const text = String(title || '').toLowerCase();
+  const score = {};
+  const add = (id, n) => { if (ICON_PATHS[id]) score[id] = (score[id] || 0) + n; };
+  ICON_MANIFEST.forEach(e => {
+    if (schedHasPhrase(text, e.id)) add(e.id, 6);
+    (e.aliases || []).forEach(a => { if (schedHasPhrase(text, a)) add(e.id, 6); });
+    (e.keywords || []).forEach(k => { if (schedHasPhrase(text, k)) add(e.id, SCHED_WEAK_WORDS.has(k) ? 1 : 3); });
+  });
+  SCHED_RELATED.forEach(([re, ids]) => { if (re.test(text)) ids.forEach((id, i) => add(id, 2.5 - i * 0.3)); });
+  (SCHED_TYPE_ICONS[type] || SCHED_TYPE_ICONS.personal).forEach((id, i) => add(id, 0.6 - i * 0.1));
+  return Object.keys(score).sort((a, b) => score[b] - score[a]).slice(0, 3);
+}
+
+/* ── The queue ── */
+function startSchedulerBatch() {
+  const input = document.getElementById('sched-input');
+  const lines = schedSplitEntries(input?.value);
+  if (!lines.length) { showCareToast('Type one or more events first, one per line.', 2400); return; }
+  const stamp = Date.now();
+  sched = {
+    index: 0,
+    items: lines.map((line, i) => {
+      const it = schedParseLine(line);
+      it.pid = `${stamp}-${i}`;
+      it.eventId = `ev${stamp}-b${i}`;
+      it.status = 'pending';
+      it.suggestions = schedSuggestIcons(it.title, it.type);
+      it.pick = it.suggestions[0] || '';
+      it.editing = false;
+      it.conflict = null;
+      return it;
+    }),
+  };
+  if (input) input.value = '';
+  renderScheduler();
+  document.getElementById('sched-modal').classList.add('open');
+  renderActivePage();
+}
+function resumeScheduler() {
+  if (!sched || !schedPending().length) return;
+  renderScheduler();
+  document.getElementById('sched-modal').classList.add('open');
+}
+function closeScheduler() {
+  document.getElementById('sched-modal').classList.remove('open');
+  if (sched && !schedPending().length) sched = null;
+  renderActivePage();
+  refreshDayModalIfOpen();
+}
+function schedPending() { return sched ? sched.items.filter(i => i.status === 'pending') : []; }
+function schedCurrent() { return sched ? sched.items.find(i => i.status === 'pending') || null : null; }
+function schedAdvance() {
+  schedLockUntil = Date.now() + SCHED_CLICK_LOCK_MS;
+  renderActivePage();
+  refreshDayModalIfOpen();
+  renderScheduler();
+}
+
+/* What still has to be answered before this event can be saved. */
+function schedQuestions(item) {
+  const q = [];
+  if (!item.title) q.push('title');
+  if (!item.date) q.push('date');
+  if (!item.allDay && !item.start) q.push('time');
+  if (!item.allDay && item.start && !item.end) q.push('duration');
+  return q;
+}
+function schedAnswer(field, value) {
+  const item = schedCurrent();
+  if (!item) return;
+  if (field === 'title') { item.title = schedTitleCase(String(value || '').trim()); schedRefreshIcons(item); }
+  if (field === 'date' && value) { item.date = value; item.dateChoices = null; }
+  if (field === 'allday') { item.allDay = true; item.start = ''; item.end = ''; item.timeChoices = null; }
+  if (field === 'timechoice') {
+    const c = item.timeChoices?.[Number(value)];
+    if (c) { item.start = c.start; item.end = c.end || ''; item.timeChoices = null; }
+  }
+  if (field === 'time' && value) { item.start = value; item.timeChoices = null; }
+  if (field === 'duration') {
+    const mins = Number(value);
+    if (mins > 0 && item.start) item.end = minutesToClock((timeToMinutes(item.start) + mins) % (24 * 60));
+  }
+  if (field === 'end' && value) item.end = value;
+  item.conflict = null;
+  if (field === 'date' || field === 'title') item.notes = [];
+  renderScheduler();
+}
+function schedRefreshIcons(item) {
+  item.suggestions = schedSuggestIcons(item.title, item.type);
+  if (!item.suggestions.includes(item.pick)) item.pick = item.suggestions[0] || '';
+}
+function schedPickIcon(id) {
+  const item = schedCurrent();
+  if (!item) return;
+  item.pick = id;
+  renderScheduler();
+}
+function schedSkip() {
+  if (Date.now() < schedLockUntil || schedBusy) return;
+  const item = schedCurrent();
+  if (!item) return;
+  item.status = 'skipped';
+  schedAdvance();
+}
+
+/* Edit: change the preview before it's saved. */
+function schedStartEdit() {
+  const item = schedCurrent();
+  if (!item) return;
+  item.editing = true;
+  renderScheduler();
+}
+function schedSaveEdit() {
+  const item = schedCurrent();
+  if (!item || !item.editing) return;
+  const v = id => document.getElementById(id)?.value || '';
+  const title = schedTitleCase(v('sched-ed-title').trim());
+  const changedTitle = title !== item.title;
+  item.title = title;
+  item.date = v('sched-ed-date');
+  item.allDay = !!document.getElementById('sched-ed-allday')?.checked;
+  item.start = item.allDay ? '' : v('sched-ed-start');
+  item.end = item.allDay ? '' : v('sched-ed-end');
+  const type = v('sched-ed-type');
+  const changedType = type && type !== item.type;
+  if (type) item.type = type;
+  if (item.type === 'academic' && !item.academicKind) item.academicKind = schedGuessSchoolKind(item.title);
+  item.dateChoices = null;
+  item.timeChoices = null;
+  item.notes = [];
+  item.conflict = null;
+  item.editing = false;
+  if (changedTitle || changedType) schedRefreshIcons(item);
+  renderScheduler();
+}
+function schedCancelEdit() {
+  const item = schedCurrent();
+  if (!item) return;
+  item.editing = false;
+  renderScheduler();
+}
+
+/* ── Overlaps ── */
+function schedEventFromItem(item, at = null) {
+  const ev = { id: item.eventId, title: item.title, detail: '', date: at ? at.dk : item.date, type: item.type, icons: item.pick ? [item.pick] : [] };
+  if (item.allDay) { ev.allDay = true; ev.start = ''; ev.end = ''; }
+  else if (at) {
+    const len = schedLength(item.start, item.end);
+    ev.start = minutesToClock(at.t);
+    ev.end = minutesToClock(at.t + len);
+  } else { ev.start = item.start; ev.end = item.end; }
+  if (item.type === 'academic') ev.academicKind = item.academicKind || 'session';
+  return ev;
+}
+function schedLength(start, end) { const sp = blockMinutes(start, end, 15); return sp.e - sp.s; }
+/* Timed events on a day, as minute spans (repeating ones included, school
+   time already freed left out). */
+function schedDayOccurrences(dk, events) {
+  const assignments = getAcademicAssignments();
+  return getEventsForDateFromList(dk, events)
+    .filter(e => !e.allDay && e.start && !schoolTimeFreed(e, dk, assignments))
+    .map(e => ({ ev: e, dk, ...blockMinutes(e.start, e.end, 15) }));
+}
+function schedOverlaps(dk, span, events, ignoreIds = new Set()) {
+  return schedDayOccurrences(dk, events).filter(o => !ignoreIds.has(o.ev.id) && spansOverlap(span, o));
+}
+/* Up to three times where `length` minutes fit: the requested day first
+   (closest to the asked-for time), then the days after it. */
+function schedSlots(dk, length, near, events, ignoreIds = new Set(), max = 3) {
+  const busyOn = day => schedDayOccurrences(day, events).filter(o => !ignoreIds.has(o.ev.id)).map(o => ({ s: o.s, e: o.e }));
+  const earliest = day => day === todayKey() ? Math.max(SCHED_SLOT_START, nowMinutes()) : SCHED_SLOT_START;
+  const out = [];
+  if (dk >= todayKey()) {
+    freeStartsInDay(busyOn(dk), length, earliest(dk), SCHED_SLOT_END, true)
+      .sort((a, b) => Math.abs(a - near) - Math.abs(b - near) || a - b)
+      .forEach(t => { if (out.length < 2 && !out.some(o => Math.abs(o.t - t) < Math.max(length, 60))) out.push({ dk, t }); });
+  }
+  for (let i = 1; i <= SCHED_LOOKAHEAD_DAYS && out.length < max; i++) {
+    const day = localDateKey(addDays(dateFromKey(dk), i));
+    if (day < todayKey()) continue;
+    const starts = freeStartsInDay(busyOn(day), length, earliest(day), SCHED_SLOT_END, true)
+      .sort((a, b) => Math.abs(a - near) - Math.abs(b - near) || a - b);
+    if (starts.length) out.push({ dk: day, t: starts[0] });
+  }
+  return out;
+}
+/* Takes one day out of an event: a one-off is removed; a repeating one
+   gets that day skipped. Returns the new list. */
+function schedWithoutOccurrence(events, ev, dk) {
+  if (ev.recurring) return events.map(e => e.id === ev.id ? { ...e, skipDates: [...new Set([...(e.skipDates || []), dk])].sort() } : e);
+  return events.filter(e => e.id !== ev.id);
+}
+/* The moved copy of one occurrence. A one-off keeps its id; a day taken
+   from a repeating event becomes its own one-off event. */
+function schedMovedCopy(ev, dk, slot) {
+  const len = schedLength(ev.start, ev.end);
+  const copy = { ...ev, date: slot.dk, start: minutesToClock(slot.t), end: ev.end && ev.end !== ev.start ? minutesToClock(slot.t + len) : minutesToClock(slot.t) };
+  if (ev.recurring) {
+    copy.id = `${ev.id}-${dk}-moved`;
+    copy.movedFrom = { id: ev.id, date: dk };
+    delete copy.recurring;
+    delete copy.recurDays;
+    delete copy.skipDates;
+  }
+  return copy;
+}
+
+/* Works out what saving this event does, on copies of the events. Nothing
+   is saved here. */
+function schedBuildPlan(item, events) {
+  const plan = { conflicts: [], next: null, saves: null, removes: [], moves: [], blocked: '', theirOptions: {}, mineOptions: [] };
+  const mine = schedEventFromItem(item);
+  if (item.allDay) { plan.saves = mine; plan.next = events.concat(mine); plan.sig = 'allday'; return plan; }
+  const span = blockMinutes(item.start, item.end, 15);
+  plan.conflicts = schedOverlaps(item.date, span, events, new Set([item.eventId])).sort((a, b) => a.s - b.s);
+  const c = item.conflict || {};
+  const option = plan.conflicts.length ? c.option : 'none';
+  let next = events.slice();
+  if (option === 'none') {
+    plan.saves = mine;
+    next.push(mine);
+  } else if (option === 'replace') {
+    plan.conflicts.forEach(o => { next = schedWithoutOccurrence(next, o.ev, o.dk); plan.removes.push(o); });
+    plan.saves = mine;
+    next.push(mine);
+  } else if (option === 'moveThem') {
+    plan.conflicts.forEach(o => { next = schedWithoutOccurrence(next, o.ev, o.dk); });
+    next.push(mine);
+    plan.saves = mine;
+    plan.conflicts.forEach(o => {
+      const len = o.e - o.s;
+      const opts = schedSlots(o.dk, len, o.s, next);
+      plan.theirOptions[o.ev.id] = opts;
+      const pick = opts[Math.min(c.their?.[o.ev.id] || 0, opts.length - 1)];
+      if (!pick) { plan.blocked = `There's no free time for ${o.ev.title} on ${schedDateShort(o.dk)} or the week after.`; return; }
+      const copy = schedMovedCopy(o.ev, o.dk, pick);
+      next.push(copy);
+      plan.moves.push({ from: o, to: copy });
+    });
+  } else if (option === 'moveMine') {
+    const opts = schedSlots(item.date, span.e - span.s, span.s, next, new Set([item.eventId]));
+    plan.mineOptions = opts;
+    const pick = opts[Math.min(c.mine || 0, opts.length - 1)];
+    if (!pick) plan.blocked = `There's no free time for ${item.title} on ${schedDateShort(item.date)} or the week after.`;
+    else { plan.saves = schedEventFromItem(item, pick); next.push(plan.saves); }
+  }
+  plan.next = plan.blocked || !option ? null : next;
+  // Nothing saved or moved may overlap anything else.
+  if (plan.next) {
+    const placed = [plan.saves, ...plan.moves.map(m => m.to)].filter(Boolean);
+    placed.forEach(p => {
+      const left = schedOverlaps(p.date, blockMinutes(p.start, p.end, 15), plan.next, new Set([p.id]));
+      if (left.length && !plan.blocked) plan.blocked = `${p.title} would still overlap ${listText(left.map(o => o.ev.title))}.`;
+    });
+    if (plan.blocked) plan.next = null;
+  }
+  plan.sig = stableJson({
+    conflicts: plan.conflicts.map(o => [o.ev.id, o.dk, o.s, o.e]),
+    option, saves: plan.saves && [plan.saves.date, plan.saves.start, plan.saves.end],
+    moves: plan.moves.map(m => [m.from.ev.id, m.to.date, m.to.start, m.to.end]),
+    removes: plan.removes.map(o => o.ev.id), blocked: plan.blocked,
+  });
+  return plan;
+}
+
+function schedPickConflict(option) {
+  const item = schedCurrent();
+  if (!item || !item.conflict) return;
+  item.conflict.option = option;
+  item.conflict.changed = false;
+  renderScheduler();
+}
+function schedPickSlot(whose, index) {
+  const item = schedCurrent();
+  if (!item || !item.conflict) return;
+  if (whose === 'mine') item.conflict.mine = Number(index);
+  else item.conflict.their[whose] = Number(index);
+  renderScheduler();
+}
+
+/* Saves the whole change in one write, then reads it back. If the write
+   didn't take, the old list is put back, so no event is ever lost
+   halfway through a move or replace. */
+function schedWriteEvents(next) {
+  let before = null;
+  try { before = localStorage.getItem('gnd-events'); } catch {}
+  saveEvents(next);
+  let ok = false;
+  try { ok = stableJson(JSON.parse(localStorage.getItem('gnd-events'))) === stableJson(next); } catch {}
+  if (!ok) {
+    try { if (before === null) localStorage.removeItem('gnd-events'); else localStorage.setItem('gnd-events', before); } catch {}
+  }
+  return ok;
+}
+
+function schedConfirm() {
+  if (schedBusy || Date.now() < schedLockUntil) return;
+  const item = schedCurrent();
+  if (!item || item.editing || schedQuestions(item).length) return;
+  schedBusy = true;
+  try {
+    const events = getEvents();
+    if (events.some(e => e.id === item.eventId)) { item.status = 'saved'; schedAdvance(); return; }
+    const plan = schedBuildPlan(item, events);
+    if (!plan.conflicts.length && item.conflict) {
+      item.conflict = null;
+      item.error = 'The overlap is gone (the other event changed). Confirm again to save it as asked.';
+      renderScheduler();
+      return;
+    }
+    if (plan.conflicts.length) {
+      if (!item.conflict) { item.conflict = { option: null, their: {}, mine: 0, sig: '' }; renderScheduler(); return; }
+      // Recheck: the calendar must still match what was shown.
+      if (plan.sig !== item.conflict.sig) { item.conflict.changed = true; renderScheduler(); return; }
+      if (!item.conflict.option || !plan.next) { renderScheduler(); return; }
+    }
+    if (!plan.next) { renderScheduler(); return; }
+    if (!schedWriteEvents(sortEventsByTime(plan.next))) {
+      item.error = "Couldn't save. Nothing was changed; your calendar is as it was.";
+      renderScheduler();
+      return;
+    }
+    item.status = 'saved';
+    item.error = '';
+    item.savedAs = plan.saves;
+    const extra = [plan.removes.length ? `removed ${listText(plan.removes.map(o => o.ev.title))}` : '', plan.moves.length ? `moved ${listText(plan.moves.map(m => m.from.ev.title))}` : ''].filter(Boolean).join(', ');
+    showCareToast(`Saved ${item.title}${extra ? ` (${extra})` : ''}.`, 2600);
+    schedAdvance();
+  } finally {
+    schedBusy = false;
+  }
+}
+
+/* ── Drawing the sheet ── */
+function schedIconChoicesHtml(item) {
+  const btn = (id, inner, label) => `<button class="sched-icon-opt${item.pick === id ? ' active' : ''}" type="button" role="radio" aria-checked="${item.pick === id}" aria-label="${attr(label)}" onclick="schedPickIcon('${attr(id)}')">${inner}</button>`;
+  return `<div class="sched-icons" role="radiogroup" aria-label="Icon">
+    ${item.suggestions.map(id => btn(id, themeIcon(`icon:${id}`, 'sched-icon-img'), id)).join('')}
+    ${btn('', '<span class="sched-icon-none">None</span>', 'No icon')}
+  </div>`;
+}
+function schedQuestionHtml(item, q) {
+  if (q === 'title') return `<div class="sched-q"><div class="sched-q-text">What should this be called?</div>
+    <form class="sched-q-row" onsubmit="event.preventDefault();schedAnswer('title', this.querySelector('input').value)"><input class="modal-input" type="text" maxlength="80" placeholder="Title" aria-label="Title"><button class="cat-btn active" type="submit">OK</button></form></div>`;
+  if (q === 'date') {
+    const choices = (item.dateChoices || []).map(dk => `<button class="rs-opt" type="button" onclick="schedAnswer('date','${dk}')">${esc(schedDateLong(dk))}</button>`).join('');
+    return `<div class="sched-q"><div class="sched-q-text">${item.dateChoices ? 'Which day?' : 'What day is this?'}</div>
+      ${choices ? `<div class="rs-options">${choices}</div>` : ''}
+      <div class="sched-q-row"><input class="modal-input" type="date" aria-label="Date" onchange="schedAnswer('date', this.value)"></div></div>`;
+  }
+  if (q === 'time') {
+    const choices = (item.timeChoices || []).map((c, i) => `<button class="rs-opt" type="button" onclick="schedAnswer('timechoice','${i}')">${esc(schedTimeText(c.start, c.end))}</button>`).join('');
+    return `<div class="sched-q"><div class="sched-q-text">${item.timeChoices ? 'Morning or afternoon?' : 'What time?'}</div>
+      ${choices ? `<div class="rs-options">${choices}</div>` : ''}
+      <div class="sched-q-row"><input class="modal-input" type="time" aria-label="Start time" onchange="schedAnswer('time', this.value)">
+      <button class="cat-btn" type="button" onclick="schedAnswer('allday')">All day</button></div></div>`;
+  }
+  if (q === 'duration') {
+    const opts = [[30, '30 min'], [60, '1 hour'], [90, '1½ hours'], [120, '2 hours'], [180, '3 hours']];
+    return `<div class="sched-q"><div class="sched-q-text">How long is it? (Needed to check for overlaps.)</div>
+      <div class="rs-options">${opts.map(([m, l]) => `<button class="rs-opt" type="button" onclick="schedAnswer('duration', ${m})">${l}</button>`).join('')}</div>
+      <div class="sched-q-row"><span class="field-hint" style="margin:0">or ends at</span><input class="modal-input" type="time" aria-label="End time" onchange="schedAnswer('end', this.value)"></div></div>`;
+  }
+  return '';
+}
+function schedEditHtml(item) {
+  const types = [['appointment', 'Appointment'], ['work', 'Work Shift'], ['personal', 'Personal'], ['academic', 'School']];
+  return `<div class="sched-edit">
+    <div class="modal-field"><div class="field-label">Title</div><input class="modal-input" id="sched-ed-title" type="text" maxlength="80" value="${attr(item.title)}"></div>
+    <div class="modal-field"><div class="field-label">Date</div><input class="modal-input" id="sched-ed-date" type="date" value="${attr(item.date)}"></div>
+    <label class="sched-allday"><input type="checkbox" id="sched-ed-allday" ${item.allDay ? 'checked' : ''}> All day</label>
+    <div style="display:flex;gap:10px;">
+      <div class="modal-field" style="flex:1"><div class="field-label">Start</div><input class="modal-input" id="sched-ed-start" type="time" value="${attr(item.start)}"></div>
+      <div class="modal-field" style="flex:1"><div class="field-label">End</div><input class="modal-input" id="sched-ed-end" type="time" value="${attr(item.end)}"></div>
+    </div>
+    <div class="modal-field"><div class="field-label">Type</div><select class="modal-input" id="sched-ed-type">${types.map(([v, l]) => `<option value="${v}"${v === item.type ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div style="display:flex;gap:8px;"><button class="add-btn" type="button" style="flex:1;margin:0;border-style:solid" onclick="schedCancelEdit()">Cancel</button><button class="modal-submit" type="button" style="flex:2;margin:0" onclick="schedSaveEdit()">Update preview</button></div>
+  </div>`;
+}
+function schedOccText(o) {
+  return `${o.ev.title} · ${schedWhenText(o.dk, o.ev.start, o.ev.end)}${o.ev.recurring ? ' · repeats weekly' : ''}`;
+}
+function schedConflictHtml(item, plan) {
+  const c = item.conflict;
+  const mineText = `${item.title} · ${schedWhenText(item.date, item.start, item.end)}`;
+  const opt = (id, label) => `<button class="rs-opt${c.option === id ? ' active' : ''}" type="button" role="radio" aria-checked="${c.option === id}" onclick="schedPickConflict('${id}')">${label}</button>`;
+  const n = plan.conflicts.length;
+  let html = `<div class="sched-conflict">
+    <div class="sched-conflict-head">${urgentPair('Overlap')}This overlaps ${n === 1 ? 'an event' : `${n} events`}</div>
+    <div class="sched-clash"><span class="sched-clash-label">Yours</span>${esc(mineText)}</div>
+    ${plan.conflicts.map(o => `<div class="sched-clash"><span class="sched-clash-label">On the calendar</span>${esc(schedOccText(o))}</div>`).join('')}
+    <div class="rs-options" role="radiogroup" aria-label="What to do">
+      ${opt('replace', `1. Replace ${n === 1 ? 'the existing event' : 'the existing events'}`)}
+      ${opt('moveThem', `2. Move ${n === 1 ? 'the existing event' : 'them'}, keep mine at ${esc(formatTime(item.start))}`)}
+      ${opt('moveMine', '3. Keep the existing, move mine')}
+    </div>`;
+  if (c.option === 'moveThem') {
+    plan.conflicts.forEach(o => {
+      const opts = plan.theirOptions[o.ev.id] || [];
+      if (opts.length > 1) html += `<div class="sched-slot-label">${esc(o.ev.title)} moves to</div><div class="rs-options">${opts.map((s, i) => `<button class="rs-opt${(c.their[o.ev.id] || 0) === i ? ' active' : ''}" type="button" onclick="schedPickSlot('${attr(o.ev.id)}', ${i})">${esc(schedWhenText(s.dk, minutesToClock(s.t), minutesToClock(s.t + (o.e - o.s))))}</button>`).join('')}</div>`;
+    });
+  }
+  if (c.option === 'moveMine' && plan.mineOptions.length > 1) {
+    const len = schedLength(item.start, item.end);
+    html += `<div class="sched-slot-label">Move mine to</div><div class="rs-options">${plan.mineOptions.map((s, i) => `<button class="rs-opt${(c.mine || 0) === i ? ' active' : ''}" type="button" onclick="schedPickSlot('mine', ${i})">${esc(schedWhenText(s.dk, minutesToClock(s.t), minutesToClock(s.t + len)))}</button>`).join('')}</div>`;
+  }
+  if (c.option) {
+    const lines = [];
+    if (plan.saves) lines.push(`<li><b>Saves</b> ${esc(plan.saves.title)} · ${esc(schedWhenText(plan.saves.date, plan.saves.start, plan.saves.end))}</li>`);
+    plan.removes.forEach(o => lines.push(`<li><b>Removes</b> ${esc(schedOccText(o))}${o.ev.recurring ? ' (this day only)' : ''}</li>`));
+    plan.moves.forEach(m => lines.push(`<li><b>Moves</b> ${esc(m.from.ev.title)} from ${esc(schedWhenText(m.from.dk, m.from.ev.start, m.from.ev.end))} to ${esc(schedWhenText(m.to.date, m.to.start, m.to.end))}${m.from.ev.recurring ? ' (this day only)' : ''}</li>`));
+    html += plan.blocked ? `<div class="sched-blocked">${esc(plan.blocked)}</div>` : `<div class="sched-result"><div class="sched-result-title">Result</div><ul>${lines.join('')}</ul></div>`;
+  }
+  if (c.changed) html += `<div class="sched-blocked">Your calendar changed since this was shown. Check the result again, then confirm.</div>`;
+  return html + `</div>`;
+}
+
+function renderScheduler() {
+  const body = document.getElementById('sched-body');
+  if (!body) return;
+  const title = '<div class="modal-title" id="sched-title">' + themeIcon('icon:bot', 'title-icon') + 'Scheduler</div>';
+  if (!sched) { body.innerHTML = title; return; }
+  const item = schedCurrent();
+  const total = sched.items.length;
+  const saved = sched.items.filter(i => i.status === 'saved').length;
+  const skipped = sched.items.filter(i => i.status === 'skipped').length;
+  if (!item) {
+    body.innerHTML = `${title}
+      <p class="rs-lead">All done: ${saved} saved${skipped ? `, ${skipped} skipped` : ''}.</p>
+      <ul class="sched-summary">${sched.items.map(i => `<li class="${i.status}">${i.status === 'saved' ? '✓' : '–'} ${esc(i.title || i.raw)}${i.status === 'saved' && i.savedAs ? ` · ${esc(schedWhenText(i.savedAs.date, i.savedAs.start, i.savedAs.end, i.savedAs.allDay))}` : ' · skipped'}</li>`).join('')}</ul>
+      <button class="modal-submit" type="button" onclick="closeScheduler()">Done</button>`;
+    return;
+  }
+  const position = sched.items.indexOf(item) + 1;
+  const questions = schedQuestions(item);
+  let plan = null;
+  if (!questions.length && !item.editing && item.conflict) {
+    plan = schedBuildPlan(item, getEvents());
+    if (!plan.conflicts.length) { item.conflict = null; plan = null; }
+    else item.conflict.sig = plan.sig;
+  }
+  const typeLabel = { appointment: 'Appointment', work: 'Work Shift', personal: 'Personal', academic: 'School' }[item.type] || '';
+  const preview = item.editing ? schedEditHtml(item) : `
+    ${item.notes?.length ? `<div class="sched-note">${item.notes.map(esc).join(' ')}</div>` : ''}
+    ${questions.map(q => schedQuestionHtml(item, q)).join('')}
+    <div class="sched-preview" style="--block-color:${evColor(item.type)}">
+      <div class="sched-p-title">${item.title ? esc(item.title) : '<span class="sched-missing">No title yet</span>'}</div>
+      <div class="sched-p-date">${item.date ? esc(schedDateLong(item.date)) : '<span class="sched-missing">Date needed</span>'}</div>
+      <div class="sched-p-time">${item.allDay ? 'All day' : item.start ? esc(schedTimeText(item.start, item.end)) : '<span class="sched-missing">Time needed</span>'}</div>
+      <div class="sched-p-type">${esc(typeLabel)}</div>
+      <div class="sched-p-raw">“${esc(item.raw)}”</div>
+    </div>
+    <div class="field-label" style="margin-top:12px">Icon</div>
+    ${schedIconChoicesHtml(item)}
+    ${plan ? schedConflictHtml(item, plan) : ''}
+    ${item.error ? `<div class="sched-blocked">${esc(item.error)}</div>` : ''}`;
+  const canConfirm = !item.editing && !questions.length && (!item.conflict || (item.conflict.option && plan && plan.next));
+  const confirmLabel = item.conflict?.option === 'replace' ? 'Confirm: replace' : item.conflict?.option === 'moveThem' ? 'Confirm: move theirs' : item.conflict?.option === 'moveMine' ? 'Confirm: move mine' : 'Confirm';
+  body.innerHTML = `${title}
+    <div class="sched-progress">Event ${position} of ${total}${saved ? ` · ${saved} saved` : ''}${skipped ? ` · ${skipped} skipped` : ''}</div>
+    ${preview}
+    ${item.editing ? '' : `<div class="sched-actions">
+      <button class="modal-submit" type="button" ${canConfirm ? '' : 'disabled'} onclick="schedConfirm()">${confirmLabel}</button>
+      <button class="add-btn" type="button" onclick="schedStartEdit()">Edit</button>
+      <button class="add-btn" type="button" onclick="schedSkip()">Skip</button>
+    </div>`}
+    <button class="rs-cancel" type="button" onclick="closeScheduler()">Stop here${saved ? ` (${saved} saved stay saved)` : ''}</button>`;
+}
+
+/* The entry box at the top of the Calendar page (Edit mode only). */
+function buildSchedulerEntry() {
+  const left = schedPending().length;
+  return `<div class="sched-entry">
+    <div class="sched-entry-head">${themeIcon('icon:bot', 'sched-entry-icon')}<span>Scheduler</span></div>
+    <textarea class="text-area" id="sched-input" rows="3" placeholder="Several events, one per line, e.g.&#10;Dentist Tue 12/8 3–4pm&#10;Study group Thursday 6pm for 2 hours&#10;Holiday party Dec 18 all day" aria-label="Events to schedule"></textarea>
+    <div class="sched-entry-row">
+      ${left ? `<button class="add-btn" type="button" style="margin:0;border-style:solid" onclick="resumeScheduler()">Resume (${left} left)</button>` : ''}
+      <button class="modal-submit" type="button" style="margin:0" onclick="startSchedulerBatch()">Review</button>
+    </div>
+  </div>`;
+}
+
+/* ── Icon grid (editing an existing event) ──
+   Every manifest icon, unlabeled, in no set order. Up to five, or none;
+   saving replaces the event's icons. */
+const EVENT_ICON_MAX = 5;
+let evIconPick = [];
+let evIconsTouched = false;
+let evIconGridOpen = false;
+function renderEventIconField() {
+  const wrap = document.getElementById('ev-icons-wrap');
+  if (!wrap) return;
+  const show = !!evEditingId && !evEditingCustomKey;
+  wrap.style.display = show ? 'block' : 'none';
+  if (!show) return;
+  const chosen = evIconPick.length
+    ? evIconPick.map(id => themeIcon(`icon:${id}`, 'ev-icon-chosen')).join('')
+    : `<span class="field-hint" style="margin:0">${evIconsTouched ? 'No icons' : 'Shown by type'}</span>`;
+  const grid = evIconGridOpen ? `<div class="ev-icon-grid" role="group" aria-label="Icons, pick up to five">
+      ${ICON_MANIFEST.map(e => {
+        const on = evIconPick.includes(e.id);
+        return `<button type="button" class="ev-icon-cell${on ? ' active' : ''}" aria-pressed="${on}" aria-label="${attr(e.id)}" onclick="toggleEventIcon('${attr(e.id)}')"><img src="${attr(e.path)}" alt=""></button>`;
+      }).join('')}
+    </div>
+    <div class="ev-icon-foot"><span class="field-hint" style="margin:0">${evIconPick.length} of ${EVENT_ICON_MAX}</span><button type="button" class="cat-btn" onclick="clearEventIcons()">None</button></div>` : '';
+  wrap.innerHTML = `<div class="field-label">Icons</div>
+    <div class="ev-icon-row"><div class="ev-icon-chosen-row">${chosen}</div><button type="button" class="cat-btn" onclick="evIconGridOpen=!evIconGridOpen;renderEventIconField()">${evIconGridOpen ? 'Close' : 'Choose icons'}</button></div>${grid}`;
+}
+function toggleEventIcon(id) {
+  const i = evIconPick.indexOf(id);
+  if (i > -1) evIconPick.splice(i, 1);
+  else if (evIconPick.length >= EVENT_ICON_MAX) { showCareToast(`Up to ${EVENT_ICON_MAX} icons.`, 1600); return; }
+  else evIconPick.push(id);
+  evIconsTouched = true;
+  renderEventIconField();
+}
+function clearEventIcons() {
+  evIconPick = [];
+  evIconsTouched = true;
+  renderEventIconField();
 }
 
 function toggleRoutine(type, key) {
@@ -10231,6 +11100,11 @@ function openEventModal(dateKey, eventId = '', customKey = '') {
   document.getElementById('ev-start').value = existingEvent?.start || existingCustom?.time || '';
   document.getElementById('ev-end').value = existingEvent?.end || existingCustom?.end || '';
   document.getElementById('ev-commute').value = existingEvent?.commute || '';
+  document.getElementById('ev-allday').checked = !!existingEvent?.allDay;
+  evIconPick = Array.isArray(existingEvent?.icons) ? [...existingEvent.icons] : [];
+  evIconsTouched = false;
+  evIconGridOpen = false;
+  renderEventIconField();
   evSchoolKind = SCHOOL_TIME_KINDS[existingEvent?.academicKind] ? existingEvent.academicKind : 'session';
   renderSchoolKindButtons();
   document.querySelectorAll('#event-modal [data-evtype]').forEach(b => b.classList.toggle('active', b.dataset.evtype === evType));
@@ -10260,6 +11134,9 @@ function setEvType(btn) {
    is for. */
 function showEventTypeFields() {
   const custom = !!evEditingCustomKey;
+  const allDay = !custom && !!document.getElementById('ev-allday')?.checked;
+  document.getElementById('ev-allday').parentElement.style.display = custom ? 'none' : '';
+  document.getElementById('ev-times').style.display = allDay ? 'none' : 'flex';
   document.getElementById('ev-recurring-wrap').style.display = (evType === 'work' || evType === 'academic') && !custom ? 'block' : 'none';
   document.getElementById('ev-commute-wrap').style.display = evType === 'appointment' && !custom ? 'block' : 'none';
   document.getElementById('ev-for-wrap').style.display = evType === 'academic' && !custom ? 'block' : 'none';
@@ -10301,7 +11178,8 @@ function saveEvent() {
   const date = document.getElementById('ev-date').value;
   const start = document.getElementById('ev-start').value;
   const end = document.getElementById('ev-end').value;
-  if (!title || !start) return;
+  const allDay = !evEditingCustomKey && document.getElementById('ev-allday').checked;
+  if (!title || (!start && !allDay)) return;
 
   if (evEditingCustomKey) {
     const custom = getScheduleCustom();
@@ -10313,7 +11191,13 @@ function saveEvent() {
 
   const events = getEvents();
   const previousEvent = evEditingId ? events.find(e => e.id === evEditingId) : null;
-  const ev = { id: evEditingId || 'ev' + Date.now(), title, detail, date, start, end, type: evType };
+  const ev = { id: evEditingId || 'ev' + Date.now(), title, detail, date, start: allDay ? '' : start, end: allDay ? '' : end, type: evType };
+  if (allDay) ev.allDay = true;
+  // Icons: the grid's pick replaces what it had; untouched, they stay.
+  if (evIconsTouched) ev.icons = [...evIconPick];
+  else if (Array.isArray(previousEvent?.icons)) ev.icons = previousEvent.icons;
+  if (previousEvent?.skipDates) ev.skipDates = previousEvent.skipDates;
+  if (previousEvent?.movedFrom) ev.movedFrom = previousEvent.movedFrom;
   const commute = parseInt(document.getElementById('ev-commute').value, 10);
   if (evType === 'appointment' && commute > 0) ev.commute = commute;
   if ((evType === 'work' || evType === 'academic') && evRecurDays.length > 0) {
