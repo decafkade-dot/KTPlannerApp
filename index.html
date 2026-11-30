@@ -22,6 +22,17 @@ document.addEventListener('error', e => {
 }, true);
 /* Dark mode goes on before anything is drawn, so the page doesn't flash light first. */
 try { if (localStorage.getItem('device-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+/* The season picks the accent palette (see SEASONAL ACCENT PALETTES in the
+   CSS). Fixed dates, local time: winter Dec 21–Mar 19, spring Mar 20–Jun 20,
+   summer Jun 21–Sep 21, fall Sep 22–Dec 20. */
+function seasonFor(date) {
+  const md = (date.getMonth() + 1) * 100 + date.getDate();
+  if (md >= 1221 || md <= 319) return 'winter';
+  if (md <= 620) return 'spring';
+  if (md <= 921) return 'summer';
+  return 'fall';
+}
+document.documentElement.setAttribute('data-season', seasonFor(new Date()));
 </script>
 <style>
 img.img-missing { visibility: hidden; }
@@ -35,6 +46,90 @@ img.img-missing { visibility: hidden; }
   font-style: normal;
   font-display: swap;
 }
+
+/* ═══════════════════════ SEASONAL ACCENT PALETTES ═══════════════════════
+   Eight palettes: four seasons, each in light and dark. Paste new colors
+   here and nothing else needs to change. Each palette is 5 pastels and a
+   stronger shade of each (the -strong line beside it).
+   - The season switches by itself on fixed dates (local time): winter
+     Dec 21–Mar 19, spring Mar 20–Jun 20, summer Jun 21–Sep 21, fall
+     Sep 22–Dec 20. Dark Mode uses the season's dark palette.
+   - Built from these automatically: the --icon-pink set (the first pastel,
+     its strong shade, and a light tint of it) and --rainbow /
+     --rainbow-down (all 5 pastels).
+   - Only accents live here. Background, cards, text, borders, and the
+     success (paid) and danger (overdue) colors stay the same all year.
+   - Holiday icons (Calendar, Home) are separate from these colors.
+   - Text on these colors is dark in both modes (Dark Mode's rule below
+     darkens it on the accents), so keep every color here light enough for
+     dark text, the strong shades included.
+   For now all four seasons hold the original colors. */
+
+/* Winter · light (also used if the season hasn't been set) */
+html:not([data-season]), html[data-season="winter"] {
+  --pal-blue: #A2BFFE;   --pal-blue-strong: #7A9FEE;
+  --pal-yellow: #FFF6C2; --pal-yellow-strong: #E8D67E;
+  --pal-pink: #FAB6DC;   --pal-pink-strong: #E48FBE;
+  --pal-purple: #E2B3F2; --pal-purple-strong: #C48BDF;
+  --pal-green: #E8FFD8;  --pal-green-strong: #B5E89A;
+}
+/* Winter · dark */
+html:not([data-season])[data-theme="dark"], html[data-season="winter"][data-theme="dark"] {
+  --pal-blue: #A2BFFE;   --pal-blue-strong: #A2BFFE;
+  --pal-yellow: #FFF6C2; --pal-yellow-strong: #FFF6C2;
+  --pal-pink: #FAB6DC;   --pal-pink-strong: #FAB6DC;
+  --pal-purple: #E2B3F2; --pal-purple-strong: #E2B3F2;
+  --pal-green: #E8FFD8;  --pal-green-strong: #E8FFD8;
+}
+/* Spring · light */
+html[data-season="spring"] {
+  --pal-blue: #A2BFFE;   --pal-blue-strong: #7A9FEE;
+  --pal-yellow: #FFF6C2; --pal-yellow-strong: #E8D67E;
+  --pal-pink: #FAB6DC;   --pal-pink-strong: #E48FBE;
+  --pal-purple: #E2B3F2; --pal-purple-strong: #C48BDF;
+  --pal-green: #E8FFD8;  --pal-green-strong: #B5E89A;
+}
+/* Spring · dark */
+html[data-season="spring"][data-theme="dark"] {
+  --pal-blue: #A2BFFE;   --pal-blue-strong: #A2BFFE;
+  --pal-yellow: #FFF6C2; --pal-yellow-strong: #FFF6C2;
+  --pal-pink: #FAB6DC;   --pal-pink-strong: #FAB6DC;
+  --pal-purple: #E2B3F2; --pal-purple-strong: #E2B3F2;
+  --pal-green: #E8FFD8;  --pal-green-strong: #E8FFD8;
+}
+/* Summer · light */
+html[data-season="summer"] {
+  --pal-blue: #A2BFFE;   --pal-blue-strong: #7A9FEE;
+  --pal-yellow: #FFF6C2; --pal-yellow-strong: #E8D67E;
+  --pal-pink: #FAB6DC;   --pal-pink-strong: #E48FBE;
+  --pal-purple: #E2B3F2; --pal-purple-strong: #C48BDF;
+  --pal-green: #E8FFD8;  --pal-green-strong: #B5E89A;
+}
+/* Summer · dark */
+html[data-season="summer"][data-theme="dark"] {
+  --pal-blue: #A2BFFE;   --pal-blue-strong: #A2BFFE;
+  --pal-yellow: #FFF6C2; --pal-yellow-strong: #FFF6C2;
+  --pal-pink: #FAB6DC;   --pal-pink-strong: #FAB6DC;
+  --pal-purple: #E2B3F2; --pal-purple-strong: #E2B3F2;
+  --pal-green: #E8FFD8;  --pal-green-strong: #E8FFD8;
+}
+/* Fall · light */
+html[data-season="fall"] {
+  --pal-blue: #A2BFFE;   --pal-blue-strong: #7A9FEE;
+  --pal-yellow: #FFF6C2; --pal-yellow-strong: #E8D67E;
+  --pal-pink: #FAB6DC;   --pal-pink-strong: #E48FBE;
+  --pal-purple: #E2B3F2; --pal-purple-strong: #C48BDF;
+  --pal-green: #E8FFD8;  --pal-green-strong: #B5E89A;
+}
+/* Fall · dark */
+html[data-season="fall"][data-theme="dark"] {
+  --pal-blue: #A2BFFE;   --pal-blue-strong: #A2BFFE;
+  --pal-yellow: #FFF6C2; --pal-yellow-strong: #FFF6C2;
+  --pal-pink: #FAB6DC;   --pal-pink-strong: #FAB6DC;
+  --pal-purple: #E2B3F2; --pal-purple-strong: #E2B3F2;
+  --pal-green: #E8FFD8;  --pal-green-strong: #E8FFD8;
+}
+/* ═══════════════════════ end of palettes ═══════════════════════ */
 
 :root {
   --bg: #F7F2EB;
@@ -68,21 +163,12 @@ img.img-missing { visibility: hidden; }
   --page-pad: 20px;
   --font-display: 'Patrick Hand SC', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-body: 'Patrick Hand SC', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --icon-pink: #A2BFFE;
-  --icon-pink-strong: #7A9FEE;
-  --icon-pink-light: #E0EAFF;
-  --pal-blue: #A2BFFE;
-  --pal-yellow: #FFF6C2;
-  --pal-pink: #FAB6DC;
-  --pal-purple: #E2B3F2;
-  --pal-green: #E8FFD8;
-  --pal-blue-strong: #7A9FEE;
-  --pal-pink-strong: #E48FBE;
-  --pal-purple-strong: #C48BDF;
-  --pal-green-strong: #B5E89A;
-  --pal-yellow-strong: #E8D67E;
-  --rainbow: linear-gradient(90deg, #A2BFFE 0%, #E2B3F2 28%, #FAB6DC 52%, #FFF6C2 76%, #E8FFD8 100%);
-  --rainbow-down: linear-gradient(180deg, #A2BFFE 0%, #E2B3F2 28%, #FAB6DC 52%, #FFF6C2 76%, #E8FFD8 100%);
+  /* Accents (--pal-*) come from SEASONAL ACCENT PALETTES above; these are built from them. */
+  --icon-pink: var(--pal-blue);
+  --icon-pink-strong: var(--pal-blue-strong);
+  --icon-pink-light: color-mix(in srgb, var(--pal-blue) 33%, #fff);
+  --rainbow: linear-gradient(90deg, var(--pal-blue) 0%, var(--pal-purple) 28%, var(--pal-pink) 52%, var(--pal-yellow) 76%, var(--pal-green) 100%);
+  --rainbow-down: linear-gradient(180deg, var(--pal-blue) 0%, var(--pal-purple) 28%, var(--pal-pink) 52%, var(--pal-yellow) 76%, var(--pal-green) 100%);
   --book-max: 580px;
 }
 
@@ -108,20 +194,8 @@ img.img-missing { visibility: hidden; }
   --danger-light: #302224;
   --border: #3A3430;
   --border-soft: #302C28;
-  --icon-pink: #8AABF5;
-  --icon-pink-strong: #A2BFFE;
-  --icon-pink-light: #1E2A3D;
-  --pal-blue: #A2BFFE;
-  --pal-yellow: #FFF6C2;
-  --pal-pink: #FAB6DC;
-  --pal-purple: #E2B3F2;
-  --pal-green: #E8FFD8;
-  --pal-blue-strong: #A2BFFE;
-  --pal-pink-strong: #FAB6DC;
-  --pal-purple-strong: #E2B3F2;
-  --pal-green-strong: #E8FFD8;
-  --pal-yellow-strong: #FFF6C2;
-  --rainbow: linear-gradient(90deg, #A2BFFE 0%, #E2B3F2 28%, #FAB6DC 52%, #FFF6C2 76%, #E8FFD8 100%);
+  /* The dark palette's light tint sits on the dark background. */
+  --icon-pink-light: color-mix(in srgb, var(--pal-blue) 16%, var(--bg));
   --shadow-sm: 0 1px 4px rgba(0,0,0,0.2);
   --shadow-md: 0 4px 16px rgba(0,0,0,0.25);
 }
@@ -295,8 +369,8 @@ select:focus-visible {
 .top-btn-sticker:not([src]) { visibility: hidden; }
 .top-btn-text { font-size: 10px; font-weight: 700; line-height: 1; }
 .top-btn.brain-btn {
-  background: #E0EAFF;
-  border-color: #A2BFFE;
+  background: color-mix(in srgb, var(--pal-blue) 33%, #fff);
+  border-color: var(--pal-blue);
   color: #4A6FAA;
 }
 .top-btn.sync-btn {
@@ -353,7 +427,7 @@ body.view-mode .edit-only { display: none !important; }
 .brain-count {
   position: absolute; right: -3px; top: -3px;
   min-width: 15px; height: 15px; padding: 0 4px;
-  border-radius: 999px; background: #A2BFFE; color: #3A2F28;
+  border-radius: 999px; background: var(--pal-blue); color: #3A2F28;
   font-size: 9.5px; font-weight: 800; line-height: 15px;
 }
 
@@ -657,7 +731,7 @@ body { background: var(--bg); }
 .paycheck-bill-chip-tag {
   font-size: 9.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
   padding: 2px 6px; border-radius: 999px;
-  background: #FFF6C2; color: #6b5400;
+  background: var(--pal-yellow); color: #6b5400;
   border: 1px solid rgba(170,130,40,0.25);
 }
 .paycheck-pool-row.next-month {
@@ -666,7 +740,7 @@ body { background: var(--bg); }
 .paycheck-pool-chip {
   font-size: 9.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
   padding: 1px 6px; border-radius: 999px;
-  background: #FFF6C2; color: #6b5400;
+  background: var(--pal-yellow); color: #6b5400;
   border: 1px solid rgba(170,130,40,0.3);
   margin-left: 4px;
 }
@@ -1148,7 +1222,7 @@ body.paycheck-dragging .paycheck-pool-row {
 .due-soon-class {
   display: inline-flex; align-items: center; max-width: 52%;
   padding: 3px 8px; border-radius: 999px;
-  background: #DCEBFF; color: #234D83;
+  background: color-mix(in srgb, var(--pal-blue) 35%, #fff); color: #234D83;
   font-size: 11px; font-weight: 900; line-height: 1.1;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
@@ -1168,8 +1242,8 @@ body.paycheck-dragging .paycheck-pool-row {
 .due-soon-date { margin-top: 3px; color: var(--text-muted); font-size: 12px; }
 .due-soon-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .due-soon-link {
-  border: 1px solid #7DA8E8; border-radius: 999px;
-  background: #DCEBFF; color: #234D83;
+  border: 1px solid var(--pal-blue-strong); border-radius: 999px;
+  background: color-mix(in srgb, var(--pal-blue) 35%, #fff); color: #234D83;
   padding: 6px 9px; font-size: 12px; font-weight: 800;
   cursor: pointer; line-height: 1.1; transition: transform 0.15s ease;
 }
@@ -1177,7 +1251,7 @@ body.paycheck-dragging .paycheck-pool-row {
 .due-soon-muted { color: var(--text-muted); font-size: 12px; font-weight: 700; }
 [data-theme="dark"] .due-soon-class,
 [data-theme="dark"] .due-soon-link {
-  background: rgba(125,168,232,0.18); color: #A2BFFE; border-color: rgba(125,168,232,0.55);
+  background: color-mix(in srgb, var(--pal-blue-strong) 18%, transparent); color: var(--pal-blue); border-color: color-mix(in srgb, var(--pal-blue-strong) 55%, transparent);
 }
 .agenda-day-title {
   display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
@@ -4614,7 +4688,7 @@ const BOOK_SECTIONS = [
   { tab: 'calendar', label: 'Calendar', icon: 'calendar', color: 'var(--pal-blue-strong)' },
   { tab: 'routines', label: 'Routines', icon: null, color: 'var(--pal-purple-strong)' },
   { tab: 'money', label: 'Money', icon: 'money', color: 'var(--pal-green-strong)' },
-  { tab: 'notes', label: 'Notes', icon: 'notes', color: '#9C86E0' },
+  { tab: 'notes', label: 'Notes', icon: 'notes', color: 'color-mix(in srgb, var(--pal-purple-strong), var(--pal-blue-strong))' },
 ];
 /* Pages without their own button belong to a section, whose button stays lit. */
 const SUB_PAGES = { cruise: 'home' };
@@ -5741,7 +5815,7 @@ function buildCalendarActions() {
    "My to-dos" are the ones typed in by hand. */
 const TODO_GROUPS = {
   morning: { label: 'Morning routine', color: 'var(--pal-yellow-strong)' },
-  school: { label: 'Due today', color: '#7DA8E8' },
+  school: { label: 'Due today', color: 'var(--pal-blue-strong)' },
   home: { label: 'Household', color: 'var(--pal-pink-strong)' },
   reset: { label: 'Weekly reset', color: 'var(--caramel)' },
   evening: { label: 'Evening routine', color: 'var(--pal-purple-strong)' },
@@ -6843,7 +6917,7 @@ function getEventsForDateFromList(dateKey, events = getEvents()) {
 }
 
 function evColor(type) {
-  const colors = { work: 'var(--mocha)', routine: 'var(--latte)', appointment: 'var(--espresso)', personal: 'var(--nude)', academic: '#7DA8E8', sleep: 'var(--text-muted)', bill: 'var(--danger)', cleaning: '#FAB6DC', health: '#F2C14E', meal: '#9FD48A', 'income-monthly': '#A2BFFE', 'income-biweekly': '#E2B3F2' };
+  const colors = { work: 'var(--mocha)', routine: 'var(--latte)', appointment: 'var(--espresso)', personal: 'var(--nude)', academic: 'var(--pal-blue-strong)', sleep: 'var(--text-muted)', bill: 'var(--danger)', cleaning: 'var(--pal-pink)', health: '#F2C14E', meal: '#9FD48A', 'income-monthly': 'var(--pal-blue)', 'income-biweekly': 'var(--pal-purple)' };
   return colors[type] || 'var(--nude)';
 }
 
@@ -11425,6 +11499,12 @@ function renderCruise() {
   html += themePageHeader('Cruise', 'The trip plan.');
   html += `<div class="card theme-card"><div class="day-panel-empty">The cruise plan isn't set up yet.</div></div>`;
   document.getElementById('page-cruise').innerHTML = html;
+}
+
+/* The season's palette (seasonFor() is in <head>, so the first paint
+   already has it). Called again whenever the date changes. */
+function applySeason() {
+  document.documentElement.setAttribute('data-season', seasonFor(new Date()));
 }
 
 /* ═══════════════════════ INIT ═══════════════════════ */
