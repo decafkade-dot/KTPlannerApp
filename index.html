@@ -2167,6 +2167,57 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 .ev-icon-cell.active { border-color: var(--espresso); box-shadow: 0 0 0 1.5px var(--espresso); }
 .ev-icon-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
 
+/* ── Cruise page ── */
+.cruise-card { margin-bottom: 12px; }
+.cruise-hero { text-align: center; }
+.cruise-days { display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+.cruise-days-n { font-size: 42px; font-weight: 700; color: var(--espresso); line-height: 1; }
+.cruise-days-l { font-size: 16px; font-weight: 600; color: var(--text); }
+.cruise-sub-title { font-size: 15px; color: var(--text); margin-top: 6px; }
+.cruise-hero .cruise-ul { text-align: left; display: inline-block; }
+.cruise-note { font-size: 12.5px; color: var(--text-secondary); line-height: 1.35; }
+.cruise-tbd { font-weight: 700; color: var(--text-muted); }
+.cruise-tbd-input { padding: 6px 8px; font-size: 14px; margin-top: 2px; }
+.cruise-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 10px; }
+.cruise-fig { background: var(--bg-input); border-radius: var(--radius-sm); padding: 8px; text-align: center; }
+.cruise-fig-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
+.cruise-fig-value { font-size: 17px; font-weight: 700; color: var(--text); margin-top: 2px; }
+.cruise-fig-input { padding: 6px; font-size: 15px; text-align: center; margin-top: 2px; }
+.cruise-next { padding: 10px 12px; border-radius: var(--radius-sm); border-left: 4px solid var(--pal-green-strong); background: var(--bg-input); font-size: 14px; color: var(--text); line-height: 1.45; }
+.cruise-next-main { font-size: 15px; font-weight: 700; }
+.cruise-per { margin-top: 4px; font-weight: 600; }
+.cruise-paysched { margin-top: 10px; }
+.cruise-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cruise-sub { font-size: 14px; font-weight: 700; color: var(--text); margin: 14px 0 4px; }
+.cruise-details-inline { margin-top: 10px; }
+.cruise-details-inline summary, .cruise-details summary { cursor: pointer; }
+.cruise-details-inline summary { font-size: 13.5px; font-weight: 700; color: var(--text-secondary); padding: 4px 0; }
+.cruise-ms { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr 18px; gap: 6px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--border-soft); font-size: 13.5px; color: var(--text); }
+.cruise-ms .modal-input { padding: 5px 6px; font-size: 13px; }
+.cruise-ms.covered { color: var(--text-muted); }
+.cruise-ms-state { color: var(--success); font-weight: 700; }
+.cruise-group { margin-top: 10px; }
+.cruise-group-label { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 4px; }
+.cruise-check { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.cruise-check.done .day-todo-check { background: var(--espresso); border-color: var(--espresso); }
+.cruise-check.done .day-todo-check svg { opacity: 1; }
+.cruise-check.done .cruise-check-label { color: var(--text-muted); text-decoration: line-through; }
+.cruise-check-text { flex: 1; min-width: 0; }
+.cruise-check-label { font-size: 14px; color: var(--text); overflow-wrap: anywhere; line-height: 1.3; }
+.cruise-details > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.cruise-details > summary::after { content: '▾'; color: var(--text-muted); }
+.cruise-details[open] > summary { margin-bottom: 6px; }
+.cruise-line { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border-soft); }
+.cruise-line:last-child { border-bottom: none; }
+.cruise-amt { font-weight: 700; color: var(--text); white-space: nowrap; font-size: 14px; }
+.cruise-total { border-bottom: 2px solid var(--border); }
+.cruise-it-date { font-weight: 700; font-size: 13.5px; color: var(--text); min-width: 76px; }
+.cruise-it-text { flex: 1; font-size: 14px; color: var(--text); }
+.cruise-kv { font-size: 14px; color: var(--text); padding: 3px 0; line-height: 1.4; }
+.cruise-kv b { display: inline-block; min-width: 72px; color: var(--text-secondary); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.03em; }
+.cruise-ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: var(--text); line-height: 1.45; }
+.cruise-ul a { color: var(--text); }
+
 /* ── Reschedule sheet ── */
 .rs-lead { font-size: 14.5px; line-height: 1.4; color: var(--text-secondary); margin: -6px 0 10px; }
 .rs-group { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); margin: 14px 0 6px; }
@@ -2513,6 +2564,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
     <div class="tab-page" id="page-money"></div>
     <div class="tab-page" id="page-notes"></div>
     <div class="tab-page" id="page-cruise"></div>
+    <input type="file" id="cruise-import-file" accept=".json,application/json" hidden onchange="importCruisePlanFile(this)">
   </div>
   <nav class="book-tabs" id="book-tabs" aria-label="Planner sections"></nav>
   <div class="care-dock" id="care-dock" role="group" aria-label="Gentle tools"></div>
@@ -2638,6 +2690,11 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
         <input type="checkbox" id="rand-exp-paid" onchange="randomExpensePaidTouched=true">
         <span class="toggle-label">Already paid</span>
       </label>
+      <label class="toggle-row" style="justify-content:flex-start;gap:10px;">
+        <input type="checkbox" id="rand-exp-cruise">
+        <span class="toggle-label">For the cruise</span>
+      </label>
+      <div class="field-hint">A cruise payment counts on the Cruise page once it's marked paid.</div>
     </div>
     <button class="modal-danger" id="rand-exp-delete" style="display:none;margin-bottom:10px;" onclick="deleteRandomExpense()">Delete Expense</button>
     <button class="modal-submit" id="rand-exp-save" onclick="saveRandomExpense()">Add</button>
@@ -3509,6 +3566,8 @@ const PRIORITY_SYNC_KEYS = new Set([
   'gnd-credit-estimates',
   'gnd-credit-skips',
   'gnd-income-sources',
+  'gnd-cruise-plan',
+  'gnd-cruise-checked',
 ]);
 
 function getSupabaseConfig() { return JSON.parse(localStorage.getItem('gnd-supabase') || 'null'); }
@@ -4747,6 +4806,8 @@ const EDIT_ONLY_ACTIONS = [
   'unassignBillOcc', 'pickPaycheckForBill', 'movePaycheckRow',
   'submitCardPayment', 'toggleCardPaymentSkip', 'submitCheckingBalance', 'submitCreditCardField',
   'addCreditEstimate', 'updateCreditEstimate', 'removeCreditEstimate', 'setCreditEstimateFreq', 'toggleCreditSkip',
+  // Cruise page
+  'openCruiseImport', 'importCruisePlanFile', 'importCruisePlan', 'setCruiseField', 'setCruiseMilestone', 'setCruisePaySchedule', 'addCruisePayment',
   // Hard Day people and message
   'addHardDayPerson', 'updateHardDayPerson', 'removeHardDayPerson', 'saveHardDayMessage',
 ];
@@ -9015,6 +9076,7 @@ function openRandomExpenseModal(id = null, defaultDate = todayKey()) {
   document.getElementById('rand-exp-source').innerHTML = RANDOM_EXPENSE_SOURCES
     .map(s => `<option value="${attr(s.value)}" ${(e?.source || CHECKING_ACCOUNT_NAME) === s.value ? 'selected' : ''}>${esc(s.label)}</option>`).join('');
   document.getElementById('rand-exp-paid').checked = e ? !!e.paid : defaultDate <= todayKey();
+  document.getElementById('rand-exp-cruise').checked = !!e?.cruise;
   randomExpenseOpenedWith = readRandomExpenseForm();
   document.getElementById('random-expense-modal').classList.add('open');
 }
@@ -9030,7 +9092,8 @@ function readRandomExpenseForm() {
   const date = /^\d{4}-\d{2}-\d{2}$/.test(dateRaw) ? dateRaw : todayKey();
   const source = document.getElementById('rand-exp-source').value || CHECKING_ACCOUNT_NAME;
   const paid = document.getElementById('rand-exp-paid').checked;
-  return { name: name || 'Random expense', amount, date, source, paid, typedName: name };
+  const cruise = document.getElementById('rand-exp-cruise').checked;
+  return { name: name || 'Random expense', amount, date, source, paid, cruise, typedName: name };
 }
 function saveRandomExpense() {
   const nameEl = document.getElementById('rand-exp-name');
@@ -9946,7 +10009,7 @@ function randomExpenseRowHtml(e) {
   return `<div class="bill-row ${e.paid ? 'paid' : ''}" style="padding:10px 0;">
     <button class="bill-check" onclick="toggleRandomExpensePaid('${id}',${!e.paid})" aria-label="${e.paid ? 'Mark not paid' : 'Mark paid'}: ${attr(e.name)}"><svg viewBox="0 0 12 12"><polyline points="2.5 6 5 8.5 9.5 3.5"/></svg></button>
     <div class="bill-edit-info" style="flex:1;min-width:0;${e.paid ? 'opacity:0.5;' : ''}">
-      <div class="bill-edit-name"><span style="${e.paid ? 'text-decoration:line-through;' : ''}">${esc(e.name)}</span>${e.paid ? ' <span class="bill-paid-tag">Paid</span>' : ''}</div>
+      <div class="bill-edit-name"><span style="${e.paid ? 'text-decoration:line-through;' : ''}">${esc(e.name)}</span>${e.cruise ? ' <span class="bill-sched-tag">Cruise</span>' : ''}${e.paid ? ' <span class="bill-paid-tag">Paid</span>' : ''}</div>
       <div class="bill-edit-detail">${esc(formatShortDate(dateFromKey(e.date)))} · ${onCard ? cardIconSvg(e.source) : ''}${esc(randomExpenseSourceLabel(e))}</div>
     </div>
     <div class="bill-edit-right">
@@ -12416,11 +12479,341 @@ function buildWeeklyResetCareExtras() {
    own, so Home stays lit). The plan itself is built out separately and
    comes from saved data, never from this file. */
 function openCruise() { switchTab('cruise'); }
+/* ═══════════════════════ CRUISE PAGE ═══════════════════════
+   Reached from Home's Cruise button. The plan lives only in saved data
+   (nothing about the trip is written in this file): it's brought in once
+   with "Import cruise plan" (Edit mode), from the plan file, and syncs
+   like everything else.
+   gnd-cruise-plan    = the plan: trip, itinerary, hotel, checklist, packing,
+                        budget, savings goal, monthly milestones, pay schedule
+   gnd-cruise-checked = { itemId: true/false } checklist and packing ticks
+   Payments are real Money records: a random expense marked "For the
+   cruise". Only paid ones count, and the figures are worked out fresh on
+   every draw, so marking paid, changing the amount, un-marking or deleting
+   on Money changes them straight away. */
+const CRUISE_PLAN_KEY = 'gnd-cruise-plan';
+const CRUISE_CHECKED_KEY = 'gnd-cruise-checked';
+const CRUISE_PAY_EVERY = { weekly: 'Every week', biweekly: 'Every two weeks', monthly: 'Once a month' };
+
+function getCruisePlan() {
+  const p = ls(CRUISE_PLAN_KEY, null);
+  return p && typeof p === 'object' && p.trip ? p : null;
+}
+function saveCruisePlan(p) { lsSave(CRUISE_PLAN_KEY, p); }
+function getCruiseChecked() { const c = ls(CRUISE_CHECKED_KEY, {}); return c && typeof c === 'object' ? c : {}; }
+function toggleCruiseCheck(id) {
+  const c = getCruiseChecked();
+  c[id] = !c[id];
+  lsSave(CRUISE_CHECKED_KEY, c);
+  renderCruise();
+}
+function money2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+
+/* ── Import (once) ── */
+function openCruiseImport() { document.getElementById('cruise-import-file')?.click(); }
+function importCruisePlanFile(input) {
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    let seed = null;
+    try { seed = JSON.parse(reader.result); } catch {}
+    importCruisePlan(seed);
+  };
+  reader.readAsText(file);
+}
+/* Paths of every "TBD" value, so those stay editable after they're filled. */
+function cruiseTbdPaths(obj, path = [], out = []) {
+  if (obj === 'TBD') out.push(path.join('.'));
+  else if (obj && typeof obj === 'object') Object.entries(obj).forEach(([k, v]) => cruiseTbdPaths(v, path.concat(k), out));
+  return out;
+}
+function importCruisePlan(seed) {
+  if (!seed || typeof seed !== 'object' || !seed.trip || !seed.budget || !Array.isArray(seed.payments)) {
+    alert("That file doesn't look like the cruise plan.");
+    return;
+  }
+  if (getCruisePlan() && !confirm('A cruise plan is already saved. Replace it with this file? Checked items and payments on Money stay.')) return;
+  const { payments, checkedIds, _note, ...rest } = seed;
+  const plan = {
+    ...rest,
+    goal: money2(seed.budget.savingsGoal ?? seed.budget.total ?? 0),
+    paidBefore: 0,
+    milestones: payments.map((p, i) => ({ id: p.id || `pay${i + 1}`, month: p.month, amount: money2(p.amount), dueDate: '' })),
+    paySchedule: null,
+    tbd: cruiseTbdPaths(rest),
+    importedAt: new Date().toISOString(),
+  };
+  saveCruisePlan(plan);
+  if (Array.isArray(checkedIds) && checkedIds.length) {
+    const c = getCruiseChecked();
+    checkedIds.forEach(id => { c[id] = true; });
+    lsSave(CRUISE_CHECKED_KEY, c);
+  }
+  showCareToast('Cruise plan imported.', 2200);
+  renderCruise();
+}
+
+/* ── Editing (Edit mode) ── */
+function cruiseGet(obj, path) { return String(path).split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj); }
+function setCruiseField(path, value) {
+  const plan = getCruisePlan();
+  if (!plan) return;
+  const keys = String(path).split('.');
+  let o = plan;
+  for (let i = 0; i < keys.length - 1; i++) { if (o[keys[i]] == null) return; o = o[keys[i]]; }
+  const last = keys[keys.length - 1];
+  if (path === 'goal' || path === 'paidBefore') value = money2(Math.max(0, parseFloat(value) || 0));
+  else value = String(value ?? '').trim() || 'TBD';
+  if (sameJson(o[last], value)) return;
+  o[last] = value;
+  saveCruisePlan(plan);
+  renderCruise();
+}
+function setCruiseMilestone(id, field, value) {
+  const plan = getCruisePlan();
+  const m = plan?.milestones?.find(x => x.id === id);
+  if (!m) return;
+  if (field === 'amount') m.amount = money2(Math.max(0, parseFloat(value) || 0));
+  if (field === 'dueDate') m.dueDate = /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '';
+  saveCruisePlan(plan);
+  renderCruise();
+}
+function setCruisePaySchedule(field, value) {
+  const plan = getCruisePlan();
+  if (!plan) return;
+  const s = { reference: '', every: 'biweekly', ...(plan.paySchedule || {}) };
+  if (field === 'reference') s.reference = /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '';
+  if (field === 'every' && CRUISE_PAY_EVERY[value]) s.every = value;
+  plan.paySchedule = s.reference ? s : null;
+  saveCruisePlan(plan);
+  renderCruise();
+}
+/* A new cruise payment goes on Money as a random expense marked for the
+   cruise, filled in with what the next milestone still needs. */
+function addCruisePayment() {
+  const plan = getCruisePlan();
+  openRandomExpenseModal(null, todayKey());
+  const f = plan ? cruiseFigures(plan) : null;
+  document.getElementById('rand-exp-name').value = 'Cruise payment';
+  if (f?.next) document.getElementById('rand-exp-amount').value = f.next.needed.toFixed(2);
+  document.getElementById('rand-exp-cruise').checked = true;
+  randomExpenseOpenedWith = readRandomExpenseForm();
+}
+
+/* ── Figures ── */
+function cruisePayments() {
+  return getRandomExpenses().filter(e => e.cruise).sort((a, b) => a.date.localeCompare(b.date) || String(a.id).localeCompare(String(b.id)));
+}
+function cruiseMilestoneDue(m) {
+  if (m.dueDate) return m.dueDate;
+  const [y, mo] = String(m.month || '').split('-').map(Number);
+  return y && mo ? localDateKey(new Date(y, mo, 0)) : '';
+}
+function cruiseMonthLabel(m) {
+  const [y, mo] = String(m.month || '').split('-').map(Number);
+  return y && mo ? new Date(y, mo - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : m.id;
+}
+/* Paydays from the reference payday, from today through `until` (both
+   ends counted). */
+function cruisePaydaysThrough(schedule, until, from = todayKey()) {
+  if (!schedule?.reference || !until) return [];
+  const ref = dateFromKey(schedule.reference);
+  const days = [];
+  if (schedule.every === 'monthly') {
+    const day = ref.getDate();
+    const start = dateFromKey(from);
+    for (let i = -1; i < 60; i++) {
+      const d = clampMonthDate(new Date(start.getFullYear(), start.getMonth() + i, 1), day);
+      const k = localDateKey(d);
+      if (k > until) break;
+      if (k >= from) days.push(k);
+    }
+    return days;
+  }
+  const step = schedule.every === 'weekly' ? 7 : 14;
+  const diff = Math.round((dateFromKey(from) - ref) / 864e5);
+  let d = addDays(ref, Math.ceil(diff / step) * step);
+  for (let k = localDateKey(d); k <= until; d = addDays(d, step), k = localDateKey(d)) if (k >= from) days.push(k);
+  return days;
+}
+function cruiseFigures(plan) {
+  const payments = cruisePayments();
+  const paid = money2(payments.filter(e => e.paid).reduce((s, e) => s + Number(e.amount || 0), 0) + Number(plan.paidBefore || 0));
+  const goal = money2(plan.goal);
+  const remaining = money2(Math.max(0, goal - paid));
+  const milestones = (plan.milestones || []).map(m => ({ ...m, due: cruiseMilestoneDue(m) }))
+    .sort((a, b) => a.due.localeCompare(b.due));
+  let cum = 0;
+  let next = null;
+  milestones.forEach(m => {
+    cum = money2(cum + Number(m.amount || 0));
+    m.through = cum;
+    m.covered = paid >= cum - 0.004;
+    if (!next && !m.covered) next = { m, needed: money2(cum - paid) };
+  });
+  if (next) {
+    next.paydays = cruisePaydaysThrough(plan.paySchedule, next.m.due);
+    next.perPaycheck = next.paydays.length ? Math.ceil(next.needed / next.paydays.length * 100) / 100 : null;
+  }
+  return { payments, paid, goal, remaining, milestones, next };
+}
+function cruiseDaysUntil(plan) {
+  const to = plan.trip?.countdownTo || plan.trip?.startDate;
+  if (!to) return null;
+  return Math.max(0, Math.round((dateFromKey(to) - dateFromKey(todayKey())) / 864e5));
+}
+
+/* ── Drawing ── */
+function cruiseLongDate(k) { return /^\d{4}-\d{2}-\d{2}$/.test(k || '') ? dateFromKey(k).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : String(k || ''); }
+/* A plan value; a TBD one is a field in Edit mode. */
+function cruiseText(plan, path) {
+  const v = cruiseGet(plan, path);
+  if ((plan.tbd || []).includes(path) && isEditMode()) {
+    return `<input class="modal-input cruise-tbd-input" type="text" value="${attr(v === 'TBD' ? '' : v)}" placeholder="TBD" aria-label="${attr(path)}" onchange="setCruiseField('${attr(path)}', this.value)">`;
+  }
+  return v === 'TBD' ? '<span class="cruise-tbd">TBD</span>' : esc(v ?? '');
+}
+function cruiseCheckRow(id, label, noteHtml, checked) {
+  return `<div class="cruise-check${checked ? ' done' : ''}">
+    <button class="day-todo-check${checked ? ' checked' : ''}" type="button" role="checkbox" aria-checked="${checked}" aria-label="${attr(label)}" onclick="toggleCruiseCheck('${attr(id)}')">${checkSvg()}</button>
+    <div class="cruise-check-text"><div class="cruise-check-label">${esc(label)}</div>${noteHtml ? `<div class="cruise-note">${noteHtml}</div>` : ''}</div>
+  </div>`;
+}
+function cruiseChecklistHtml(plan, checked) {
+  const groups = Array.isArray(plan.checklist) ? plan.checklist : [];
+  const tKey = todayKey();
+  const total = groups.reduce((n, g) => n + (g.items || []).length, 0);
+  const done = groups.reduce((n, g) => n + (g.items || []).filter(i => checked[i.id]).length, 0);
+  const body = groups.map((g, gi) => {
+    const isDate = /^\d{4}-\d{2}-\d{2}$/.test(g.deadline || '');
+    const label = g.deadlineLabel || (isDate ? `By ${cruiseLongDate(g.deadline)}` : g.deadline);
+    const open = (g.items || []).some(i => !checked[i.id]);
+    const urgent = isDate && open && g.deadline <= tKey;
+    return `<div class="cruise-group"><div class="cruise-group-label">${esc(label)}${urgent ? urgentPair() : ''}</div>
+      ${(g.items || []).map((it, ii) => cruiseCheckRow(it.id, it.label, it.note !== undefined ? cruiseText(plan, `checklist.${gi}.items.${ii}.note`) : '', !!checked[it.id])).join('')}</div>`;
+  }).join('');
+  return `<div class="card theme-card cruise-card"><div class="card-title-row"><div class="card-title">Pre-trip checklist</div><span class="due-list-left">${done} of ${total}</span></div>${body}</div>`;
+}
+function cruiseSavingsHtml(plan, f) {
+  const edit = isEditMode();
+  const fig = (label, value, field) => `<div class="cruise-fig"><div class="cruise-fig-label">${label}</div>${edit && field
+    ? `<input class="modal-input cruise-fig-input" type="number" min="0" step="0.01" inputmode="decimal" value="${attr(field === 'goal' ? f.goal : Number(plan.paidBefore || 0))}" aria-label="${attr(label)}" onchange="setCruiseField('${field}', this.value)">`
+    : `<div class="cruise-fig-value">${formatMoney(value)}</div>`}</div>`;
+  let next = '<div class="cruise-next">The savings goal is covered.</div>';
+  if (f.next) {
+    const n = f.next;
+    const s = plan.paySchedule;
+    const per = !s?.reference ? '<div class="cruise-note">Set your pay schedule below for a per-paycheck amount.</div>'
+      : n.perPaycheck !== null
+        ? `<div class="cruise-per">${formatMoney(n.perPaycheck)} per paycheck <span class="cruise-note">· ${n.paydays.length} payday${n.paydays.length === 1 ? '' : 's'} left through ${esc(cruiseLongDate(n.m.due))}</span></div>`
+        : `<div class="cruise-per">No paydays left before it's due: ${formatMoney(n.needed)} due ${esc(cruiseLongDate(n.m.due))}</div>`;
+    next = `<div class="cruise-next"><div class="cruise-fig-label">Next payment</div>
+      <div class="cruise-next-main">${esc(cruiseMonthLabel(n.m))} · ${formatMoney(n.m.amount)} · due ${esc(cruiseLongDate(n.m.due))}</div>
+      <div>Still needed for it: <b>${formatMoney(n.needed)}</b></div>${per}</div>`;
+  }
+  const payRows = f.payments.map(e => `<div class="bill-row ${e.paid ? 'paid' : ''}">
+      <button class="bill-check" onclick="toggleRandomExpensePaid('${attr(e.id)}',${!e.paid})" aria-label="${e.paid ? 'Mark not paid' : 'Mark paid'}: ${attr(e.name)}"><svg viewBox="0 0 12 12"><polyline points="2.5 6 5 8.5 9.5 3.5"/></svg></button>
+      <div style="flex:1;min-width:0"><div class="bill-edit-name">${esc(e.name)}${e.paid ? ' <span class="bill-paid-tag">Paid</span>' : ''}</div><div class="bill-edit-detail">${esc(cruiseLongDate(e.date))}${e.paid ? '' : ' · not counted until paid'}</div></div>
+      <div class="bill-edit-amt">${formatMoney(Number(e.amount || 0))}</div>
+      ${editOnly(`<button class="bill-edit-btn" onclick="openRandomExpenseModal('${attr(e.id)}')" title="Edit payment">&#9998;</button>`)}
+    </div>`).join('');
+  const sched = plan.paySchedule || {};
+  const payEdit = editOnly(`<div class="cruise-paysched"><div class="field-label">Pay schedule</div>
+      <div class="cruise-row2"><input class="modal-input" type="date" value="${attr(sched.reference || '')}" aria-label="A payday" onchange="setCruisePaySchedule('reference', this.value)">
+      <select class="modal-input" aria-label="How often" onchange="setCruisePaySchedule('every', this.value)">${Object.entries(CRUISE_PAY_EVERY).map(([k, l]) => `<option value="${k}"${(sched.every || 'biweekly') === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+      <div class="field-hint">Pick any payday; the rest are counted from it.</div></div>`);
+  const payView = !edit && sched.reference ? `<div class="cruise-note">Paid ${esc(CRUISE_PAY_EVERY[sched.every] || '').toLowerCase()}, from ${esc(cruiseLongDate(sched.reference))}.</div>` : '';
+  const milestones = f.milestones.map(m => `<div class="cruise-ms${m.covered ? ' covered' : ''}">
+      <span class="cruise-ms-month">${esc(cruiseMonthLabel(m))}</span>
+      ${edit ? `<input class="modal-input cruise-ms-amt" type="number" min="0" step="0.01" value="${attr(m.amount)}" aria-label="Amount for ${attr(cruiseMonthLabel(m))}" onchange="setCruiseMilestone('${attr(m.id)}','amount',this.value)">
+        <input class="modal-input cruise-ms-due" type="date" value="${attr(m.due)}" aria-label="Due date for ${attr(cruiseMonthLabel(m))}" onchange="setCruiseMilestone('${attr(m.id)}','dueDate',this.value)">`
+      : `<span class="cruise-ms-amt">${formatMoney(m.amount)}</span><span class="cruise-ms-due">due ${esc(cruiseLongDate(m.due))}</span>`}
+      <span class="cruise-ms-state">${m.covered ? '✓' : ''}</span>
+    </div>`).join('');
+  return `<div class="card theme-card cruise-card">
+    <div class="card-title-row"><div class="card-title">Savings</div></div>
+    <div class="cruise-figs">${fig('Savings goal', f.goal, 'goal')}${fig('Paid', f.paid)}${fig('Remaining', f.remaining)}</div>
+    ${edit ? `<div class="cruise-figs">${fig('Paid before tracking', Number(plan.paidBefore || 0), 'paidBefore')}</div>` : ''}
+    ${next}
+    ${payView}${payEdit}
+    <div class="cruise-sub">Payments <span class="cruise-note">(on Money, marked for the cruise)</span></div>
+    ${payRows || '<div class="day-panel-empty">No cruise payments yet.</div>'}
+    ${editOnly(`<button class="add-btn" type="button" style="margin-top:8px" onclick="addCruisePayment()">+ Add a cruise payment</button>`)}
+    <details class="cruise-details-inline"><summary>Monthly milestones (${f.milestones.length})</summary>${milestones}</details>
+  </div>`;
+}
+function cruiseList(items) { return items && items.length ? `<ul class="cruise-ul">${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''; }
+function cruiseDetails(title, inner, open = false) {
+  return inner ? `<details class="card theme-card cruise-card cruise-details"${open ? ' open' : ''}><summary class="card-title">${esc(title)}</summary>${inner}</details>` : '';
+}
+function cruiseLines(items, priceFn) {
+  return (items || []).map(i => `<div class="cruise-line"><div><div class="cruise-check-label">${esc(i.label)}</div>${i.note ? `<div class="cruise-note">${esc(i.note)}</div>` : ''}</div>${priceFn ? `<div class="cruise-amt">${priceFn(i)}</div>` : ''}</div>`).join('');
+}
+function cruiseBudgetHtml(b) {
+  if (!b) return '';
+  const sections = (b.sections || []).map(s => `<div class="cruise-group"><div class="cruise-group-label">${esc(s.name)} <span class="cruise-amt">${formatMoney(s.total)}</span></div>
+      ${cruiseLines(s.lines, l => formatMoney(l.amount))}
+      ${s.addOnsSubtotal !== undefined ? `<div class="cruise-note">Add-ons subtotal: ${formatMoney(s.addOnsSubtotal)}</div>` : ''}</div>`).join('');
+  const mp = b.monthlyPlan;
+  const plan = mp ? `<div class="cruise-group"><div class="cruise-group-label">Monthly plan</div>
+      <div class="cruise-note">${mp.months} months: ${formatMoney(mp.perMonth)} a month${mp.lastMonthAmount !== undefined ? `, last month ${formatMoney(mp.lastMonthAmount)}` : ''}</div>
+      ${cruiseLines(mp.parts, p => formatMoney(p.amount))}</div>` : '';
+  return `<div class="cruise-line cruise-total"><div class="cruise-check-label">Total</div><div class="cruise-amt">${formatMoney(b.total)}</div></div>${sections}${plan}`;
+}
+
 function renderCruise() {
+  const page = document.getElementById('page-cruise');
+  if (!page) return;
   let html = `<button class="page-back-btn" type="button" onclick="switchTab('home')">${arrowIcon('left', 'small')}Home</button>`;
-  html += themePageHeader('Cruise', 'The trip plan.');
-  html += `<div class="card theme-card"><div class="day-panel-empty">The cruise plan isn't set up yet.</div></div>`;
-  document.getElementById('page-cruise').innerHTML = html;
+  const plan = getCruisePlan();
+  if (!plan) {
+    html += themePageHeader('Cruise', 'The trip plan.');
+    html += `<div class="card theme-card"><div class="day-panel-empty">The cruise plan isn't set up yet.${isEditMode() ? '' : ' Switch to Edit to import it.'}</div>
+      ${editOnly(`<button class="modal-submit" type="button" onclick="openCruiseImport()">Import cruise plan</button>
+      <div class="field-hint" style="margin-top:6px">Pick the plan file (cruise-seed.json). It's saved with your data and syncs; it's never part of the app's code.</div>`)}
+    </div>`;
+    page.innerHTML = html;
+    return;
+  }
+  const t = plan.trip || {};
+  const checked = getCruiseChecked();
+  const f = cruiseFigures(plan);
+  const days = cruiseDaysUntil(plan);
+  html += themePageHeader('Cruise', t.title || 'The trip plan.');
+  html += `<div class="card theme-card cruise-card cruise-hero">
+    <div class="cruise-days"><span class="cruise-days-n">${days ?? '—'}</span><span class="cruise-days-l">day${days === 1 ? '' : 's'} until the cruise</span></div>
+    ${t.subtitle ? `<div class="cruise-sub-title">${esc(t.subtitle)}</div>` : ''}
+    <div class="cruise-note">${esc(cruiseLongDate(t.startDate))} – ${esc(cruiseLongDate(t.endDate))}${t.travelers ? ` · ${t.travelers} travelers` : ''}</div>
+    ${cruiseList(t.overview)}
+  </div>`;
+  html += cruiseSavingsHtml(plan, f);
+  html += cruiseChecklistHtml(plan, checked);
+  const packing = (plan.packing || []).map(g => {
+    const n = (g.items || []).filter(i => checked[i.id]).length;
+    return `<div class="cruise-group"><div class="cruise-group-label">${esc(g.group)} <span class="cruise-note">${n} of ${(g.items || []).length}</span></div>${(g.items || []).map(i => cruiseCheckRow(i.id, i.label, i.note ? esc(i.note) : '', !!checked[i.id])).join('')}</div>`;
+  }).join('');
+  html += cruiseDetails('Packing list', packing, true);
+  html += cruiseDetails('Itinerary', (plan.itinerary || []).map(i => `<div class="cruise-line"><div class="cruise-it-date">${esc(i.label || cruiseLongDate(i.date))}</div><div class="cruise-it-text">${esc(i.text)}</div></div>`).join(''));
+  const h = plan.miamiHotel;
+  html += cruiseDetails('Miami hotel', h ? `<div class="cruise-kv"><b>Stays</b> ${esc(h.stays)}</div>
+    <div class="cruise-kv"><b>Hotel</b> ${cruiseText(plan, 'miamiHotel.hotel')}</div>
+    ${cruiseList(h.notes)}
+    ${(h.options || []).length ? `<div class="cruise-group-label">Options</div><ul class="cruise-ul">${h.options.map(o => `<li>${o.url && /^https:\/\//.test(o.url) ? `<a href="${attr(o.url)}" target="_blank" rel="noopener noreferrer">${esc(o.name)}</a>` : esc(o.name)}${o.note ? ` <span class="cruise-note">${esc(o.note)}</span>` : ''}</li>`).join('')}</ul>` : ''}` : '');
+  const g = plan.gettingThere;
+  html += cruiseDetails('Getting there', g ? `<div class="cruise-kv"><b>Out</b> ${esc(cruiseLongDate(g.out))}</div><div class="cruise-kv"><b>Back</b> ${esc(cruiseLongDate(g.back))}</div>
+    <div class="cruise-kv">${esc(g.route)}</div>${g.airportUrl && /^https:\/\//.test(g.airportUrl) ? `<div class="cruise-kv"><a href="${attr(g.airportUrl)}" target="_blank" rel="noopener noreferrer">Airport website</a></div>` : ''}` : '');
+  const c = plan.cruise;
+  html += cruiseDetails('Cruise basics', c ? ['name', 'dates', 'boarding', 'return', 'route', 'meals'].filter(k => c[k])
+    .map(k => `<div class="cruise-kv"><b>${esc({ name: 'Ship', dates: 'Dates', boarding: 'Boarding', return: 'Return', route: 'Route', meals: 'Meals' }[k])}</b> ${esc(c[k])}</div>`).join('') : '');
+  html += cruiseDetails('Activities', cruiseLines(plan.activities));
+  html += cruiseDetails('Spa', cruiseLines(plan.spa, s => `${formatMoney(s.price)}${s.perPerson ? ' <span class="cruise-note">per person</span>' : ''}`));
+  html += cruiseDetails('Beverage packages', cruiseLines(plan.beveragePackages));
+  html += cruiseDetails('Dining', cruiseList(c?.dining));
+  html += cruiseDetails('Good to know', cruiseList(c?.goodToKnow));
+  html += cruiseDetails('Budget breakdown', cruiseBudgetHtml(plan.budget));
+  page.innerHTML = html;
 }
 
 /* The season's palette (seasonFor() is in <head>, so the first paint
