@@ -1,0 +1,1519 @@
+[
+  {
+    "id": "barber",
+    "path": "details/icons/appointments/barber.svg",
+    "description": "Barber pole",
+    "category": "appointments",
+    "aliases": [
+      "haircut",
+      "barber appointment",
+      "hair appointment",
+      "barbershop"
+    ],
+    "keywords": [
+      "barber",
+      "haircut",
+      "hair",
+      "trim",
+      "appointment"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/barber.svg"
+    ]
+  },
+  {
+    "id": "syringe",
+    "path": "details/icons/appointments/syringe.svg",
+    "description": "Syringe (scheduled shots)",
+    "category": "appointments",
+    "aliases": [
+      "shot",
+      "injection"
+    ],
+    "keywords": [
+      "shot",
+      "injection",
+      "vaccine"
+    ],
+    "legacyPaths": [
+      "details/images/health and wellness/syringe.svg",
+      "Assets/images/syringe.svg"
+    ]
+  },
+  {
+    "id": "cards",
+    "path": "details/icons/finance/cards.png",
+    "description": "Credit cards",
+    "category": "finance",
+    "aliases": [
+      "credit card",
+      "credit cards"
+    ],
+    "keywords": [
+      "card",
+      "credit",
+      "payment"
+    ],
+    "legacyPaths": [
+      "details/images/finance/credit cards.png"
+    ]
+  },
+  {
+    "id": "money",
+    "path": "details/icons/finance/money.png",
+    "description": "Money",
+    "category": "finance",
+    "aliases": [
+      "cash"
+    ],
+    "keywords": [
+      "money",
+      "cash",
+      "budget"
+    ],
+    "legacyPaths": [
+      "details/images/finance/money.png",
+      "Assets/images/money.png"
+    ]
+  },
+  {
+    "id": "pay",
+    "path": "details/icons/finance/pay.png",
+    "description": "Payment",
+    "category": "finance",
+    "aliases": [
+      "payday",
+      "paycheck"
+    ],
+    "keywords": [
+      "pay",
+      "payday",
+      "paycheck",
+      "bill"
+    ],
+    "legacyPaths": [
+      "details/images/finance/pay.png",
+      "Assets/images/pay.png"
+    ]
+  },
+  {
+    "id": "apple",
+    "path": "details/icons/food/apple.svg",
+    "description": "Apple",
+    "category": "food",
+    "aliases": [],
+    "keywords": [
+      "apple",
+      "fruit",
+      "snack"
+    ],
+    "legacyPaths": [
+      "details/images/food and drink/apple.svg"
+    ]
+  },
+  {
+    "id": "avocado",
+    "path": "details/icons/food/avocado.svg",
+    "description": "Avocado",
+    "category": "food",
+    "aliases": [],
+    "keywords": [
+      "avocado",
+      "food"
+    ],
+    "legacyPaths": [
+      "details/images/food and drink/avocado.svg"
+    ]
+  },
+  {
+    "id": "banana",
+    "path": "details/icons/food/banana.svg",
+    "description": "Banana",
+    "category": "food",
+    "aliases": [],
+    "keywords": [
+      "banana",
+      "fruit",
+      "snack"
+    ],
+    "legacyPaths": [
+      "details/images/food and drink/banana.svg"
+    ]
+  },
+  {
+    "id": "beef",
+    "path": "details/icons/food/beef.svg",
+    "description": "Beef/steak",
+    "category": "food",
+    "aliases": [
+      "steak"
+    ],
+    "keywords": [
+      "beef",
+      "meat",
+      "dinner"
+    ],
+    "legacyPaths": [
+      "details/images/food and drink/beef.svg",
+      "Assets/images/beef.svg"
+    ]
+  },
+  {
+    "id": "beer",
+    "path": "details/icons/food/beer.svg",
+    "description": "Beer",
+    "category": "food",
+    "aliases": [
+      "drinks"
+    ],
+    "keywords": [
+      "beer",
+      "drinks",
+      "bar"
+    ],
+    "legacyPaths": [
+      "details/images/food and drink/beer.svg"
+    ]
+  },
+  {
+    "id": "blueberries",
+    "path": "details/icons/food/blueberries.svg",
+    "description": "Blueberries",
+    "category": "food",
+    "aliases": [
+      "berries"
+    ],
+    "keywords": [
+      "blueberries",
+      "fruit"
+    ],
+    "legacyPaths": [
+      "details/images/food and drink/blueberries.svg"
+    ]
+  },
+  {
+    "id": "bread",
+    "path": "details/icons/food/bread.svg",
+    "description": "Bread",
+    "category": "food",
+    "aliases": [],
+    "keywords": [
+      "bread",
+      "toast",
+      "carbs"
+    ],
+    "legacyPaths": [
+      "details/images/food and drink/bread.svg"
+    ]
+  },
+  {
+    "id": "broccoli",
+    "path": "details/icons/food/broccoli.svg",
+    "description": "Broccoli",
+    "category": "food",
+    "aliases": [
+      "veggies"
+    ],
+    "keywords": [
+      "broccoli",
+      "vegetable"
+    ],
+    "legacyPaths": [
+      "details/images/food and drink/broccoli.svg"
+    ]
+  },
+  {
+    "id": "cake",
+    "path": "details/icons/food/cake.svg",
+    "description": "Birthday cake (food style)",
+    "category": "food",
+    "aliases": [
+      "birthday cake"
+    ],
+    "keywords": [
+      "cake",
+      "birthday",
+      "dessert",
+      "celebration"
+    ],
+    "legacyPaths": [
+      "details/images/food and drink/birthday cake.svg"
+    ]
+  },
+  {
+    "id": "candy",
+    "path": "details/icons/food/candy.svg",
+    "description": "Candy",
+    "category": "food",
+    "aliases": [
+      "sweets"
+    ],
+    "keywords": [
+      "candy",
+      "sweets",
+      "treat"
+    ],
+    "legacyPaths": [
+      "details/images/food and drink/candy.svg"
+    ]
+  },
+  {
+    "id": "chicken",
+    "path": "details/icons/food/chicken.svg",
+    "description": "Chicken drumstick",
+    "category": "food",
+    "aliases": [],
+    "keywords": [
+      "chicken",
+      "meat",
+      "protein"
+    ],
+    "legacyPaths": [
+      "details/images/food and drink/chicken.svg",
+      "Assets/images/chicken.svg"
+    ]
+  },
+  {
+    "id": "coffee",
+    "path": "details/icons/food/coffee.svg",
+    "description": "Coffee cup",
+    "category": "food",
+    "aliases": [
+      "cafe"
+    ],
+    "keywords": [
+      "coffee",
+      "cafe",
+      "latte"
+    ],
+    "legacyPaths": [
+      "details/images/food and drink/coffee.svg"
+    ]
+  },
+  {
+    "id": "donut",
+    "path": "details/icons/food/donut.svg",
+    "description": "Donut",
+    "category": "food",
+    "aliases": [
+      "doughnut"
+    ],
+    "keywords": [
+      "donut",
+      "treat",
+      "dessert"
+    ],
+    "legacyPaths": [
+      "details/images/food and drink/donut.svg"
+    ]
+  },
+  {
+    "id": "potato",
+    "path": "details/icons/food/potato.svg",
+    "description": "Potato",
+    "category": "food",
+    "aliases": [],
+    "keywords": [
+      "potato",
+      "vegetable"
+    ],
+    "legacyPaths": [
+      "details/images/food and drink/potato.svg"
+    ]
+  },
+  {
+    "id": "waffles",
+    "path": "details/icons/food/waffles.png",
+    "description": "Waffles (used as eggs/breakfast)",
+    "category": "food",
+    "aliases": [
+      "breakfast",
+      "eggs"
+    ],
+    "keywords": [
+      "waffles",
+      "breakfast"
+    ],
+    "legacyPaths": [
+      "details/images/food and drink/waffles.png",
+      "Assets/images/waffles.png"
+    ]
+  },
+  {
+    "id": "bowling",
+    "path": "details/icons/fun/bowling.svg",
+    "description": "Bowling ball and pins",
+    "category": "fun",
+    "aliases": [],
+    "keywords": [
+      "bowling",
+      "game",
+      "outing"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/bowling.svg"
+    ]
+  },
+  {
+    "id": "drill",
+    "path": "details/icons/fun/drill.svg",
+    "description": "Power drill",
+    "category": "fun",
+    "aliases": [
+      "diy",
+      "repair"
+    ],
+    "keywords": [
+      "drill",
+      "diy",
+      "tools",
+      "repair"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/drill.svg"
+    ]
+  },
+  {
+    "id": "legos",
+    "path": "details/icons/fun/legos.svg",
+    "description": "Lego bricks",
+    "category": "fun",
+    "aliases": [
+      "lego"
+    ],
+    "keywords": [
+      "legos",
+      "build",
+      "hobby"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/legos.svg"
+    ]
+  },
+  {
+    "id": "lighter",
+    "path": "details/icons/fun/lighter.svg",
+    "description": "Lighter",
+    "category": "fun",
+    "aliases": [],
+    "keywords": [
+      "lighter",
+      "smoke"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/lighter.svg"
+    ]
+  },
+  {
+    "id": "music",
+    "path": "details/icons/fun/music.svg",
+    "description": "Headphones / listen to music",
+    "category": "fun",
+    "aliases": [
+      "listen to music"
+    ],
+    "keywords": [
+      "music",
+      "headphones",
+      "listen"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/listen to music.svg"
+    ]
+  },
+  {
+    "id": "packing",
+    "path": "details/icons/fun/packing.svg",
+    "description": "Packing a box",
+    "category": "fun",
+    "aliases": [
+      "pack",
+      "moving"
+    ],
+    "keywords": [
+      "packing",
+      "box",
+      "moving"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/packing.svg"
+    ]
+  },
+  {
+    "id": "party",
+    "path": "details/icons/fun/party.svg",
+    "description": "Party popper",
+    "category": "fun",
+    "aliases": [
+      "celebration"
+    ],
+    "keywords": [
+      "party",
+      "celebrate"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/party.svg"
+    ]
+  },
+  {
+    "id": "weed",
+    "path": "details/icons/fun/weed.svg",
+    "description": "Cannabis leaf",
+    "category": "fun",
+    "aliases": [
+      "cannabis"
+    ],
+    "keywords": [
+      "weed",
+      "cannabis"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/weed.svg"
+    ]
+  },
+  {
+    "id": "youtube",
+    "path": "details/icons/fun/youtube.svg",
+    "description": "YouTube play button",
+    "category": "fun",
+    "aliases": [
+      "video"
+    ],
+    "keywords": [
+      "youtube",
+      "video",
+      "watch"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/youtube.svg"
+    ]
+  },
+  {
+    "id": "birthday",
+    "path": "details/icons/holidays/birthday.svg",
+    "description": "Birthday cake with candles",
+    "category": "holidays",
+    "aliases": [
+      "birthday party",
+      "bday"
+    ],
+    "keywords": [
+      "birthday",
+      "cake",
+      "candles",
+      "party"
+    ],
+    "legacyPaths": [
+      "details/images/seasonal/birthday.svg"
+    ]
+  },
+  {
+    "id": "gift",
+    "path": "details/icons/holidays/gift.svg",
+    "description": "Wrapped gift",
+    "category": "holidays",
+    "aliases": [
+      "present"
+    ],
+    "keywords": [
+      "gift",
+      "present"
+    ],
+    "legacyPaths": [
+      "details/images/seasonal/gift.svg"
+    ]
+  },
+  {
+    "id": "halloween",
+    "path": "details/icons/holidays/halloween.svg",
+    "description": "Halloween",
+    "category": "holidays",
+    "aliases": [
+      "spooky"
+    ],
+    "keywords": [
+      "halloween",
+      "october",
+      "costume",
+      "pumpkin"
+    ],
+    "legacyPaths": [
+      "details/images/seasonal/halloween.svg"
+    ]
+  },
+  {
+    "id": "nye",
+    "path": "details/icons/holidays/nye.svg",
+    "description": "New Year's Eve",
+    "category": "holidays",
+    "aliases": [
+      "new years eve",
+      "new year"
+    ],
+    "keywords": [
+      "nye",
+      "new year",
+      "countdown",
+      "party"
+    ],
+    "legacyPaths": [
+      "details/images/seasonal/NYE.svg"
+    ]
+  },
+  {
+    "id": "thanksgiving",
+    "path": "details/icons/holidays/thanksgiving.svg",
+    "description": "Thanksgiving",
+    "category": "holidays",
+    "aliases": [
+      "turkey day"
+    ],
+    "keywords": [
+      "thanksgiving",
+      "november",
+      "turkey",
+      "feast"
+    ],
+    "legacyPaths": [
+      "details/images/seasonal/thanksgiving.svg"
+    ]
+  },
+  {
+    "id": "angry",
+    "path": "details/icons/misc/angry.svg",
+    "description": "Angry face",
+    "category": "misc",
+    "aliases": [
+      "pissed",
+      "mad"
+    ],
+    "keywords": [
+      "angry",
+      "mad",
+      "frustrated"
+    ],
+    "legacyPaths": [
+      "details/images/uncategorized/pissed.svg"
+    ]
+  },
+  {
+    "id": "dove",
+    "path": "details/icons/misc/dove.svg",
+    "description": "Dove with olive branch",
+    "category": "misc",
+    "aliases": [
+      "peace"
+    ],
+    "keywords": [
+      "peace",
+      "calm",
+      "dove"
+    ],
+    "legacyPaths": [
+      "details/images/uncategorized/dove.svg"
+    ]
+  },
+  {
+    "id": "bot",
+    "path": "details/icons/nav/bot.svg",
+    "description": "Scheduler robot",
+    "category": "nav",
+    "aliases": [
+      "scheduler bot",
+      "assistant"
+    ],
+    "keywords": [
+      "scheduler",
+      "robot",
+      "auto",
+      "assistant"
+    ],
+    "legacyPaths": [
+      "details/images/buttons, nav, UI/scheduler bot.svg"
+    ]
+  },
+  {
+    "id": "calendar",
+    "path": "details/icons/nav/calendar.svg",
+    "description": "Calendar page",
+    "category": "nav",
+    "aliases": [
+      "calendar tab",
+      "schedule"
+    ],
+    "keywords": [
+      "calendar",
+      "date",
+      "month",
+      "plan"
+    ],
+    "legacyPaths": [
+      "details/images/buttons, nav, UI/calendar.svg",
+      "Assets/images/calendar.svg"
+    ]
+  },
+  {
+    "id": "clock",
+    "path": "details/icons/nav/clock.svg",
+    "description": "Wall clock",
+    "category": "nav",
+    "aliases": [
+      "time"
+    ],
+    "keywords": [
+      "clock",
+      "time",
+      "hour"
+    ],
+    "legacyPaths": [
+      "details/images/routines/clock.svg",
+      "Assets/images/clock.svg"
+    ]
+  },
+  {
+    "id": "exclamation",
+    "path": "details/icons/nav/exclamation.svg",
+    "description": "Red exclamation mark",
+    "category": "nav",
+    "aliases": [
+      "urgent",
+      "urgency",
+      "important",
+      "alert"
+    ],
+    "keywords": [
+      "urgent",
+      "important",
+      "alert",
+      "deadline",
+      "priority"
+    ],
+    "legacyPaths": [
+      "details/images/buttons, nav, UI/exclamation.svg"
+    ]
+  },
+  {
+    "id": "gears",
+    "path": "details/icons/nav/gears.svg",
+    "description": "Two gears",
+    "category": "nav",
+    "aliases": [
+      "settings"
+    ],
+    "keywords": [
+      "settings",
+      "options",
+      "config"
+    ],
+    "legacyPaths": [
+      "details/images/buttons, nav, UI/gears.svg",
+      "Assets/images/gears.svg"
+    ]
+  },
+  {
+    "id": "moon",
+    "path": "details/icons/nav/moon.svg",
+    "description": "Crescent moon",
+    "category": "nav",
+    "aliases": [
+      "night",
+      "sleep"
+    ],
+    "keywords": [
+      "moon",
+      "night",
+      "sleep",
+      "bedtime",
+      "dark mode"
+    ],
+    "legacyPaths": [
+      "details/images/buttons, nav, UI/moon.svg",
+      "Assets/images/moon.svg"
+    ]
+  },
+  {
+    "id": "news",
+    "path": "details/icons/nav/news.png",
+    "description": "Newspaper with coffee mug (used as the Today tab)",
+    "category": "nav",
+    "aliases": [
+      "today",
+      "today tab",
+      "morning paper"
+    ],
+    "keywords": [
+      "today",
+      "news",
+      "morning",
+      "daily"
+    ],
+    "legacyPaths": [
+      "details/images/routines/todo.png",
+      "Assets/images/todo.png"
+    ]
+  },
+  {
+    "id": "save",
+    "path": "details/icons/nav/save.svg",
+    "description": "Floppy disk save",
+    "category": "nav",
+    "aliases": [
+      "save button"
+    ],
+    "keywords": [
+      "save",
+      "store",
+      "backup"
+    ],
+    "legacyPaths": [
+      "details/images/buttons, nav, UI/save.svg",
+      "Assets/images/save.svg"
+    ]
+  },
+  {
+    "id": "stop",
+    "path": "details/icons/nav/stop.svg",
+    "description": "Red stop sign",
+    "category": "nav",
+    "aliases": [
+      "halt"
+    ],
+    "keywords": [
+      "stop",
+      "pause",
+      "end"
+    ],
+    "legacyPaths": [
+      "details/images/buttons, nav, UI/stop.svg"
+    ]
+  },
+  {
+    "id": "target",
+    "path": "details/icons/nav/target.png",
+    "description": "Dartboard with arrow",
+    "category": "nav",
+    "aliases": [
+      "goal",
+      "bullseye"
+    ],
+    "keywords": [
+      "goal",
+      "target",
+      "focus",
+      "aim"
+    ],
+    "legacyPaths": [
+      "details/images/buttons, nav, UI/target.png"
+    ]
+  },
+  {
+    "id": "thumbsdown",
+    "path": "details/icons/nav/thumbsdown.svg",
+    "description": "Thumbs down",
+    "category": "nav",
+    "aliases": [
+      "dislike",
+      "no"
+    ],
+    "keywords": [
+      "reject",
+      "bad",
+      "no"
+    ],
+    "legacyPaths": [
+      "details/images/buttons, nav, UI/thumbs down.svg"
+    ]
+  },
+  {
+    "id": "thumbsup",
+    "path": "details/icons/nav/thumbsup.svg",
+    "description": "Thumbs up",
+    "category": "nav",
+    "aliases": [
+      "like",
+      "yes"
+    ],
+    "keywords": [
+      "approve",
+      "good",
+      "yes"
+    ],
+    "legacyPaths": [
+      "details/images/buttons, nav, UI/thumbs up.svg"
+    ]
+  },
+  {
+    "id": "timer",
+    "path": "details/icons/nav/timer.png",
+    "description": "Kitchen/countdown timer",
+    "category": "nav",
+    "aliases": [
+      "countdown"
+    ],
+    "keywords": [
+      "timer",
+      "countdown",
+      "minutes"
+    ],
+    "legacyPaths": [
+      "details/images/uncategorized/timer.png",
+      "Assets/images/timer.png"
+    ]
+  },
+  {
+    "id": "bathroom",
+    "path": "details/icons/routines/bathroom.svg",
+    "description": "Bathroom",
+    "category": "routines",
+    "aliases": [
+      "toilet"
+    ],
+    "keywords": [
+      "bathroom",
+      "toilet"
+    ],
+    "legacyPaths": [
+      "details/images/routines/bathroom.svg",
+      "Assets/images/bathroom.svg"
+    ]
+  },
+  {
+    "id": "dishes",
+    "path": "details/icons/routines/dishes.svg",
+    "description": "Dishes",
+    "category": "routines",
+    "aliases": [
+      "wash dishes"
+    ],
+    "keywords": [
+      "dishes",
+      "kitchen",
+      "chores"
+    ],
+    "legacyPaths": [
+      "details/images/routines/dishes.svg",
+      "Assets/images/dishes.svg"
+    ]
+  },
+  {
+    "id": "evening",
+    "path": "details/icons/routines/evening.png",
+    "description": "Evening routine",
+    "category": "routines",
+    "aliases": [
+      "evening routine",
+      "night routine"
+    ],
+    "keywords": [
+      "evening",
+      "night",
+      "routine"
+    ],
+    "legacyPaths": [
+      "details/images/routines/evening-routine.png",
+      "Assets/images/evening-routine.png"
+    ]
+  },
+  {
+    "id": "face",
+    "path": "details/icons/routines/face.png",
+    "description": "Wash face",
+    "category": "routines",
+    "aliases": [
+      "wash face",
+      "skincare"
+    ],
+    "keywords": [
+      "face",
+      "skincare",
+      "wash"
+    ],
+    "legacyPaths": [
+      "details/images/routines/wash-face.png",
+      "Assets/images/wash-face.png"
+    ]
+  },
+  {
+    "id": "laundry",
+    "path": "details/icons/routines/laundry.svg",
+    "description": "Laundry machine",
+    "category": "routines",
+    "aliases": [
+      "washing"
+    ],
+    "keywords": [
+      "laundry",
+      "clothes",
+      "chores"
+    ],
+    "legacyPaths": [
+      "details/images/routines/laundry.svg",
+      "Assets/images/laundry.svg"
+    ]
+  },
+  {
+    "id": "litterbox",
+    "path": "details/icons/routines/litterbox.svg",
+    "description": "Cat litter box",
+    "category": "routines",
+    "aliases": [
+      "litter",
+      "cat"
+    ],
+    "keywords": [
+      "litter",
+      "cat",
+      "pet",
+      "chores"
+    ],
+    "legacyPaths": [
+      "details/images/routines/litterbox.svg",
+      "Assets/images/litterbox.svg"
+    ]
+  },
+  {
+    "id": "mop",
+    "path": "details/icons/routines/mop.svg",
+    "description": "Mop and bucket",
+    "category": "routines",
+    "aliases": [
+      "cleaning",
+      "mop floors"
+    ],
+    "keywords": [
+      "mop",
+      "clean",
+      "floor",
+      "chores"
+    ],
+    "legacyPaths": [
+      "details/images/routines/cleaning-mop.svg",
+      "Assets/images/cleaning-mop.svg"
+    ]
+  },
+  {
+    "id": "morning",
+    "path": "details/icons/routines/morning.png",
+    "description": "Morning routine",
+    "category": "routines",
+    "aliases": [
+      "morning routine"
+    ],
+    "keywords": [
+      "morning",
+      "wake",
+      "routine"
+    ],
+    "legacyPaths": [
+      "details/images/routines/morning-routine.png",
+      "Assets/images/morning-routine.png"
+    ]
+  },
+  {
+    "id": "shower",
+    "path": "details/icons/routines/shower.png",
+    "description": "Shower head",
+    "category": "routines",
+    "aliases": [
+      "shower head"
+    ],
+    "keywords": [
+      "shower",
+      "bathe",
+      "hygiene"
+    ],
+    "legacyPaths": [
+      "details/images/routines/shower.png"
+    ]
+  },
+  {
+    "id": "teeth",
+    "path": "details/icons/routines/teeth.png",
+    "description": "Brush teeth",
+    "category": "routines",
+    "aliases": [
+      "brush teeth",
+      "toothbrush"
+    ],
+    "keywords": [
+      "teeth",
+      "brush",
+      "dental"
+    ],
+    "legacyPaths": [
+      "details/images/routines/brush-teeth.png",
+      "Assets/images/brush-teeth.png"
+    ]
+  },
+  {
+    "id": "trash",
+    "path": "details/icons/routines/trash.svg",
+    "description": "Trash bin",
+    "category": "routines",
+    "aliases": [
+      "garbage",
+      "take out trash"
+    ],
+    "keywords": [
+      "trash",
+      "garbage",
+      "chores"
+    ],
+    "legacyPaths": [
+      "details/images/routines/trash.svg",
+      "Assets/images/trash.svg"
+    ]
+  },
+  {
+    "id": "fall",
+    "path": "details/icons/seasons/fall.svg",
+    "description": "Brown autumn leaf",
+    "category": "seasons",
+    "aliases": [
+      "autumn",
+      "leaf"
+    ],
+    "keywords": [
+      "fall",
+      "autumn",
+      "leaf",
+      "september",
+      "october"
+    ],
+    "legacyPaths": [
+      "details/images/buttons, nav, UI/leaf.svg"
+    ]
+  },
+  {
+    "id": "camera",
+    "path": "details/icons/travel/camera.svg",
+    "description": "Camera",
+    "category": "travel",
+    "aliases": [
+      "photos"
+    ],
+    "keywords": [
+      "camera",
+      "photo",
+      "sightseeing"
+    ],
+    "legacyPaths": [
+      "details/images/vacation/camera.svg"
+    ]
+  },
+  {
+    "id": "cocktail",
+    "path": "details/icons/travel/cocktail.svg",
+    "description": "Pina colada",
+    "category": "travel",
+    "aliases": [
+      "pina colada",
+      "tropical drink"
+    ],
+    "keywords": [
+      "vacation",
+      "beach",
+      "drink",
+      "tropical",
+      "resort"
+    ],
+    "legacyPaths": [
+      "details/images/vacation/pina colada.svg"
+    ]
+  },
+  {
+    "id": "cruise",
+    "path": "details/icons/travel/cruise.svg",
+    "description": "Cruise ship",
+    "category": "travel",
+    "aliases": [
+      "cruise ship",
+      "boat trip"
+    ],
+    "keywords": [
+      "cruise",
+      "ship",
+      "boat",
+      "vacation",
+      "trip"
+    ],
+    "legacyPaths": [
+      "details/images/vacation/cruise.svg"
+    ]
+  },
+  {
+    "id": "flight",
+    "path": "details/icons/travel/flight.svg",
+    "description": "Airplane",
+    "category": "travel",
+    "aliases": [
+      "plane",
+      "airport",
+      "fly"
+    ],
+    "keywords": [
+      "flight",
+      "plane",
+      "airport",
+      "trip"
+    ],
+    "legacyPaths": [
+      "details/images/vacation/flight.svg"
+    ]
+  },
+  {
+    "id": "suitcase",
+    "path": "details/icons/travel/suitcase.svg",
+    "description": "Suitcase",
+    "category": "travel",
+    "aliases": [
+      "travel bag",
+      "luggage"
+    ],
+    "keywords": [
+      "vacation",
+      "travel",
+      "trip",
+      "packing",
+      "luggage"
+    ],
+    "legacyPaths": [
+      "details/images/vacation/travel bag.svg"
+    ]
+  },
+  {
+    "id": "waves",
+    "path": "details/icons/travel/waves.svg",
+    "description": "Ocean waves",
+    "category": "travel",
+    "aliases": [
+      "beach",
+      "ocean"
+    ],
+    "keywords": [
+      "vacation",
+      "beach",
+      "ocean",
+      "swim",
+      "sea"
+    ],
+    "legacyPaths": [
+      "details/images/vacation/waves.svg"
+    ]
+  },
+  {
+    "id": "hardday",
+    "path": "details/icons/wellness/hardday.png",
+    "description": "Hard Day",
+    "category": "wellness",
+    "aliases": [
+      "hard day",
+      "rough day"
+    ],
+    "keywords": [
+      "hard day",
+      "rough",
+      "support"
+    ],
+    "legacyPaths": [
+      "details/images/health and wellness/hard-day.png",
+      "Assets/images/hard-day.png"
+    ]
+  },
+  {
+    "id": "helps",
+    "path": "details/icons/wellness/helps.png",
+    "description": "Things that help",
+    "category": "wellness",
+    "aliases": [
+      "things that help",
+      "care helps"
+    ],
+    "keywords": [
+      "help",
+      "coping",
+      "care"
+    ],
+    "legacyPaths": [
+      "details/images/health and wellness/things-that-help.png",
+      "Assets/images/things-that-help.png"
+    ]
+  },
+  {
+    "id": "meds",
+    "path": "details/icons/wellness/meds.png",
+    "description": "Pill capsule",
+    "category": "wellness",
+    "aliases": [
+      "medication",
+      "pills"
+    ],
+    "keywords": [
+      "meds",
+      "pills",
+      "medication"
+    ],
+    "legacyPaths": [
+      "details/images/health and wellness/meds.png",
+      "Assets/images/meds.png"
+    ]
+  },
+  {
+    "id": "minimum",
+    "path": "details/icons/wellness/minimum.png",
+    "description": "Bare Minimum Day",
+    "category": "wellness",
+    "aliases": [
+      "bare minimum",
+      "bare minimum day"
+    ],
+    "keywords": [
+      "bare minimum",
+      "low energy"
+    ],
+    "legacyPaths": [
+      "details/images/health and wellness/bare-minimum.png",
+      "Assets/images/bare-minimum.png"
+    ]
+  },
+  {
+    "id": "notebook",
+    "path": "details/icons/wellness/notebook.png",
+    "description": "Notebook with pen (Daily Journal)",
+    "category": "wellness",
+    "aliases": [
+      "daily journal",
+      "journal",
+      "diary"
+    ],
+    "keywords": [
+      "notebook",
+      "journal",
+      "write",
+      "diary",
+      "reflect"
+    ],
+    "legacyPaths": [
+      "details/images/health and wellness/daily-journal.png",
+      "Assets/images/daily-journal.png"
+    ]
+  },
+  {
+    "id": "notes",
+    "path": "details/icons/wellness/notes.svg",
+    "description": "Spiral notepad (Notes tab)",
+    "category": "wellness",
+    "aliases": [
+      "notes tab",
+      "notepad"
+    ],
+    "keywords": [
+      "notes",
+      "notepad",
+      "write"
+    ],
+    "legacyPaths": [
+      "details/images/health and wellness/notes.svg",
+      "Assets/images/notes.svg"
+    ]
+  },
+  {
+    "id": "reachout",
+    "path": "details/icons/wellness/reachout.png",
+    "description": "Reach out to someone",
+    "category": "wellness",
+    "aliases": [
+      "reach out"
+    ],
+    "keywords": [
+      "reach out",
+      "talk",
+      "friend",
+      "support"
+    ],
+    "legacyPaths": [
+      "details/images/health and wellness/reach-out.png",
+      "Assets/images/reach-out.png"
+    ]
+  },
+  {
+    "id": "senses",
+    "path": "details/icons/wellness/senses.png",
+    "description": "Head with lotus (grounding)",
+    "category": "wellness",
+    "aliases": [
+      "grounding",
+      "5 senses"
+    ],
+    "keywords": [
+      "senses",
+      "grounding",
+      "calm",
+      "mindful"
+    ],
+    "legacyPaths": [
+      "details/images/health and wellness/senses.png",
+      "Assets/images/senses.png"
+    ]
+  },
+  {
+    "id": "slowdown",
+    "path": "details/icons/wellness/slowdown.png",
+    "description": "Slow down",
+    "category": "wellness",
+    "aliases": [
+      "slow down"
+    ],
+    "keywords": [
+      "slow",
+      "rest",
+      "calm"
+    ],
+    "legacyPaths": [
+      "details/images/health and wellness/slow down.png"
+    ]
+  },
+  {
+    "id": "briefcase",
+    "path": "details/icons/work/briefcase.svg",
+    "description": "Briefcase (work shifts)",
+    "category": "work",
+    "aliases": [
+      "work",
+      "job",
+      "shift",
+      "office"
+    ],
+    "keywords": [
+      "work",
+      "job",
+      "shift",
+      "office",
+      "briefcase"
+    ],
+    "legacyPaths": [
+      "details/images/buttons, nav, UI/work.svg",
+      "Assets/images/work.svg"
+    ]
+  },
+  {
+    "id": "call",
+    "path": "details/icons/work/call.svg",
+    "description": "Phone call",
+    "category": "work",
+    "aliases": [
+      "phone call",
+      "phone"
+    ],
+    "keywords": [
+      "call",
+      "phone",
+      "ring"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/call.svg"
+    ]
+  },
+  {
+    "id": "clipboard",
+    "path": "details/icons/work/clipboard.svg",
+    "description": "Memo page with pencil (clipboard role)",
+    "category": "work",
+    "aliases": [
+      "memo",
+      "task list",
+      "checklist"
+    ],
+    "keywords": [
+      "clipboard",
+      "memo",
+      "tasks",
+      "list",
+      "notes"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/memo.svg"
+    ]
+  },
+  {
+    "id": "commute",
+    "path": "details/icons/work/commute.svg",
+    "description": "Commute vehicle",
+    "category": "work",
+    "aliases": [
+      "drive",
+      "travel to work"
+    ],
+    "keywords": [
+      "commute",
+      "drive",
+      "bus",
+      "car"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/commute.svg"
+    ]
+  },
+  {
+    "id": "graduation",
+    "path": "details/icons/work/graduation.svg",
+    "description": "Graduation cap",
+    "category": "work",
+    "aliases": [
+      "grad",
+      "commencement"
+    ],
+    "keywords": [
+      "graduation",
+      "school",
+      "degree",
+      "ceremony"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/graduation.svg"
+    ]
+  },
+  {
+    "id": "homework",
+    "path": "details/icons/work/homework.svg",
+    "description": "Books and homework",
+    "category": "work",
+    "aliases": [
+      "hw",
+      "school",
+      "study"
+    ],
+    "keywords": [
+      "homework",
+      "school",
+      "study",
+      "class",
+      "assignment"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/hw.svg",
+      "Assets/images/hw.svg"
+    ]
+  },
+  {
+    "id": "meeting",
+    "path": "details/icons/work/meeting.svg",
+    "description": "Virtual meeting on a screen",
+    "category": "work",
+    "aliases": [
+      "virtual meeting",
+      "zoom",
+      "video call"
+    ],
+    "keywords": [
+      "meeting",
+      "zoom",
+      "teams",
+      "video",
+      "call"
+    ],
+    "legacyPaths": [
+      "details/images/events and activities/virtual meeting.svg"
+    ]
+  }
+]
