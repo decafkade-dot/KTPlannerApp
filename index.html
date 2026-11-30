@@ -128,11 +128,10 @@ img.img-missing { visibility: hidden; }
 }
 /* Dark mode: the caramel accent turns light, so text and check marks
    sitting on it (and on the pastel chips) turn dark to stay readable. */
-[data-theme="dark"] :is(.modal-submit, .money-tab.active, .cat-btn.active, .meal-choice-btn.active, .meal-log-btn.on,
+[data-theme="dark"] :is(.modal-submit, .money-tab.active, .cat-btn.active,
   .paycheck-tool-btn.on, .paycheck-drag-ghost, .day-todo-add button, .care-person-add button, .care-scale button.active,
-  .time-row-now, .chore-day-btn.active, .chore-day-btn.active b, .home-water-add, .bill-sched-tag, .meal-prep-when) { color: var(--bg); }
-[data-theme="dark"] .meal-prep-when.warn { color: var(--danger); }
-[data-theme="dark"] :is(.check-box, .day-todo-check, .bill-check, .med-check) svg { stroke: var(--bg); }
+  .time-row-now, .chore-day-btn.active, .chore-day-btn.active b, .bill-sched-tag) { color: var(--bg); }
+[data-theme="dark"] :is(.check-box, .day-todo-check, .bill-check) svg { stroke: var(--bg); }
 [data-theme="dark"] .paycheck-card.overdraft { background: linear-gradient(180deg, var(--bg-card), var(--danger-light)); }
 [data-theme="dark"] .paycheck-pool-row.next-month { background: var(--caramel-light); }
 
@@ -209,10 +208,7 @@ select:focus-visible {
 }
 /* The picture points right; left is a mirror image so the curve still
    reads naturally. */
-.arrow-icon.dir-right { transform: none; }
-.arrow-icon.dir-left  { transform: scaleX(-1); }
-.arrow-icon.dir-up    { transform: rotate(-90deg); }
-.arrow-icon.dir-down  { transform: rotate(90deg); }
+
 .arrow-icon.small { width: 12px; height: 12px; }
 .arrow-icon.arrow-text { width: auto; height: auto; transform: none; font-size: 20px; line-height: 1; font-weight: 700; }
 .arrow-icon.arrow-text.small { font-size: 15px; margin-right: 2px; }
@@ -375,7 +371,7 @@ body { background: var(--bg); }
   .book-tab-sticker { width: 24px; height: 24px; }
   .book-tab-label { font-size: 13px; }
   .app { padding-bottom: calc(var(--phone-tabs-h) + var(--care-dock-h) + var(--safe-bottom)); }
-  .water-tab { display: none; }
+
   body .cleaning-picker-sheet { bottom: calc(var(--phone-tabs-h) + var(--care-dock-h) + var(--safe-bottom) + 10px); }
 }
 
@@ -403,14 +399,8 @@ body { background: var(--bg); }
 }
 
 /* ── Home ── */
-.home-water { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 14px; }
-.home-water-bottle { width: 34px; height: 56px; flex-shrink: 0; border: none; background: none; padding: 0; cursor: pointer; }
-.home-water-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.home-water-text b { font-size: 17px; color: var(--espresso); }
-.home-water-text span { font-size: 13px; color: var(--text-muted); }
-.home-water-add { flex-shrink: 0; border: 1px solid var(--border-soft); background: var(--pal-blue, #DCE6FF); color: var(--espresso); border-radius: 999px; padding: 7px 14px; font-size: 14px; cursor: pointer; }
-.water-tab-bottle { display: block; width: 28px; height: 46px; }
-@media (min-width: 800px) { .home-water { display: none; } }  /* wide screens: it's with the side buttons */
+
+  /* wide screens: it's with the side buttons */
 .home-section .collapse-body { padding-top: 4px; }
 .home-index-head { text-align: center; padding: 4px 8px 16px; }
 .home-index-title {
@@ -1015,7 +1005,6 @@ body.paycheck-dragging .paycheck-pool-row {
 .sticky-add:active { background: var(--espresso-light); }
 
 /* ── Counter ── */
-.counter-unit { font-size: 13px; color: var(--text-muted); }
 
 /* ── Toggle ── */
 .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; }
@@ -1038,12 +1027,6 @@ body.paycheck-dragging .paycheck-pool-row {
 }
 .text-area:focus { border-color: var(--latte); }
 .text-area::placeholder { color: var(--text-muted); }
-.num-input {
-  width: 70px; padding: 6px 8px; border-radius: var(--radius-xs);
-  border: 1px solid var(--border); background: var(--bg-input);
-  color: var(--text); font-size: 15px; text-align: center; outline: none;
-}
-.num-input:focus { border-color: var(--latte); }
 
 /* ── Schedule / Planner ── */
 .month-card { overflow: hidden; }
@@ -1474,86 +1457,6 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 .home-money-btns { display: flex; gap: 10px; }
 .home-money-btns .add-btn { flex: 1; min-width: 0; margin: 0; }
 
-/* ── Health ── */
-.water-card { overflow: hidden; }
-.water-wrap {
-  display: flex; align-items: center; justify-content: center; gap: 18px;
-  padding: 10px 0 4px;
-}
-/* SVG-based bottle button (replaces the pure-CSS bottle shape).
-   Water fill height is driven by JS via the two rects inside. */
-.water-bottle-btn {
-  width: 130px; height: 280px; border: 0; background: transparent; padding: 0;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  filter: drop-shadow(0 6px 10px rgba(40,100,160,0.14));
-  transition: transform 0.15s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.water-bottle-btn:active { transform: scale(0.96); }
-.water-bottle-svg { width: 100%; height: 100%; display: block; }
-.water-bottle-svg rect { transition: y 0.45s ease, height 0.45s ease; }
-
-.water-bottle {
-  width: 72px; height: 172px; border: none; background: transparent;
-  position: relative; cursor: pointer; filter: drop-shadow(0 6px 10px rgba(40,100,160,0.13));
-}
-.water-count { font-size: 30px; font-weight: 800; color: var(--espresso); line-height: 1.2; }
-.water-praise { font-size: 14px; color: var(--success); min-height: 20px; margin-top: 6px; font-weight: 700; }
-.water-side { max-width: 170px; }
-.water-reset {
-  margin-top: 10px; border: 1px solid var(--border); background: var(--bg-input);
-  color: var(--text-secondary); border-radius: 999px; padding: 6px 10px;
-  font-size: 12px; cursor: pointer;
-}
-.meal-choice-row { display: grid; grid-template-columns: 82px 1fr; align-items: center; gap: 8px; }
-.meal-choice-label { font-size: 13px; font-weight: 700; color: var(--espresso); }
-.meal-choice-options { display: flex; flex-wrap: wrap; gap: 6px; }
-.meal-choice-btn {
-  border: 1px solid var(--border); background: var(--bg-input); color: var(--text-secondary);
-  border-radius: 999px; padding: 7px 10px; font-size: 13px; cursor: pointer;
-}
-.meal-choice-btn.active { background: var(--espresso); border-color: var(--espresso); color: #fff; }
-.grocery-controls {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  margin: 10px 0 12px;
-}
-.grocery-controls input { width: 74px; }
-.grocery-list { display: grid; gap: 8px; }
-.grocery-row {
-  display: flex; justify-content: space-between; gap: 10px;
-  padding: 8px 0; border-bottom: 1px solid var(--border-soft);
-  font-size: 14px;
-}
-.grocery-row:last-child { border-bottom: none; }
-.grocery-qty { font-weight: 700; color: var(--espresso); text-align: right; white-space: nowrap; }
-.page-back-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  margin: 0 0 10px; padding: 6px 12px 6px 8px; border-radius: 999px;
-  border: 1px solid var(--border-soft); background: var(--bg-card);
-  color: var(--espresso); font-size: 14px; cursor: pointer;
-}
-.grocery-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; }
-.grocery-summary-num { font-family: var(--font-display); font-size: 21.5px; color: var(--espresso); }
-.grocery-summary-label { font-size: 12px; color: var(--text-muted); }
-.grocery-item .grocery-qty { font-size: 15px; }
-.grocery-item.checked .grocery-qty { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--nude); }
-.grocery-note { margin-top: 10px; }
-
-.med-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border-soft); cursor: pointer; }
-.med-row:last-child { border-bottom: none; }
-.med-check {
-  width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0;
-  border: 2px solid var(--border); background: var(--bg-input);
-  display: flex; align-items: center; justify-content: center; transition: all 0.25s;
-}
-.med-row.taken .med-check { background: var(--success); border-color: var(--success); }
-.med-check svg { width: 12px; height: 12px; stroke: #fff; stroke-width: 2.5; opacity: 0; }
-.med-row.taken .med-check svg { opacity: 1; }
-.med-name { font-size: 15px; color: var(--text); }
-.med-row.taken .med-name { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--nude); }
-.med-dose { font-size: 12px; color: var(--text-muted); }
-.med-sched { font-size: 11px; font-weight: 600; color: var(--latte); background: var(--latte-light); padding: 2px 8px; border-radius: 10px; display: inline-block; margin-top: 2px; }
-
 /* ── Modal ── */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 300;
@@ -1900,12 +1803,6 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
   font-size: 12px; color: var(--text-muted); line-height: 1.3;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.wg-meals {
-  display: flex; flex-wrap: wrap; gap: 12px;
-  margin-top: 2px; padding-top: 5px; border-top: 1px dashed var(--border-soft);
-}
-.wg-meal { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--text-secondary); }
-.wg-meal-icon { --sticker-size: 18px; }
 
 /* ── Today: color-coded to-do groups, the time list, notes ── */
 .todo-group {
@@ -1951,34 +1848,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 .chores-week-label { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .chores-week-label b { font-size: 16px; color: var(--espresso); }
 .chores-week-label span { font-size: 13px; color: var(--text-muted); }
-.meal-log { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; cursor: default; }
-.meal-log-btn {
-  display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px 3px 5px;
-  border-radius: 999px; border: 1px solid var(--border-soft); background: var(--bg-card);
-  font-size: 13px; color: var(--text-secondary); cursor: pointer; -webkit-tap-highlight-color: transparent;
-}
-.meal-log-btn.on { background: var(--espresso); border-color: var(--espresso); color: #fff; }
-.meal-log-icon { --sticker-size: 18px; }
-.meal-log-x { display: inline-flex; align-items: center; justify-content: center; width: 18px; font-size: 11px; font-weight: 800; }
-/* Health: eating this week */
-.eat-totals { display: flex; gap: 10px; margin: 4px 0 12px; }
-.eat-total { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 12px; background: var(--bg-input); }
-.eat-total b { font-size: 22px; color: var(--espresso); line-height: 1.2; }
-.eat-total span { font-size: 12.5px; color: var(--text-muted); }
-.eat-total-icon { --sticker-size: 26px; }
-.eat-total .meal-log-x { width: 26px; height: 26px; font-size: 15px; color: var(--text-muted); }
-.eat-grid { display: grid; grid-template-columns: 70px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; }
-.eat-day { text-align: center; font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
-.eat-day.today { color: var(--espresso); }
-.eat-meal { font-size: 13px; color: var(--text-secondary); }
-.eat-cell {
-  height: 40px; border-radius: 10px; border: 1px dashed var(--border); background: var(--bg-input);
-  display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
-}
-.eat-cell.ate, .eat-cell.snack { border-style: solid; border-color: var(--pal-green-strong); background: var(--bg-card); }
-.eat-cell.skipped { border-style: solid; color: var(--text-muted); }
-.eat-cell.future { opacity: 0.35; cursor: default; }
-.eat-cell-icon { --sticker-size: 24px; }
+
 .time-row-btn { width: auto; align-self: flex-start; margin: 6px 0 0; padding: 6px 14px; border-style: solid; }
 .time-row-checklist .check-item { padding: 6px 0; }
 /* The block to do now (or next) — a little bigger than the rest. */
@@ -2039,18 +1909,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
   color: var(--espresso); border-radius: 999px; padding: 5px 10px;
   font-size: 12px; font-weight: 700; cursor: pointer;
 }
-.meal-prep-row { padding: 10px 0; border-bottom: 1px solid var(--border-soft); }
-.meal-prep-label { font-size: 15px; font-weight: 700; color: var(--espresso); margin-bottom: 6px; }
-.meal-prep-controls { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
-.meal-prep-when {
-  display: inline-block; margin-top: 8px; border: none;
-  background: var(--pal-green); color: var(--espresso);
-  border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
-}
-.meal-prep-when.warn { background: var(--danger-light); color: var(--danger); cursor: default; }
-.meal-prep-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.meal-prep-actions .modal-submit, .meal-prep-actions .add-btn { margin: 0; }
-.meal-prep-actions .add-btn { border-style: solid; }
+
 .school-list { margin-top: 4px; }
 .school-done summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--text-muted); padding: 8px 0; }
 .school-add {
@@ -2130,11 +1989,6 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
   display: block; width: 100%; margin-top: 6px; padding: 10px; border: none; background: transparent;
   color: var(--text-secondary); font-size: 15px; cursor: pointer;
 }
-
-/* ── Health: chicken / beef icons on the meal plan ── */
-.meal-choice-btn { display: inline-flex; align-items: center; gap: 5px; }
-.meal-choice-icon { --sticker-size: 16px; }
-.meal-day-icon { --sticker-size: 18px; }
 
 /* ══ Gentle tools: Bare Minimum Day + Hard Day (Home), Dopamine Menu,
    Thought Reset + Daily Journal (Notes). ══ */
@@ -2447,10 +2301,8 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
   <div class="book" id="book">
     <div class="tab-page active" id="page-home"></div>
     <div class="tab-page" id="page-routines"></div>
-    <div class="tab-page" id="page-grocery"></div>
     <div class="tab-page" id="page-calendar"></div>
     <div class="tab-page" id="page-money"></div>
-    <div class="tab-page" id="page-health"></div>
     <div class="tab-page" id="page-notes"></div>
   </div>
   <nav class="book-tabs" id="book-tabs" aria-label="Planner sections"></nav>
@@ -2464,7 +2316,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
     <div class="modal-title">Add Income Source</div>
     <div class="modal-field">
       <div class="field-label">Name</div>
-      <input type="text" class="modal-input" id="income-add-name" placeholder="e.g. Work Check, VA Disability">
+      <input type="text" class="modal-input" id="income-add-name" placeholder="e.g. Paycheck">
     </div>
     <div class="modal-field">
       <div class="field-label">Amount Per Paycheck</div>
@@ -2543,7 +2395,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
     </div>
     <div class="modal-field">
       <div class="field-label">Note (optional)</div>
-      <input type="text" class="modal-input" id="bill-edit-note" placeholder="e.g. AT&T, Netflix">
+      <input type="text" class="modal-input" id="bill-edit-note" placeholder="e.g. Electric company">
     </div>
     <button class="modal-danger" id="bill-edit-delete" style="display:none;margin-bottom:10px;" onclick="deleteBillEdit()">Delete Bill</button>
     <button class="modal-submit" id="bill-edit-save" onclick="saveBillEdit()">Add Bill</button>
@@ -2590,7 +2442,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
     <div class="modal-title" id="deposit-title">Add Deposit</div>
     <div class="modal-field">
       <div class="field-label">What was it?</div>
-      <input type="text" class="modal-input" id="deposit-name" placeholder="e.g. Casino win, birthday cash" maxlength="80">
+      <input type="text" class="modal-input" id="deposit-name" placeholder="e.g. Birthday cash" maxlength="80">
     </div>
     <div class="modal-field">
       <div class="field-label">Amount</div>
@@ -2624,7 +2476,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
     </div>
     <div class="modal-field">
       <div class="field-label">Title</div>
-      <input type="text" class="modal-input" id="ev-title" placeholder="e.g. Dr. Basile, Dentist">
+      <input type="text" class="modal-input" id="ev-title" placeholder="e.g. Dentist">
     </div>
     <div class="modal-field">
       <div class="field-label">Notes</div>
@@ -2676,7 +2528,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
     <div class="modal-title">Add Work Shifts by Date</div>
     <div class="modal-field">
       <div class="field-label">Type each shift on its own line</div>
-      <textarea class="text-area" id="shift-bulk-input" rows="7" placeholder="5/23, 5:30am-3pm&#10;5/24, 10am-6pm&#10;6/2, 8-4"></textarea>
+      <textarea class="text-area" id="shift-bulk-input" rows="7" placeholder="5/23, 9am-5pm&#10;5/24, 10am-6pm&#10;6/2, 8-4"></textarea>
     </div>
     <div class="edit-hint" style="margin-bottom:10px;">Dates can be M/D or M/D/YYYY. I will add or replace one-off work shifts for those exact dates.</div>
     <button class="modal-submit" onclick="saveBulkShifts()">Fill Calendar</button>
@@ -2690,7 +2542,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
     <div class="modal-title">Import Class Syllabus</div>
     <div class="modal-field">
       <div class="field-label">Class Name</div>
-      <input type="text" class="modal-input" id="syllabus-class" placeholder="e.g. EDU 498">
+      <input type="text" class="modal-input" id="syllabus-class" placeholder="e.g. ENG 101">
     </div>
     <div class="modal-field">
       <div class="field-label">Upload text file or paste syllabus text</div>
@@ -2803,7 +2655,6 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 <!-- Quiet message along the bottom (dessert timer) -->
 <div class="care-toast" id="care-toast" role="status" aria-live="polite"></div>
 
-<!-- (Bill Account Modal removed - replaced by bill-edit-modal) -->
 </div>
 
 <!-- Settings Panel -->
@@ -3011,9 +2862,9 @@ SELECT 'Agenda planner sync table is ready' AS status;</pre>
    length on the schedule is the sum of these minutes. */
 const DEFAULT_MORNING_ITEMS = [
   { key: 'breakfast', label: 'Breakfast', minutes: 10 },
-***REMOVED***
+  { key: 'meds', label: 'Medicine', minutes: 5 },
   { key: 'stretch', label: 'Stretch', minutes: 10 },
-***REMOVED***
+  { key: 'washFace', label: 'Wash face', minutes: 3 },
   { key: 'brushTeeth', label: 'Brush teeth', minutes: 2 },
   { key: 'makeBed', label: 'Make the bed', minutes: 5 },
 ];
@@ -3021,7 +2872,7 @@ const DEFAULT_MORNING_ITEMS = [
 const DEFAULT_EVENING_ITEMS = [
   { key: 'dinner', label: 'Dinner', minutes: 20 },
   { key: 'shower', label: 'Shower', minutes: 20 },
-***REMOVED***
+  { key: 'washFace', label: 'Wash face', minutes: 5 },
   { key: 'brushTeeth', label: 'Brush teeth', minutes: 2 },
   { key: 'planTomorrow', label: 'Plan tomorrow', minutes: 10, detail: 'Any to-dos, any bills to plan for' },
   { key: 'sleepBy11', label: 'Sleep by 11 PM', detail: 'At the latest' },
@@ -3055,46 +2906,10 @@ function saveRoutineSetup(setup) {
 }
 function routineMinutes(items) { return items.reduce((sum, i) => sum + (i.minutes || 0), 0); }
 
-const MEDS = {
-  morning: [
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-  ],
-  evening: [
-***REMOVED***
-***REMOVED***
-***REMOVED***
-  ],
-  weekly: [
-***REMOVED***
-  ]
-};
+/* The weekly shot reminder's label (see getShotBlockForDate). */
+const SHOT_LABEL = 'Weekly shot';
 
 const BILL_CATEGORIES = ['Necessities', 'Credit Card Payments', 'Subscriptions', 'Variable', 'Other'];
-const DEFAULT_BILLS = [
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
-];
-
 function normalizeBillCategory(bill) {
   if (BILL_CATEGORIES.includes(bill.category)) return bill.category;
   if (bill.type === 'Necessity') return 'Necessities';
@@ -3154,15 +2969,11 @@ const REMOVED_RANDOM_EXPENSES_KEY = 'gnd-random-expenses-removed';
 const DEPOSITS_KEY = 'gnd-deposits';
 const REMOVED_DEPOSITS_KEY = 'gnd-deposits-removed';
 
+/* Bills come only from saved data (and sync). A browser with nothing saved
+   shows an empty list, and that empty list is never stored or sent up. */
 function getBillsList() {
   const stored = ls('gnd-bills-list', null);
-  let bills = stored;
-  if (bills === null) {
-    bills = DEFAULT_BILLS.map(b => ({ ...b }));
-    lsSeed('gnd-bills-list', bills);
-  }
-
-  if (!Array.isArray(bills)) bills = DEFAULT_BILLS.map(b => ({ ...b }));
+  let bills = Array.isArray(stored) ? stored : [];
 
   let changed = false;
   const removed = getRemovedBills();
@@ -3175,7 +2986,7 @@ function getBillsList() {
   });
   // Tidying an old copy on read isn't an edit: it stays on this device and
   // isn't sent up as if it were newer than changes made elsewhere.
-  if (stored !== null && changed) { try { setItemMakingRoom('gnd-bills-list', JSON.stringify(bills)); } catch {} }
+  if (Array.isArray(stored) && changed) { try { setItemMakingRoom('gnd-bills-list', JSON.stringify(bills)); } catch {} }
   return bills;
 }
 function saveBillsList(b) { lsSave('gnd-bills-list', b); }
@@ -3237,60 +3048,6 @@ const ACCOUNT_COLORS = [
   { id: 'green', label: 'Green', bg: '#E8FFD8', accent: '#A8D88A' },
   { id: 'espresso', label: 'Espresso', bg: 'var(--espresso-light)', accent: 'var(--espresso)' },
 ];
-const WATER_PRAISE = ['Good job.', 'Nice sip.', 'Bottle is building.', 'That counts.', 'Keep it easy.'];
-const MEAL_DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri'];
-const MEAL_DAY_LABELS = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday' };
-const MEAL_OPTIONS = {
-  breakfast: {
-    oatmeal: {
-      label: 'Oatmeal',
-      summary: s => `${s.oatPackets} Quaker oatmeal packets with whole milk, peanut butter, banana, and ham`,
-      calories: s => (s.oatPackets * 100) + (s.oatPackets * 0.5 * 149) + 190 + 105 + 60,
-      groceries: s => [
-        { item: 'Quaker oatmeal packets', qty: s.oatPackets, unit: 'packets' },
-        { item: 'Whole milk', qty: s.oatPackets * 0.5, unit: 'cups' },
-        { item: 'Peanut butter', qty: 2, unit: 'tbsp' },
-        { item: 'Bananas', qty: 1, unit: 'bananas' },
-        { item: 'Ham', qty: 2, unit: 'oz' },
-      ],
-    },
-    eggs: {
-      label: 'Eggs + waffles',
-      summary: () => '3 eggs, 2 waffles, and 3 slices bacon',
-      calories: () => 545,
-      groceries: () => [
-        { item: 'Eggs', qty: 3, unit: 'eggs' },
-        { item: 'Waffles', qty: 2, unit: 'waffles' },
-        { item: 'Bacon', qty: 3, unit: 'slices' },
-      ],
-    },
-  },
-  entree: {
-    chicken: {
-      label: 'Chicken bowl',
-      summary: () => 'Chicken breast, white rice, broccoli, and olive oil',
-      calories: () => 865,
-      groceries: () => [
-        { item: 'Chicken breast, raw', qty: 10, unit: 'oz' },
-        { item: 'White rice, dry', qty: 0.5, unit: 'cups' },
-        { item: 'Broccoli', qty: 2, unit: 'cups' },
-        { item: 'Olive oil or butter', qty: 1, unit: 'tbsp' },
-      ],
-    },
-    beef: {
-      label: 'Beef roast',
-      summary: () => 'Beef roast with carrots and potatoes',
-      calories: () => 1010,
-      groceries: () => [
-        { item: 'Beef chuck roast, raw', qty: 8, unit: 'oz' },
-        { item: 'Potatoes', qty: 12, unit: 'oz' },
-        { item: 'Carrots', qty: 6, unit: 'oz' },
-        { item: 'Olive oil or butter', qty: 1, unit: 'tbsp' },
-      ],
-    },
-  },
-};
-
 const DEFAULT_CLEANING_TASKS = [
   { id: 'dishes', title: 'Dishes' },
   { id: 'laundry', title: 'Laundry' },
@@ -3299,8 +3056,7 @@ const DEFAULT_CLEANING_TASKS = [
   { id: 'bathroom', title: 'Bathroom' },
   { id: 'floors', title: 'Floors' },
 ];
-/* Old seeded chores that are no longer household tasks: meal prep has its
-   own routine now, and room reset isn't on the list. Hidden, not deleted. */
+/* Old seeded chores that are no longer household tasks. Hidden, not deleted. */
 const RETIRED_CLEANING_TASK_IDS = ['meal-prep', 'room-reset'];
 
 /* Usually off work these days (Thu, Sat) — only a hint for planning;
@@ -3309,7 +3065,6 @@ const USUAL_DAYS_OFF = [4, 6];
 
 /* ── Cozy sticker icons inspired by the uploaded planner art ── */
 const THEME_ICONS = {
-  snack: `<svg viewBox="0 0 64 64" fill="none"><path d="M32 19c-4-6-14-7-20-1-7 7-6 21 1 31 4 6 9 9 13 8 2-1 4-2 6-2s4 1 6 2c4 1 9-2 13-8 7-10 8-24 1-31-6-6-16-5-20 1z" fill="#F08A8A"/><path d="M32 19c0-6 3-11 8-13" stroke="#7A5230" stroke-width="3" stroke-linecap="round"/><path d="M35 12c4-6 12-6 15-3-4 5-11 6-15 3z" fill="#8CC97B"/><path d="M19 27c-3 4-3 10-1 15" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></svg>`,
   money: `<svg viewBox="0 -196 1416 1416" fill="none"><path d="M55.351 290.041h1038.391c18.82 0 33.211 14.391 33.211 33.211v645.397c0 18.819-14.391 33.21-33.211 33.21H55.351c-18.819 0-33.21-14.391-33.21-33.21V323.252c0-17.713 14.391-33.211 33.21-33.211z" fill="#9DBE87"/><path d="M954.257 902.227H194.837c0-52.03-43.174-95.204-95.204-95.204V472.7c52.03 0 95.204-43.174 95.204-95.204h759.42c0 52.03 43.175 95.204 95.205 95.204v334.322c-53.137 0-95.205 43.174-95.205 95.204z" fill="#D6F0C5"/><path d="M576.761 790.417c-35.425 0-73.064-13.284-99.632-47.602c-7.75-9.963-5.535-23.247 3.321-30.997c9.963-7.749 23.247-5.535 30.997 3.321c26.568 34.318 67.528 35.425 94.097 26.569c22.14-7.75 35.424-22.141 35.424-37.639c0-14.391-34.317-24.354-64.207-33.21c-46.495-14.392-105.168-30.997-105.168-86.349c0-26.568 16.606-50.923 45.388-65.314c35.425-17.713 95.205-24.355 151.663 16.605c9.963 7.749 12.177 21.034 4.428 30.997c-7.749 9.963-21.034 12.177-30.997 4.428c-37.639-27.676-79.706-26.569-105.168-13.284c-13.284 6.642-22.14 16.605-22.14 26.568c0 21.034 30.996 30.997 73.063 44.281c45.388 13.284 95.205 28.783 95.205 75.278c0 34.318-25.462 65.315-65.315 79.706c-11.07 3.321-26.568 6.642-40.96 6.642z" fill="#131313"/><path d="M574.547 549.085c-12.177 0-22.14-9.963-22.14-22.14v-48.71c0-12.177 9.963-22.14 22.14-22.14s22.14 9.963 22.14 22.14v48.71c0 13.284-9.963 22.14-22.14 22.14z" fill="#131313"/><path d="M574.547 832.484c-12.177 0-22.14-9.963-22.14-22.14v-36.532c0-12.177 9.963-22.14 22.14-22.14s22.14 9.963 22.14 22.14v36.532c0 12.177-9.963 22.14-22.14 22.14z" fill="#131313"/><circle cx="285.613" cy="653.146" r="40.96" fill="#AECD99"/><circle cx="865.695" cy="653.146" r="40.96" fill="#AECD99"/></svg>`,
   sleep: `<svg viewBox="0 0 512 512" fill="none"><circle fill="#F8E99B" cx="252.278" cy="255.998" r="252.278"/><path fill="#F6E27D" d="M252.278 3.724V508.28c139.329 0 252.278-112.949 252.278-252.278S391.608 3.724 252.278 3.724z"/><path fill="#A58868" d="M159.334 329.03c-30.901 0-60.762-14.752-62.018-15.381l17.772-35.648c.227.112 22.906 11.196 44.246 11.196 21.259 0 43.98-11.063 44.204-11.175l17.813 35.627C220.096 314.278 190.235 329.03 159.334 329.03z"/><path fill="#947859" d="M345.223 329.03c-30.901 0-60.762-14.752-62.018-15.381l17.772-35.648c.227.112 22.906 11.196 44.246 11.196 21.259 0 43.981-11.063 44.204-11.175l17.814 35.627C405.985 314.278 376.124 329.03 345.223 329.03z"/><path fill="#A58868" d="M252.278 435.252c-14.643 0-26.556-11.913-26.556-26.556 0-14.643 11.913-26.556 26.556-26.556 14.645 0 26.556 11.913 26.556 26.556 0 14.643-11.911 26.556-26.556 26.556z"/><polygon fill="#3862CC" points="278.834 222.81 192.528 222.81 178.446 188.811 224.112 143.143 185.889 143.143 185.889 103.31 272.195 103.31 286.277 137.31 240.611 182.977 278.834 182.977"/><polygon fill="#3862CC" points="391.695 196.252 305.389 196.252 291.307 162.253 336.973 116.585 298.751 116.585 298.751 76.752 385.056 76.752 399.139 110.752 353.472 156.418 391.695 156.418"/><polygon fill="#3862CC" points="504.556 169.696 418.251 169.696 404.168 135.697 449.835 90.029 411.612 90.029 411.612 50.196 497.918 50.196 512 84.197 466.334 129.863 504.556 129.863"/></svg>`,
   bill: `<svg viewBox="0 0 1024 1024" fill="none"><path d="M853.333333 874.666667H170.666667c-46.933333 0-85.333333-38.4-85.333334-85.333334V343.466667c0-27.733333 12.8-53.333333 36.266667-70.4L512 0l390.4 273.066667c23.466667 14.933333 36.266667 42.666667 36.266667 70.4V789.333333c0 46.933333-38.4 85.333333-85.333334 85.333334z" fill="#78909C"/><path d="M298.666667 21.333333h426.666666v661.333334H298.666667z" fill="#AED581"/><path d="M277.333333 0v704h469.333334V0H277.333333z m426.666667 661.333333H320V42.666667h384v618.666666z" fill="#558B2F"/><path d="M725.333333 64c0 36.266667-6.4 64-42.666666 64s-64-27.733333-64-64 27.733333-42.666667 64-42.666667 42.666667 6.4 42.666666 42.666667zM341.333333 21.333333c36.266667 0 64 6.4 64 42.666667s-27.733333 64-64 64-42.666667-27.733333-42.666666-64 6.4-42.666667 42.666666-42.666667z" fill="#558B2F"/><path d="M512 170.666667m-42.666667 0a42.666667 42.666667 0 1 0 85.333334 0 42.666667 42.666667 0 1 0-85.333334 0Z" fill="#558B2F"/><path d="M512 426.666667m-128 0a128 128 0 1 0 256 0 128 128 0 1 0-256 0Z" fill="#558B2F"/><path d="M853.333333 874.666667H170.666667c-46.933333 0-85.333333-38.4-85.333334-85.333334V362.666667l426.666667 277.333333 426.666667-277.333333v426.666666c0 46.933333-38.4 85.333333-85.333334 85.333334z" fill="#CFD8DC"/></svg>`,
@@ -3351,20 +3106,12 @@ const IMG_ICONS = {
   calendarTab: 'calendar',
   routinesTab: null,         // routines.png removed
   clock: 'clock',
-  healthTab: null,          // health.png removed (Health page goes in section 3)
   payday: null,              // piggy-bank.png removed
   pay: 'pay',
   creditCard: 'cards',       // stand-in for credit-card.png
   notesTab: 'notes',
   moon: 'evening',
   morning: 'morning',
-  eat: null,
-  mealPrep: null,
-  chef: null,
-  chicken: 'chicken',
-  oatmeal: null,
-  eggs: 'waffles',
-  beef: 'beef',
   bathroom: 'bathroom',
   litterbox: 'litterbox',
   laundry: 'laundry',
@@ -3387,10 +3134,6 @@ const IMG_ICONS = {
   reachOut: 'reachout',
   brushTeeth: 'teeth',
   washFace: 'face',
-  appetizers: null,
-  mains: null,
-  sides: null,
-  desserts: null,
   timer: 'timer',
   boxBreathing: null,        // box-breathing.png removed
   careHelps: 'helps',
@@ -3439,15 +3182,14 @@ function arrowIcon(dir = 'right', extra = '') {
   return `<span class="${cls}" aria-hidden="true">${glyph}</span>`;
 }
 
-/* Household task icons: bathroom, litter box, laundry, dishes, trash and
-   meal prep have their own art; anything else (floors, custom) gets the mop. */
+/* Household task icons: bathroom, litter box, laundry, dishes and trash
+   have their own art; anything else (floors, custom) gets the mop. */
 const CLEANING_ICON_RULES = [
   [/bath|toilet|shower|tub/i, 'bathroom'],
   [/litter/i, 'litterbox'],
   [/laundry|clothes/i, 'laundry'],
   [/dish/i, 'dishes'],
   [/trash|garbage|rubbish/i, 'trash'],
-  [/meal|prep|cook/i, 'mealPrep'],
 ];
 function cleaningIconKey(task) {
   const text = `${task?.id || ''} ${task?.title || ''}`;
@@ -3504,8 +3246,29 @@ function isPrioritySyncKey(key) {
     || /^gnd-bills-\d{4}-\d{1,2}$/.test(key) || /^gnd-income-received-/.test(key);
 }
 
+/* Health and meal-plan data was removed from the app. Its keys are deleted
+   on load (purgeRemovedHealthData) and never synced, so no device can push
+   them back or pull them in. */
+const REMOVED_DATA_KEYS = new Set(['gnd-meal-settings', 'gnd-meal-prep-plan']);
+function isRemovedDataKey(key) {
+  const base = String(key || '').replace(/(_ts|_dirty)$/, '');
+  return REMOVED_DATA_KEYS.has(base) || /^gnd-\d{4}-\d{2}-\d{2}-health$/.test(base);
+}
+function purgeRemovedHealthData() {
+  const doomed = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k) continue;
+    const base = k.startsWith(SYNC_BASE_PREFIX) ? k.slice(SYNC_BASE_PREFIX.length)
+      : k.startsWith(SYNC_TIME_PREFIX) ? k.slice(SYNC_TIME_PREFIX.length) : k;
+    if (isRemovedDataKey(base)) doomed.push(k);
+  }
+  doomed.forEach(k => { try { localStorage.removeItem(k); } catch {} });
+  doomed.forEach(k => syncQueue.delete(k));
+}
+
 function isSyncStorageKey(key) {
-  return key.startsWith('gnd-') && !key.endsWith('_ts') && !key.endsWith('_dirty') && key !== 'gnd-supabase';
+  return key.startsWith('gnd-') && !key.endsWith('_ts') && !key.endsWith('_dirty') && key !== 'gnd-supabase' && !isRemovedDataKey(key);
 }
 
 function dirtyFlagKey(key) {
@@ -3521,58 +3284,36 @@ function getSyncableStorageKeys() {
   return keys;
 }
 
-function localSyncRows(keys) {
-  const rows = [];
-  keys.forEach(key => {
-    try {
-      rows.push({ data_key: key, data_value: JSON.parse(localStorage.getItem(key)) });
-    } catch (e) {
-      console.warn('Skipping unsyncable local value:', key, e);
-    }
-  });
-  return rows;
-}
-
 function readStorageJson(raw, fallback = null) {
   try { return raw === null ? fallback : JSON.parse(raw); } catch { return fallback; }
 }
 
-function billComparable(bill) {
-  return {
-    key: bill.key || '',
-    name: bill.name || '',
-    amount: Number(bill.amount || 0),
-    day: Math.max(1, Math.min(31, parseInt(bill.day, 10) || 1)),
-    category: normalizeBillCategory(bill),
-    source: bill.source || '',
-    note: bill.note || '',
-  };
-}
-
-function sameBillCore(a, b) {
-  return JSON.stringify(billComparable(a)) === JSON.stringify(billComparable(b));
-}
-
+/* There are no built-in bills, so a list "looks like the defaults" when it
+   holds no bills at all: that's what a fresh browser has before its first pull. */
 function billsListLooksLikeDefaults(bills) {
-  if (!Array.isArray(bills) || bills.length !== DEFAULT_BILLS.length) return false;
-  return DEFAULT_BILLS.every(def => {
-    const bill = bills.find(b => b && b.key === def.key);
-    return bill && sameBillCore(bill, def);
-  });
+  return !Array.isArray(bills) || !bills.some(b => b && b.key);
 }
 
 function billsListHasUserWork(bills) {
-  if (!Array.isArray(bills)) return false;
-  return bills.some(bill => {
-    const def = DEFAULT_BILLS.find(d => d.key === bill.key);
-    return !def || !sameBillCore(bill, def);
-  });
+  return Array.isArray(bills) && bills.some(b => b && b.key);
 }
 
+/* An account the planner made on its own: one named after a bill's
+   "paid from", or a credit card added with its starting limit, untouched. */
+const SEEDED_CARD_LIMITS = { 'discover': 800, 'capital one': 1000 };
+function accountLooksSeeded(acct, fromBills) {
+  if (!isPlainObject(acct)) return false;
+  if (fromBills.some(a => a.id === acct.id && a.name === acct.name && Number(acct.startingBalance || 0) === 0
+    && Object.keys(acct).every(k => ['id', 'name', 'startingBalance', 'color'].includes(k)))) return true;
+  const limit = SEEDED_CARD_LIMITS[String(acct.name || '').trim().toLowerCase()];
+  return limit !== undefined && acct.id === seededAccountId(acct.name) && Number(acct.startingBalance || 0) === 0
+    && Number(acct.creditLimit) === limit
+    && Object.keys(acct).every(k => ['id', 'name', 'startingBalance', 'color', 'creditLimit'].includes(k));
+}
 function accountsListLooksSeeded(accounts) {
   if (!Array.isArray(accounts)) return false;
-  const seeded = defaultAccountsFromBills();
-  return JSON.stringify(accounts) === JSON.stringify(seeded);
+  const fromBills = defaultAccountsFromBills();
+  return accounts.every(a => accountLooksSeeded(a, fromBills));
 }
 
 function demoteDefaultSeedDirtyFlags() {
@@ -3595,6 +3336,7 @@ function shouldKeepLocalInsteadOfRemote(key, localRaw, remoteValue) {
   if (localRaw === null) return false;
   const localValue = readStorageJson(localRaw, null);
   if (key === 'gnd-bills-list') {
+    // The server holding no bills never wipes the bills this device has.
     return billsListLooksLikeDefaults(remoteValue) && billsListHasUserWork(localValue);
   }
   if (key === 'gnd-transactions') {
@@ -3623,6 +3365,25 @@ function mergedRemoteValueWithLocalWork(key, localRaw, remoteValue) {
     return sameJson(merged, remoteValue) ? null : merged;
   }
   return null;
+}
+
+/* An empty bills list only goes up when bills were deleted here on purpose
+   (they're in the removed list). Otherwise it's a browser that hasn't pulled
+   yet, and sending it could look like "no bills" to other devices. */
+function isUnsafeEmptyPush(key, raw) {
+  if (key !== 'gnd-bills-list') return false;
+  const value = readStorageJson(raw, null);
+  return billsListLooksLikeDefaults(value) && !Object.keys(getRemovedBills()).length;
+}
+
+/* Drop the unsafe local copy's claim to be newer, so the server's copy is
+   taken on the next read instead. */
+function forgetUnsafeEmptyLocal(key) {
+  localStorage.removeItem(dirtyFlagKey(key));
+  localStorage.removeItem(SYNC_BASE_PREFIX + key);
+  localStorage.removeItem(SYNC_TIME_PREFIX + key);
+  localStorage.removeItem(key + '_ts');
+  syncQueue.delete(key);
 }
 
 function queueLocalValueForSync(key, localRaw) {
@@ -3945,14 +3706,17 @@ function flushSyncQueue() {
       // meanwhile waits for the next round.
       const sent = {};
       const rows = [];
+      let refetch = false;
       keys.forEach(key => {
         if (sent[key] !== undefined || !isLocalDirty(key)) return;
         const raw = localStorage.getItem(key);
         if (raw === null) return;
+        if (isUnsafeEmptyPush(key, raw)) { forgetUnsafeEmptyLocal(key); refetch = true; return; }
         try { rows.push({ data_key: key, data_value: JSON.parse(raw) }); sent[key] = raw; } catch {}
       });
       Object.keys(sent).forEach(key => syncQueue.delete(key));
       if (rows.length) markLocalSynced(await sbFetch('POST', rows), sent);
+      if (refetch && absorbRemoteRows(await sbFetchRows(keys)).size) changedKeys.add('gnd-bills-list');
       if (changedKeys.size) renderAfterSync();
       setSyncStatus(rows.length ? `Synced ${rows.length} change${rows.length === 1 ? '' : 's'} to Supabase.` : 'Up to date.', 'good');
     } catch (e) {
@@ -4208,22 +3972,6 @@ function defRoutine(type) {
   const items = type === 'morning' ? MORNING_ITEMS : EVENING_ITEMS;
   const d = {}; items.forEach(i => d[i.key] = false); return d;
 }
-function defMeals() {
-  return [
-    { id: 'meal-breakfast', title: 'Breakfast', items: 'Oatmeal, PB, banana & ham', alt: 'or waffles, eggs & bacon', eaten: false },
-    { id: 'meal-lunch', title: 'Lunch', items: 'Chicken, broccoli & rice', alt: 'or beef roast, carrots & potatoes', eaten: false },
-    { id: 'meal-dinner', title: 'Dinner', items: 'Chicken, broccoli & rice', alt: 'or beef roast, carrots & potatoes', eaten: false },
-    { id: 'meal-snack-1', title: 'Snack', items: '', alt: '', eaten: false },
-    { id: 'meal-snack-2', title: 'Snack', items: '', alt: '', eaten: false },
-  ];
-}
-function defHealth() { return { meds: {}, water: 0, meals: defMeals() }; }
-function getHealthData() {
-  const h = dayData('health') || defHealth();
-  if (!h.meds) h.meds = {};
-  if (!Array.isArray(h.meals)) h.meals = defMeals();
-  return h;
-}
 function defTodos() { return []; }
 
 function getSettings() { return ls('gnd-settings', { theme: 'light' }); }
@@ -4377,10 +4125,14 @@ function organizeBrainDumpItem(id, target) {
   renderActivePage();
 }
 
+function seededAccountId(name) {
+  return 'a-source-' + String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+/* One account per "paid from" on the saved bills; none when there are no bills yet. */
 function defaultAccountsFromBills() {
   const names = [...new Set(BILLS.map(b => b.source).filter(Boolean))];
   return names.map((name, i) => ({
-    id: 'a-source-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+    id: seededAccountId(name),
     name,
     startingBalance: 0,
     color: ACCOUNT_COLORS[i % ACCOUNT_COLORS.length].id
@@ -4392,10 +4144,12 @@ function getAccounts() {
   const userCleared = ls('gnd-accounts-user-cleared', false);
   if ((accounts === null || !accounts.length) && !userCleared) {
     accounts = defaultAccountsFromBills();
-    lsSeed('gnd-accounts', accounts);
-    lsSeed('gnd-accounts-seeded', true);
+    if (accounts.length) {
+      lsSeed('gnd-accounts', accounts);
+      lsSeed('gnd-accounts-seeded', true);
+    }
   }
-  // ***REMOVED*** and ***REMOVED*** are no longer used.
+  // Retired accounts are no longer used.
   if (Array.isArray(accounts) && accounts.some(a => RETIRED_ACCOUNTS.test(a?.name || ''))) {
     accounts = accounts.filter(a => !RETIRED_ACCOUNTS.test(a?.name || ''));
     saveAccounts(accounts);
@@ -4417,7 +4171,7 @@ function ensureCreditCardAccount(name, defaultLimit) {
   let changed = false;
   if (!acct) {
     acct = {
-      id: 'a-source-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+      id: seededAccountId(name),
       name,
       startingBalance: 0,
       color: ACCOUNT_COLORS[accounts.length % ACCOUNT_COLORS.length].id,
@@ -4478,27 +4232,6 @@ function toggleTodoForDate(dateKey, id) {
 function deleteTodoForDate(dateKey, id) {
   saveTodosForDate(dateKey, getTodosForDate(dateKey).filter(x => x.id !== id));
 }
-function normalizeGroceryDays(days, fallback = MEAL_DAY_KEYS.length) {
-  return Math.max(1, Math.min(MEAL_DAY_KEYS.length, Math.round(Number(days) || fallback)));
-}
-function getGroceryDays() { return normalizeGroceryDays(ls('gnd-grocery-days', MEAL_DAY_KEYS.length)); }
-function saveGroceryDays(days) { lsSave('gnd-grocery-days', normalizeGroceryDays(days, 1)); }
-function getMealSettings() {
-  const raw = ls('gnd-meal-settings', null);
-  const old = raw || { breakfast: 'oatmeal', oatPackets: 3, lunch: 'chicken', dinner: 'chicken' };
-  const fallback = { breakfast: old.breakfast || 'oatmeal', lunch: old.lunch || 'chicken', dinner: old.dinner || 'chicken' };
-  const days = {};
-  MEAL_DAY_KEYS.forEach(day => {
-    const d = old.days?.[day] || fallback;
-    days[day] = {
-      breakfast: d.breakfast || 'oatmeal',
-      lunch: d.lunch || 'chicken',
-      dinner: d.dinner || 'chicken'
-    };
-  });
-  return { ...old, oatPackets: Number(old.oatPackets) || 3, days };
-}
-function saveMealSettings(s) { lsSave('gnd-meal-settings', s); }
 
 /* ─── Credit-card payment auto-credit ──────────────────────────────
    A bill in the "Credit Card Payments" category whose name or note
@@ -4534,7 +4267,7 @@ function getTimeGreeting() {
 }
 
 function formatDate(d) { return (d || new Date()).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
-***REMOVED***
+/* Day of the weekly shot reminder (0=Sun … 6=Sat): Fridays. */
 const SHOT_DOW = 5;
 function isShotDay(date = new Date()) { return date.getDay() === SHOT_DOW; }
 
@@ -4586,12 +4319,11 @@ let currentTab = 'home';
 const BOOK_SECTIONS = [
   { tab: 'calendar', label: 'Calendar', icon: 'calendar', color: 'var(--pal-blue-strong)' },
   { tab: 'routines', label: 'Routines', icon: null, color: 'var(--pal-purple-strong)' },
-  { tab: 'health', label: 'Health', icon: null, color: 'var(--pal-pink-strong)' },
   { tab: 'money', label: 'Money', icon: 'money', color: 'var(--pal-green-strong)' },
   { tab: 'notes', label: 'Notes', icon: 'notes', color: '#9C86E0' },
 ];
 /* Pages without their own button belong to a section, whose button stays lit. */
-const SUB_PAGES = { grocery: 'routines' };
+const SUB_PAGES = {};
 const PAGES = ['home', ...BOOK_SECTIONS.map(s => s.tab), ...Object.keys(SUB_PAGES)];
 
 function switchTab(t) {
@@ -4612,7 +4344,7 @@ function switchTab(t) {
 
 function render(t) {
   loadRoutineSetup();
-  const R = { home: renderHome, routines: renderRoutines, grocery: renderGrocery, calendar: renderCalendar, money: renderMoney, health: renderHealth, notes: renderNotes };
+  const R = { home: renderHome, routines: renderRoutines, calendar: renderCalendar, money: renderMoney, notes: renderNotes };
   if (R[t]) R[t]();
 }
 
@@ -4632,17 +4364,11 @@ function updateBookTabs() {
     ${bookSectionIcon(section, 'book-tab-sticker')}<span class="book-tab-label">${esc(section.label)}</span>
   </button>`;
   const half = Math.ceil(tabs.length / 2);
-  let water = '';
-  if (currentTab === 'home') {
-    const w = homeWaterState();
-    water = `<button class="book-tab water-tab" type="button" style="--tab-color:#7CB8F0" onclick="chgWater(1)" title="Add one glass of water" aria-label="Water: ${w.water} of 8 glasses. Add one glass">
-      <span class="water-tab-bottle">${waterBottleSvg(w.frac)}</span><span class="book-tab-label">${w.water}/8 water</span></button>`;
-  }
   // One "Rough day?" button under the left stack; on phones it fills the
   // row above the bar. It opens the sheet with the gentle tools.
   const rough = roughDayNavItem();
   nav.innerHTML = `<div class="nav-group nav-group-a">${tabs.slice(0, half).map(tabHtml).join('')}${careTabHtml(rough, true)}</div>`
-    + `<div class="nav-group nav-group-b">${tabs.slice(half).map(tabHtml).join('')}${water}</div>`;
+    + `<div class="nav-group nav-group-b">${tabs.slice(half).map(tabHtml).join('')}</div>`;
   const dock = document.getElementById('care-dock');
   if (dock) dock.innerHTML = careDockBtnHtml(rough).replace('style="', 'style="grid-column:1 / -1;');
   if (rough.on) bareMinimumShownOn = todayKey();
@@ -4704,13 +4430,6 @@ function weekOffsetForDate(date) {
   return Math.round((startOfMondayWeek(date) - startOfMondayWeek(new Date())) / 604800000);
 }
 
-function setScheduleDate(dateKey) {
-  const date = dateFromKey(dateKey);
-  scheduleWeekOffset = weekOffsetForDate(date);
-  scheduleDay = date.getDay();
-  renderActivePage();
-}
-
 function moveScheduleWeek(delta) {
   scheduleWeekOffset += delta;
   renderActivePage();
@@ -4750,7 +4469,7 @@ function moveBillMonth(delta) {
 /* ─── Paycheck-Bill Plan helpers (drag bills onto paychecks) ───
    Storage: gnd-paycheck-plan = { [planMonthKey]: { assignments, snapshot, mode } }
    Each assignment key is an "occurrence id" so the same bill can be planned
-   separately for different months (e.g. assigning May 31's Crimson Cup
+   separately for different months (e.g. assigning a May 31
    paycheck to a June bill). Occurrence id format: `${billKey}@${YYYY-MM}`.
    Old plain billKey entries are read transparently as belonging to the
    plan's own month and rewritten in the new format on next save. */
@@ -5014,8 +4733,7 @@ function submitPaycheckBillAmt(paycheckId, billKey, rawValue, shownAmount) {
 }
 /* Commit an amount edit for a single paycheck occurrence. Empty string
    clears the override so the card falls back to the income source's
-   base amount. Used for variable paydays like VA (fixed disability +
-   variable BAH lumped together). */
+   base amount. Used for paydays whose amount changes from one to the next. */
 function submitPaycheckAmount(paycheckId, rawValue, shownAmount) {
   const trimmed = String(rawValue == null ? '' : rawValue).trim();
   if (trimmed !== '' && shownAmount !== undefined && Number(trimmed) === Number(Number(shownAmount).toFixed(2))) return;
@@ -5190,8 +4908,8 @@ function homeSection(id, title, sub, content, icon = '') {
 }
 
 /* Home shows one of three modes, picked by the clock (see Home modes
-   below). While Bare Minimum Day is on, modes pause: the checklist, water
-   and everything else folded into one row. */
+   below). While Bare Minimum Day is on, modes pause: the checklist and
+   everything else folded into one row. */
 function renderHome() {
   const dk = todayKey();
   const bmd = isBareMinimumToday();
@@ -5203,14 +4921,11 @@ function renderHome() {
   </div>`;
   if (bmd) {
     html += buildBareMinimumCard(dk);
-    html += buildHomeWater();
     html += homeSection('everything', 'Everything else', '', buildTodayTodoBody(dk).html + buildTodayTimeList(dk) + buildTodayNotesCard(dk), 'todayTab');
   } else {
-    html += buildHomeWater();
     html += buildHomeHomework(dk);
     html += buildHomeFreeTimes(dk);
     html += mode === 'morning' ? buildHomeMorning(dk) : mode === 'day' ? buildHomeDay(dk) : buildHomeEvening(dk);
-    html += buildHomeMealLog(dk);
     html += buildHomeAddTodo(dk);
     html += buildHomeAddExpense();
     html += buildHomeRest(mode, dk);
@@ -5230,8 +4945,6 @@ const HOME_DAY_START = 13 * 60;      // 1:00 PM
 const HOME_EVENING_START = 20 * 60;  // 8:00 PM
 /* Missed to-dos and chores carry over from this day on. */
 const CARRYOVER_START = '2026-10-12';
-/* The meal log stays on Home this long after a meal's half hour ends. */
-const HOME_MEAL_LOG_AFTER = 120;
 /* Shortest gap listed under Open time today, and where the day ends
    when there's no evening routine block. */
 const HOME_OPEN_TIME_MIN = 15;
@@ -5325,7 +5038,7 @@ function buildHomeHomework(dk) {
 }
 
 /* The open stretches left today between the morning routine and sleep,
-   around everything with a start and end time (meals and routines too).
+   around everything with a start and end time (routines too).
    Gaps under half an hour don't count. */
 const FREE_TIME_MIN_MINUTES = 30;
 function freeTimesForDate(dk) {
@@ -5480,15 +5193,6 @@ function buildHomeEvening(dk) {
   return html;
 }
 
-/* During a meal (and two hours after), its ate / snack / skipped buttons. */
-function buildHomeMealLog(dk) {
-  const now = nowMinutes();
-  return homeTimedBlocks(dk)
-    .filter(b => b.source === 'mealtime' && now >= timeToMinutes(b.time) && now < homeBlockSpan(b).end + HOME_MEAL_LOG_AFTER)
-    .map(b => `<div class="card theme-card"><div class="card-title-row"><div class="card-title">${esc(b.title)}</div></div>${mealLogButtons(dk, b.mealKey)}</div>`)
-    .join('');
-}
-
 /* The To do card's add box on its own. */
 function buildHomeAddTodo(dk) {
   return `<div class="card theme-card"><div class="card-title-row"><div class="card-title">Add a to-do</div></div>
@@ -5543,43 +5247,6 @@ function buildHomeRest(mode, dk) {
     from + buildTodayTodoBody(dk).html + buildTodayTimeList(dk) + buildTodayNotesCard(dk), 'todayTab');
 }
 
-/* Water reminder on Home: a slim bar on phones; on wide screens the same
-   counter sits with the side buttons instead (see updateBookTabs). */
-function homeWaterState() {
-  const water = getHealthData().water || 0;
-  return { water, frac: Math.min(1, water / 8) };
-}
-function buildHomeWater() {
-  const { water, frac } = homeWaterState();
-  return `<div class="card theme-card home-water">
-    <button class="home-water-bottle" type="button" onclick="chgWater(1)" aria-label="Add one glass of water">${waterBottleSvg(frac)}</button>
-    <div class="home-water-text"><b>${water} of 8 glasses</b><span>${esc(waterPraiseText || (water >= 8 ? 'All done for today.' : 'Tap to add a glass.'))}</span></div>
-    <button class="home-water-add" type="button" onclick="chgWater(1)">+ Glass</button>
-  </div>`;
-}
-
-/* Necessities and Other bills due in the next 7 days (today included).
-   Subscriptions, variable expenses and card payments stay off this list. */
-const HOME_BILL_CATEGORIES = new Set(['Necessities', 'Other']);
-function buildWeekBillsBody() {
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const rows = [];
-  for (let i = 0; i < 7; i++) {
-    const date = addDays(today, i);
-    BILLS.filter(b => HOME_BILL_CATEGORIES.has(b.category) && billOccursOnDate(b, date)).forEach(b => {
-      rows.push({ b, date, paid: isBillPaidOn(b.key, date) });
-    });
-  }
-  const left = rows.filter(r => !r.paid).reduce((sum, r) => sum + Number(r.b.amount || 0), 0);
-  const sub = rows.length ? `${formatMoney(left)} still to pay` : '';
-  if (!rows.length) return { sub, html: `<div class="day-panel-empty">No bills due this week.</div>` };
-  const html = rows.map(({ b, date, paid }) => todoRowHtml({
-    title: b.name, done: paid,
-    meta: `${isSameLocalDay(date, today) ? 'Today' : DAY_NAMES[date.getDay()]} · ${formatMoney(b.amount)}`,
-    toggle: `toggleBill('${attr(b.key)}','${localDateKey(date)}',${!paid});renderActivePage()`,
-  })).join('');
-  return { sub, html };
-}
 
 /* ── Due list ──
    Everything due in a Monday–Sunday week, with its due date, to cross off
@@ -5642,33 +5309,19 @@ function buildCalendarActions() {
 }
 
 /* To-do groups, each with its own color. Routine steps, what's due,
-   chores, meal prep and the Sunday reset come from the Routines page;
+   chores and the Sunday reset come from the Routines page;
    "My to-dos" are the ones typed in by hand. */
 const TODO_GROUPS = {
   morning: { label: 'Morning routine', color: 'var(--pal-yellow-strong)' },
   school: { label: 'Due today', color: '#7DA8E8' },
   home: { label: 'Household', color: 'var(--pal-pink-strong)' },
-  meals: { label: 'Meal prep', color: 'var(--pal-green-strong)' },
   reset: { label: 'Weekly reset', color: 'var(--caramel)' },
   evening: { label: 'Evening routine', color: 'var(--pal-purple-strong)' },
   mine: { label: 'My to-dos', color: 'var(--mocha)' },
 };
 
-/* Done checks for auto to-dos that have no other home (grocery run,
-   meal prep), one map per day. */
-function autoDoneKey(dateKey) { return `gnd-${dateKey}-autodone`; }
-function getAutoDone(dateKey) { return ls(autoDoneKey(dateKey), null) || {}; }
-function toggleAutoDone(dateKey, id) {
-  const map = getAutoDone(dateKey);
-  map[id] = !map[id];
-  lsSave(autoDoneKey(dateKey), map);
-  renderActivePage();
-}
-
 function getTodayTodoGroups(dateKey) {
   const date = dateFromKey(dateKey);
-  const blocks = getScheduleBlocksForDate(dateKey);
-  const autoDone = getAutoDone(dateKey);
   const groups = [];
   const morn = ls(`gnd-${dateKey}-morning`, null) || defRoutine('morning');
   const eve = ls(`gnd-${dateKey}-evening`, null) || defRoutine('evening');
@@ -5679,9 +5332,6 @@ function getTodayTodoGroups(dateKey) {
   groups.push({ key: 'school', rows: getAcademicAssignments().filter(a => a && a.dueDate === dateKey).sort(academicAssignmentSort).map(a => dueListRow(a)) });
   groups.push({ key: 'home', rows: getChoresForDate(dateKey).map(c => ({
     title: c.title, done: c.cleaningDone, toggle: `toggleCleaningTask('${attr(c.cleaningTaskId)}')`, icon: cleaningIcon({ id: c.cleaningTaskId, title: c.title }, 'small'),
-  })) });
-  groups.push({ key: 'meals', rows: blocks.filter(b => b.source === 'mealprep').map(b => ({
-    title: b.title, done: !!autoDone[b.id], toggle: `toggleAutoDone('${dateKey}','${attr(b.id)}')`, meta: formatTime(b.time), icon: themeIcon(blockIconName(b), 'todo-icon'),
   })) });
   if (date.getDay() === WEEKLY_RESET_DOW) {
     const reset = getWeeklyReset(date);
@@ -5750,8 +5400,6 @@ function buildTodayTodoBody(dateKey) {
 
 /* Which icon a schedule block gets in lists (What to do when, This week). */
 function blockIconName(b) {
-  if (b.source === 'mealprep') return b.mealPrepKind === 'grocery' ? 'chef' : 'mealPrep';
-  if (b.source === 'mealtime') return b.mealIcon;
   if (b.source === 'shot') return 'syringe';
   if (b.source === 'reset') return 'notesTab';
   if (b.blockKey === 'morning') return 'morning';
@@ -5803,7 +5451,6 @@ function buildTodayTimeList(dateKey) {
       <div class="time-row-main">
         <div class="time-row-title">${esc(b.title)}${isFocus ? `<span class="time-row-now">${focusLabel}</span>` : ''}</div>
         ${b.detail ? `<div class="time-row-detail">${esc(b.detail)}</div>` : ''}
-        ${b.source === 'mealtime' ? mealLogButtons(dateKey, b.mealKey) : ''}
         ${opens ? `<div class="time-row-more" onclick="event.stopPropagation()">${timeRowDetails(b, dateKey)}</div>` : ''}
       </div>
       ${opens ? '<svg class="time-row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>' : ''}
@@ -5811,68 +5458,6 @@ function buildTodayTimeList(dateKey) {
   });
   if (!timed.length && !anyTime.length) html += `<div class="day-panel-empty">Nothing scheduled.</div>`;
   return html + `</div>`;
-}
-
-/* ── Meal log: did you eat breakfast, lunch and dinner (or a snack)? ──
-   Stored per day as gnd-YYYY-MM-DD-meallog = { breakfast: 'ate' | 'snack' | 'skipped', … }. */
-const MEAL_LOG_STATES = {
-  ate: { label: 'Ate', icon: 'eat' },
-  snack: { label: 'Snack', icon: 'snack' },
-  skipped: { label: 'Skipped', icon: '' },
-};
-const MEAL_LOG_MEALS = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner']];
-function getMealLog(dateKey) { return ls(`gnd-${dateKey}-meallog`, null) || {}; }
-function setMealLog(dateKey, meal, state) {
-  const log = getMealLog(dateKey);
-  if (!state || log[meal] === state) delete log[meal]; else log[meal] = state;
-  lsSave(`gnd-${dateKey}-meallog`, log);
-  renderActivePage();
-}
-/* Health grid: each tap steps through ate → snack → skipped → blank. */
-function cycleMealLog(dateKey, meal) {
-  const order = ['', 'ate', 'snack', 'skipped'];
-  const next = order[(order.indexOf(getMealLog(dateKey)[meal] || '') + 1) % order.length];
-  setMealLog(dateKey, meal, next);
-}
-function mealLogIcon(state, cls) {
-  if (!state) return '';
-  return MEAL_LOG_STATES[state].icon ? themeIcon(MEAL_LOG_STATES[state].icon, cls) : `<span class="meal-log-x ${cls}" aria-hidden="true">✕</span>`;
-}
-function mealLogButtons(dateKey, meal) {
-  const current = getMealLog(dateKey)[meal] || '';
-  return `<div class="meal-log" role="group" aria-label="Log ${attr(meal)}" onclick="event.stopPropagation()">
-    ${Object.entries(MEAL_LOG_STATES).map(([state, s]) => `<button type="button" class="meal-log-btn${current === state ? ' on' : ''}" aria-pressed="${current === state}" onclick="setMealLog('${dateKey}','${meal}','${state}')">${mealLogIcon(state, 'meal-log-icon')}${s.label}</button>`).join('')}
-  </div>`;
-}
-
-/* Health: this week's meals, Monday – Friday. */
-function buildEatingWeek() {
-  const monday = startOfMondayWeek(new Date());
-  const today = todayKey();
-  const days = [0, 1, 2, 3, 4].map(i => { const d = addDays(monday, i); return { d, dk: localDateKey(d), log: getMealLog(localDateKey(d)) }; });
-  const counts = { ate: 0, snack: 0, skipped: 0 };
-  days.forEach(day => MEAL_LOG_MEALS.forEach(([meal]) => { const st = day.log[meal]; if (counts[st] !== undefined) counts[st]++; }));
-  let grid = `<div class="eat-grid"><span></span>${days.map(day => `<span class="eat-day${day.dk === today ? ' today' : ''}">${DAY_NAMES[day.d.getDay()]}</span>`).join('')}`;
-  MEAL_LOG_MEALS.forEach(([meal, label]) => {
-    grid += `<span class="eat-meal">${label}</span>`;
-    days.forEach(day => {
-      const st = day.log[meal] || '';
-      const future = day.dk > today;
-      grid += `<button type="button" class="eat-cell${st ? ' ' + st : ''}${future ? ' future' : ''}" ${future ? 'disabled' : `onclick="cycleMealLog('${day.dk}','${meal}')"`}
-        aria-label="${label}, ${DAY_NAMES[day.d.getDay()]}: ${st ? MEAL_LOG_STATES[st].label : 'not logged'}">${mealLogIcon(st, 'eat-cell-icon')}</button>`;
-    });
-  });
-  grid += `</div>`;
-  return `<div class="card theme-card eat-week">
-    <div class="card-title-row"><div class="card-title">Eating this week</div><span class="today-todo-count">Mon – Fri</span></div>
-    <div class="eat-totals">
-      <div class="eat-total">${themeIcon('eat', 'eat-total-icon')}<b>${counts.ate}</b><span>meals</span></div>
-      <div class="eat-total">${themeIcon('snack', 'eat-total-icon')}<b>${counts.snack}</b><span>snacks</span></div>
-      <div class="eat-total"><span class="meal-log-x eat-total-icon" aria-hidden="true">✕</span><b>${counts.skipped}</b><span>skipped</span></div>
-    </div>
-    ${grid}
-    <div class="edit-hint" style="margin-top:8px;">Log meals from Home, or tap a square here to fill in a day.</div>
-  </div>`;
 }
 
 /* Tapping a row opens its details; which rows are open survives redraws
@@ -5887,13 +5472,11 @@ function toggleTimeRow(el, rowId) {
 }
 
 /* Only rows with something specific to show open (and lift on hover):
-   routine steps, the planned meal, the grocery list, meal prep, the
-   weekly reset, school time, and plans with notes. Work, sleep and the
-   shot are plain rows. */
+   routine steps, the weekly reset, school time, and plans with notes.
+   Work, sleep and the shot are plain rows. */
 function timeRowHasDetails(b, dateKey) {
   if (b.blockKey === 'morning' || b.blockKey === 'evening') return true;
-  if (b.source === 'mealtime') return !!MEAL_DAY_BY_DOW[dateFromKey(dateKey).getDay()];
-  if (b.source === 'mealprep' || b.source === 'reset') return true;
+  if (b.source === 'reset') return true;
   if (b.source === 'event') return b.type === 'academic' || (b.type !== 'work' && !!b.detail);
   return false;
 }
@@ -5911,25 +5494,6 @@ function timeRowDetails(b, dateKey) {
     const items = type === 'morning' ? getMorningItemsForDate(dateKey) : EVENING_ITEMS;
     const data = ls(`gnd-${dateKey}-${type}`, null) || defRoutine(type);
     body = `<div class="time-row-checklist">${buildRoutineChecklist(type, items, data, b)}</div>`;
-  } else if (b.source === 'mealtime') {
-    const settings = getMealSettings();
-    const option = getMealOptionsForDay(MEAL_DAY_BY_DOW[dateFromKey(dateKey).getDay()], settings)[b.mealKey];
-    body = `<div><strong>${esc(option.label)}</strong></div><div>${esc(option.summary(settings))}</div><div class="time-row-sub">About ${Math.round(option.calories(settings))} calories</div>`;
-    body += btn('Meal plan', "switchTab('health')");
-  } else if (b.source === 'mealprep' && b.mealPrepKind === 'grocery') {
-    const data = getGroceryPlanData();
-    const total = data.groceries.reduce((sum, g) => sum + (groceryCost(g)?.cost || 0), 0);
-    body = `<div>${data.groceries.length} items${total ? ` · about ${formatMoney(total)}` : ''}</div>
-      <div class="time-row-sub">${data.groceries.slice(0, 6).map(g => esc(g.item)).join(' · ')}${data.groceries.length > 6 ? ' …' : ''}</div>
-      ${btn('Open grocery list', "switchTab('grocery')")}`;
-  } else if (b.source === 'mealprep') {
-    const settings = getMealSettings();
-    const counts = {};
-    MEAL_DAY_KEYS.slice(0, getGroceryDays()).forEach(day => {
-      const meals = getMealOptionsForDay(day, settings);
-      [meals.lunch, meals.dinner].forEach(o => { counts[o.label] = (counts[o.label] || 0) + 1; });
-    });
-    body = `<div>Cook for the week:</div><div class="time-row-sub">${Object.entries(counts).map(([label, n]) => `${n} × ${esc(label)}`).join(' · ')}</div>${btn('Meal plan', "switchTab('health')")}`;
   } else if (b.source === 'reset') {
     const reset = getWeeklyReset(dateFromKey(dateKey));
     body = `<div>${reset.meds ? '✓' : '○'} Reload meds for the week</div><div>${reset.journal.trim() ? '✓' : '○'} Journal: how did the week go?</div>${btn('Open weekly reset', 'openWeeklyJournal()')}`;
@@ -6282,10 +5846,9 @@ function deleteDueSoonItem() {
    week-at-a-glance so it stays a quick "what's notable" list. */
 const WEEK_GLANCE_HIDDEN_BLOCKS = ['sleep', 'evening', 'morning'];
 
-/* This week (on Home): each day's time blocks with their icons and details,
-   plus that day's meal-plan breakfast, lunch and dinner. The routines and
-   meal times that are the same every day stay out, unless they moved (an
-   early 4 AM morning, a later evening, a meal moved around a plan). */
+/* This week (on Home): each day's time blocks with their icons and details.
+   The routines that are the same every day stay out, unless they moved (an
+   early 4 AM morning, a later evening). */
 function buildScheduleSection() {
   if (scheduleDay === null) scheduleDay = new Date().getDay();
 
@@ -6293,7 +5856,6 @@ function buildScheduleSection() {
   const weekEnd = addDays(weekStart, 6);
   const todayK = todayKey();
   const events = getEvents();
-  const mealSettings = getMealSettings();
 
   let html = `<div class="week-planner-card">
     <div class="week-planner-head"><div class="page-date">${formatShortDate(weekStart)} – ${formatShortDate(weekEnd)}</div><div class="week-planner-actions">
@@ -6307,7 +5869,6 @@ function buildScheduleSection() {
     const d = addDays(weekStart, i);
     const dk = localDateKey(d);
     const blocks = getScheduleBlocksForDate(dk, events)
-      .filter(b => b.source !== 'mealtime' || b.mealMoved)
       .filter(b => !(b.blockKey && WEEK_GLANCE_HIDDEN_BLOCKS.includes(b.blockKey)) || b.routineAdjust);
     if (bareMinimumHidesOn(dk)) trimBlocksForBareMinimum(blocks);
     const off = !blocks.some(b => b.type === 'work') && USUAL_DAYS_OFF.includes(d.getDay());
@@ -6319,7 +5880,7 @@ function buildScheduleSection() {
         <span class="wg-daynum">${d.getDate()}</span>
         ${off ? `<span class="wg-off">off</span>` : ''}
       </button>
-      <div class="wg-items">${items}${weekMealsHtml(d, mealSettings)}</div>
+      <div class="wg-items">${items}</div>
     </div>`;
   }
   html += `</div>`;
@@ -6346,18 +5907,6 @@ function weekItemHtml(b, dateKey) {
       <span class="wg-text"><span class="wg-title">${esc(b.title)}</span>${detail}</span>
     </button>
   </div>`;
-}
-
-/* Breakfast, lunch and dinner from the Health meal plan (weekdays only). */
-const MEAL_DAY_BY_DOW = { 1: 'mon', 2: 'tue', 3: 'wed', 4: 'thu', 5: 'fri' };
-function weekMealsHtml(date, settings = getMealSettings()) {
-  const dayKey = MEAL_DAY_BY_DOW[date.getDay()];
-  if (!dayKey) return '';
-  const day = settings.days[dayKey] || {};
-  const meal = (label, kind, name) => `<span class="wg-meal" title="${attr(`${label}: ${name}`)}">${themeIcon(kind, 'wg-meal-icon')}${label}</span>`;
-  const breakfast = MEAL_OPTIONS.breakfast[day.breakfast] ? day.breakfast : 'oatmeal';
-  const entree = choice => choice === 'beef' ? 'beef' : 'chicken';
-  return `<div class="wg-meals">${meal('Breakfast', breakfast, MEAL_OPTIONS.breakfast[breakfast].label)}${meal('Lunch', entree(day.lunch), MEAL_OPTIONS.entree[entree(day.lunch)].label)}${meal('Dinner', entree(day.dinner), MEAL_OPTIONS.entree[entree(day.dinner)].label)}</div>`;
 }
 
 /* "Glance" timeline — the entire day fits inside a fixed-height container.
@@ -6411,16 +5960,11 @@ function getScheduleBlocksForDate(dateKey, events = getEvents()) {
   const evening = blocks.findIndex(b => b.blockKey === 'evening');
   if (evening > -1) blocks[evening] = adaptEveningRoutineBlockForDate(blocks[evening], blocks);
 
-  getMealTimeBlocksForDate(dateKey, blocks.find(b => b.blockKey === 'morning'), blocks).forEach(b => blocks.push(b));
-
   const shot = getShotBlockForDate(dateKey);
   if (shot) blocks.push(shot);
 
   const reset = getWeeklyResetBlockForDate(dateKey);
   if (reset) blocks.push(reset);
-
-  // Last, so grocery shopping and meal prep land in whatever time is free.
-  getMealPrepBlocksForDate(dateKey, blocks).forEach(b => blocks.push(b));
 
   return blocks.sort((a, b) => a.time.localeCompare(b.time) || a.title.localeCompare(b.title));
 }
@@ -6437,117 +5981,14 @@ function blockMinutes(start, end, noEndMinutes = 30) {
 }
 
 /* First free `duration`-minute start between dayStart and dayEnd, stepping
-   by half hours, or null when the day is full. */
+   by half hours, or null when the day is full. (Kept for the scheduler's
+   conflict checks.) */
 function findFreeStart(blocks, duration, dayStart, dayEnd) {
   const busy = blocks.filter(b => !b.allDay && b.time).map(b => blockMinutes(b.time, b.end, 15));
   for (let start = Math.ceil(dayStart / 30) * 30; start + duration <= dayEnd; start += 30) {
     if (!busy.some(iv => start < iv.e && start + duration > iv.s)) return start;
   }
   return null;
-}
-
-/* ── Meal times ──
-   Half an hour for each meal, every day, so eating has a set spot:
-   breakfast starts with the morning routine (it's the first step there),
-   lunch at noon, dinner at 6. On meal-plan weekdays the detail says
-   what's planned. When work, an appointment or a plan covers lunch or
-   dinner, it moves to the nearest free half hour in its window (lunch
-   11–2, dinner 5–8), or keeps its time if none is free. A meal inside a
-   work shift stays put: that's eaten on break. So does one covered by a
-   plan named for it ("Lunch with Sam", "Dinner out"). */
-const MEAL_TIME_MINUTES = 30;
-const LUNCH_TIME = 12 * 60;
-const DINNER_TIME = 18 * 60;
-const MEAL_WINDOWS = { lunch: [11 * 60, 14 * 60], dinner: [17 * 60, 20 * 60] };
-const MEAL_PLAN_WORDS = { lunch: /\b(lunch|brunch)\b/i, dinner: /\b(dinner|supper)\b/i };
-const MEAL_SLIDE_STEP = 15;
-
-/* Where a meal at `start` goes around the day's plans: null when it can
-   stay, else { start, around } with the plans it made room for. */
-function slideMealAroundPlans(mealKey, start, plans) {
-  const range = MEAL_WINDOWS[mealKey];
-  if (!range) return null;
-  const clear = t => plans.filter(p => p.s < t + MEAL_TIME_MINUTES && p.e > t);
-  const around = clear(start);
-  if (!around.length) return null;
-  if (around.some(p => p.b.type === 'work' && p.s <= start && p.e >= start + MEAL_TIME_MINUTES)) return null;
-  if (around.some(p => MEAL_PLAN_WORDS[mealKey].test(p.b.title || ''))) return null;
-  let best = null;
-  for (let t = range[0]; t + MEAL_TIME_MINUTES <= range[1]; t += MEAL_SLIDE_STEP) {
-    if (!clear(t).length && (best === null || Math.abs(t - start) < Math.abs(best - start))) best = t;
-  }
-  return best === null ? null : { start: best, around };
-}
-
-function getMealTimeBlocksForDate(dateKey, morningBlock, dayBlocks = []) {
-  const planDay = MEAL_DAY_BY_DOW[dateFromKey(dateKey).getDay()];
-  const planned = planDay ? getMealOptionsForDay(planDay) : null;
-  const plans = commitmentSpansForDay(dayBlocks);
-  const meal = (key, title, start) => {
-    const block = {
-      id: `meal-${key}-${dateKey}`, source: 'mealtime', mealKey: key, title, type: 'meal', editable: false,
-      time: minutesToClock(start), end: minutesToClock(start + MEAL_TIME_MINUTES),
-      detail: planned ? planned[key].label : '',
-      mealIcon: 'eat',
-    };
-    const moved = slideMealAroundPlans(key, start, plans);
-    if (!moved) return block;
-    const note = `${moved.start > start ? 'After' : 'Before'} ${commitmentNames(moved.around)}`;
-    return {
-      ...block,
-      time: minutesToClock(moved.start), end: minutesToClock(moved.start + MEAL_TIME_MINUTES),
-      detail: [note, block.detail].filter(Boolean).join(' · '),
-      mealMoved: true,
-    };
-  };
-  const breakfastAt = morningBlock ? timeToMinutes(morningBlock.time) : MORNING_ROUTINE_START;
-  return [meal('breakfast', 'Breakfast', breakfastAt), meal('lunch', 'Lunch', LUNCH_TIME), meal('dinner', 'Dinner', DINNER_TIME)];
-}
-
-/* ── Meal plan & prep routine ──
-   One grocery run and one prep session a week, on the days picked on the
-   Routines page. They aren't pinned to a clock time: each lands in the
-   first free window that day, so they move around work and plans. */
-const MEAL_PREP_DAY_START = 9 * 60;
-const MEAL_PREP_DAY_END = 21 * 60;
-function getMealPrepPlan() {
-  const raw = ls('gnd-meal-prep-plan', null) || {};
-  const day = v => (Number.isInteger(v) && v >= 0 && v <= 6 ? v : 6);
-  return {
-    groceryDay: day(raw.groceryDay),
-    groceryMinutes: Number(raw.groceryMinutes) || 60,
-    prepDay: day(raw.prepDay),
-    prepMinutes: Number(raw.prepMinutes) || 120,
-  };
-}
-function saveMealPrepPlan(plan) { lsSave('gnd-meal-prep-plan', plan); }
-function setMealPrepPlan(field, value) {
-  const plan = getMealPrepPlan();
-  plan[field] = Number(value);
-  saveMealPrepPlan(plan);
-  renderActivePage();
-  refreshDayModalIfOpen();
-}
-
-function getMealPrepBlocksForDate(dateKey, blocks) {
-  const plan = getMealPrepPlan();
-  const dow = dateFromKey(dateKey).getDay();
-  const out = [];
-  let earliest = MEAL_PREP_DAY_START;
-  if (dow === plan.groceryDay) {
-    const start = findFreeStart(blocks, plan.groceryMinutes, earliest, MEAL_PREP_DAY_END);
-    if (start !== null) {
-      out.push({ id: `grocery-${dateKey}`, source: 'mealprep', mealPrepKind: 'grocery', time: minutesToClock(start), end: minutesToClock(start + plan.groceryMinutes), title: 'Grocery shopping', type: 'meal', detail: 'Grocery list is in Routines', editable: false });
-      earliest = start + plan.groceryMinutes; // prep after shopping on the same day
-    }
-  }
-  if (dow === plan.prepDay) {
-    const start = findFreeStart(blocks.concat(out), plan.prepMinutes, earliest, MEAL_PREP_DAY_END);
-    if (start !== null) {
-      out.push({ id: `mealprep-${dateKey}`, source: 'mealprep', mealPrepKind: 'prep', time: minutesToClock(start), end: minutesToClock(start + plan.prepMinutes), title: 'Meal prep', type: 'meal', detail: 'Cook for the week', editable: false });
-    }
-  }
-  return out;
 }
 
 /* ── Weekly reset (Sunday evenings) ──
@@ -6579,18 +6020,17 @@ function getWeeklyResetBlockForDate(dateKey) {
   return { id: `reset-${dateKey}`, source: 'reset', time: '21:00', end: '21:30', title: 'Weekly Reset', type: 'health', detail: 'Reload meds for the week · journal', editable: false };
 }
 
-***REMOVED***
+/* Weekly shot — a fixed reminder block on shot day (Fri). */
 function getShotBlockForDate(dateKey) {
   if (dateFromKey(dateKey).getDay() !== SHOT_DOW) return null;
-  const shot = MEDS.weekly[0];
   return {
     id: `shot-${dateKey}`,
     source: 'shot',
     time: '08:00',
     end: '08:00',
-    title: 'Weekly Shot',
+    title: SHOT_LABEL,
     type: 'health',
-    detail: `${shot.name} · ${shot.dose}`,
+    detail: '',
     editable: false
   };
 }
@@ -7093,28 +6533,6 @@ function saveSyllabusImport() {
   alert(`Added ${assignments.length} assignment${assignments.length === 1 ? '' : 's'} for ${className} to your due list.`);
 }
 
-let waterPraiseText = '';
-
-function chgWater(d) {
-  const h = getHealthData();
-  const prev = h.water || 0;
-  h.water = Math.max(0, prev + d);
-  if (d > 0) waterPraiseText = WATER_PRAISE[(h.water - 1) % WATER_PRAISE.length];
-  saveDayData('health', h);
-  if (currentTab === 'health') renderHealth();
-  if (currentTab === 'home') { renderHome(); updateBookTabs(); }
-  if (d > 0 && prev < 8 && h.water >= 8) celebrate('Great job!');
-}
-
-function tapWaterBottle() { chgWater(1); }
-
-function resetWater() {
-  const h = getHealthData();
-  h.water = 0;
-  waterPraiseText = '';
-  saveDayData('health', h);
-  renderHealth();
-}
 
 /* ═══════════════════════ ROUTINES ═══════════════════════ */
 
@@ -7130,11 +6548,9 @@ function getNYHour() {
 function getDefaultRoutineOpen() {
   const h = getNYHour();
   const dow = new Date().getDay();
-  const plan = getMealPrepPlan();
   return {
     morning: h >= 4 && h < 12,
     evening: h >= 17,
-    meals: dow === plan.groceryDay || dow === plan.prepDay,
     school: false,
     home: h >= 9 && h < 21,
     reset: dow === WEEKLY_RESET_DOW && h >= 15,
@@ -7195,10 +6611,9 @@ function eveningRoutineSub(done, total, block) {
 
 function getMorningItemsForDate(dateKey = todayKey()) {
   if (isShotDay(dateFromKey(dateKey))) {
-    const shot = MEDS.weekly[0];
     return [
       ...MORNING_ITEMS,
-***REMOVED***
+      { key: 'weeklyShot', label: SHOT_LABEL, weekly: true }
     ];
   }
   return MORNING_ITEMS;
@@ -7238,8 +6653,6 @@ function renderRoutines() {
     ring(eDone, EVENING_ITEMS.length) + buildRoutineChecklist('evening', EVENING_ITEMS, eve, eveningBlock) + routineEditButton('evening')),
     'moon'
   );
-
-  html += buildCollapseSection('meals', 'Meal Plan & Prep', mealPrepSub(), routineOpenState.meals, buildMealPrepContent(), 'mealPrep');
 
   html += buildCollapseSection('school', 'Homework & Internship', openSchool ? `${openSchool} open` : 'Nothing open', routineOpenState.school, buildSchoolContent(), 'academic');
 
@@ -7331,10 +6744,6 @@ function buildRoutineChecklist(type, items, data, block = null) {
   return html;
 }
 
-/* ── Meal Plan & Prep section ── */
-const MEAL_PREP_GROCERY_MINUTES = [30, 45, 60, 90];
-const MEAL_PREP_PREP_MINUTES = [60, 90, 120, 150, 180];
-
 function minutesLabel(m) {
   if (m < 60) return `${m} min`;
   const h = m / 60;
@@ -7344,143 +6753,6 @@ function minutesLabel(m) {
 function nextDateForWeekday(dow, from = new Date()) {
   const d = new Date(from); d.setHours(0, 0, 0, 0);
   return addDays(d, (dow - d.getDay() + 7) % 7);
-}
-
-function nextMealPrepBlock(kind) {
-  const plan = getMealPrepPlan();
-  const find = date => getScheduleBlocksForDate(localDateKey(date)).find(b => b.source === 'mealprep' && b.mealPrepKind === kind);
-  let date = nextDateForWeekday(kind === 'grocery' ? plan.groceryDay : plan.prepDay);
-  let block = find(date);
-  // Already over for today → show next week's.
-  if (localDateKey(date) === todayKey() && block && timeToMinutes(block.end) <= nowMinutes()) {
-    date = addDays(date, 7);
-    block = find(date);
-  }
-  return { date, dateKey: localDateKey(date), block };
-}
-
-function mealPrepSub() {
-  const prep = nextMealPrepBlock('prep');
-  const when = prep.dateKey === todayKey() ? 'today' : FULL_DAY_NAMES[prep.date.getDay()];
-  if (!prep.block) return `Prep ${when} · no free time yet`;
-  return `Prep ${when} · ${formatTime(prep.block.time)}`;
-}
-
-function buildMealPrepContent() {
-  const plan = getMealPrepPlan();
-  const daySelect = (field, value) => `<select class="modal-input compact" aria-label="Day" onchange="setMealPrepPlan('${field}', this.value)">${FULL_DAY_NAMES.map((d, i) => `<option value="${i}" ${i === value ? 'selected' : ''}>${d}</option>`).join('')}</select>`;
-  const minSelect = (field, value, list) => `<select class="modal-input compact" aria-label="How long" onchange="setMealPrepPlan('${field}', this.value)">${list.map(m => `<option value="${m}" ${m === value ? 'selected' : ''}>${minutesLabel(m)}</option>`).join('')}</select>`;
-  const upcoming = kind => {
-    const next = nextMealPrepBlock(kind);
-    const day = next.date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-    if (!next.block) return `<div class="meal-prep-when warn">${esc(day)} · no free window — clear some time</div>`;
-    return `<button class="meal-prep-when" type="button" onclick="openDayModal('${next.dateKey}')">Next: ${esc(day)} · ${formatTime(next.block.time)} – ${formatTime(next.block.end)}</button>`;
-  };
-  return `<div class="meal-prep-row">
-      <div class="meal-prep-label">Grocery shopping</div>
-      <div class="meal-prep-controls">${daySelect('groceryDay', plan.groceryDay)}${minSelect('groceryMinutes', plan.groceryMinutes, MEAL_PREP_GROCERY_MINUTES)}</div>
-      ${upcoming('grocery')}
-    </div>
-    <div class="meal-prep-row">
-      <div class="meal-prep-label">Meal prep</div>
-      <div class="meal-prep-controls">${daySelect('prepDay', plan.prepDay)}${minSelect('prepMinutes', plan.prepMinutes, MEAL_PREP_PREP_MINUTES)}</div>
-      ${upcoming('prep')}
-    </div>
-    <div class="edit-hint" style="margin:8px 0 10px;">Each one lands in the first free time that day, so they move around work and plans on their own.</div>
-    <div class="meal-prep-actions">
-      <button class="modal-submit" type="button" onclick="switchTab('grocery')">Grocery list</button>
-      <button class="add-btn" type="button" onclick="switchTab('health')">Meal plan</button>
-    </div>`;
-}
-
-/* ── Grocery list page ──
-   Its own page off Routines: this week's shopping list from the meal plan,
-   each item with a high-side price so the total leaves room for prices
-   moving around. Tap an item to check it off in the store; the checks
-   start over each Monday. */
-function getGroceryChecks() {
-  const saved = ls('gnd-grocery-checked', null);
-  return saved && saved.week === currentMondayKey() ? (saved.items || {}) : {};
-}
-function saveGroceryChecks(items) { lsSave('gnd-grocery-checked', { week: currentMondayKey(), items }); }
-function toggleGroceryCheck(i) {
-  const g = getGroceryPlanData().groceries[i];
-  if (!g) return;
-  const items = getGroceryChecks();
-  if (items[g.item]) delete items[g.item];
-  else items[g.item] = true;
-  saveGroceryChecks(items);
-  renderGrocery();
-}
-function clearGroceryChecks() {
-  saveGroceryChecks({});
-  renderGrocery();
-}
-
-function renderGrocery() {
-  const data = getGroceryPlanData();
-  const checks = getGroceryChecks();
-  const lastDay = MEAL_DAY_LABELS[data.dayKeys[data.dayKeys.length - 1]];
-  const span = data.days > 1 ? `Monday – ${lastDay}` : 'Monday';
-  let total = 0, left = 0, got = 0;
-  const rows = data.groceries.map((g, i) => {
-    const est = groceryCost(g);
-    const cost = est ? est.cost : 0;
-    const done = !!checks[g.item];
-    total += cost;
-    if (done) got++;
-    else left += cost;
-    const sub = formatGroceryQty(g.qty, g.unit) + (est && est.buy ? ` · ${est.buy}` : '');
-    return `<div class="check-item grocery-item ${done ? 'checked' : ''}" onclick="toggleGroceryCheck(${i})">
-      <div class="check-box">${checkSvg()}</div>
-      <div style="flex:1;min-width:0"><div class="check-label">${esc(g.item)}</div><div class="check-detail">${esc(sub)}</div></div>
-      <span class="grocery-qty">${est ? formatMoney(est.cost) : '—'}</span>
-    </div>`;
-  }).join('');
-
-  let html = `<button class="page-back-btn" type="button" onclick="switchTab('routines')">${arrowIcon('left', 'small')}Routines</button>`;
-  html += themePageHeader('Grocery list', `For ${span} on your meal plan`, ['chef']);
-  html += `<div class="card theme-card grocery-summary">
-    <div><div class="grocery-summary-num">${formatMoney(total)}</div><div class="grocery-summary-label">Estimated total</div></div>
-    <div><div class="grocery-summary-num">${formatMoney(left)}</div><div class="grocery-summary-label">Still to get</div></div>
-    <div><div class="grocery-summary-num">${got}/${data.groceries.length}</div><div class="grocery-summary-label">In the cart</div></div>
-  </div>`;
-  html += `<div class="card theme-card">
-    <div class="card-title-row"><div class="card-title">Shopping list</div>${got ? `<button class="today-add-btn" type="button" onclick="clearGroceryChecks()">Uncheck all</button>` : ''}</div>
-    ${rows}
-    <div class="edit-hint grocery-note">Prices are estimated on the high side, so there's room if things cost more. Checks clear each Monday.</div>
-  </div>`;
-  document.getElementById('page-grocery').innerHTML = html;
-}
-
-/* Store prices for the grocery list, in the meal plan's own units, set on
-   the high side (regular shelf price, not sale) so the total is a safe
-   budget. `pack` items come whole (a box, a jar), so the cost rounds up
-   to full packs; `each` items are priced by the amount (meat by the ounce). */
-const GROCERY_PRICES = {
-  'Quaker oatmeal packets': { pack: 10, label: 'box of 10', price: 5.79 },
-  'Whole milk': { pack: 8, label: 'half gallon', price: 3.99 },
-  'Peanut butter': { pack: 32, label: '16 oz jar', price: 4.49 },
-  'Bananas': { each: 0.40 },
-  'Ham': { pack: 8, label: '8 oz pack', price: 5.99 },
-  'Eggs': { pack: 12, label: 'dozen', price: 5.99 },
-  'Waffles': { pack: 10, label: 'box of 10', price: 4.79 },
-  'Bacon': { pack: 14, label: '12 oz pack', price: 7.99 },
-  'Chicken breast, raw': { each: 0.36 }, // ~$5.75/lb
-  'White rice, dry': { pack: 4.5, label: '2 lb bag', price: 3.79 },
-  'Broccoli': { pack: 4, label: '12 oz frozen bag', price: 2.99 },
-  'Beef chuck roast, raw': { each: 0.63 }, // ~$10/lb
-  'Potatoes': { pack: 80, label: '5 lb bag', price: 5.99 },
-  'Carrots': { pack: 16, label: '1 lb bag', price: 1.99 },
-  'Olive oil or butter': { pack: 32, label: '1 lb butter', price: 6.49 },
-};
-
-function groceryCost(g) {
-  const p = GROCERY_PRICES[g.item];
-  if (!p) return null;
-  if (p.each) return { cost: g.qty * p.each, buy: '' };
-  const packs = Math.max(1, Math.ceil(g.qty / p.pack - 1e-9));
-  return { cost: packs * p.price, buy: packs > 1 ? `${packs} × ${p.label}` : p.label };
 }
 
 /* ── Homework & Internship section ── */
@@ -7765,15 +7037,14 @@ function afterChoreChange() {
 /* ── Reschedule ──
    Looks over everything with a time on the calendar from today through the
    next four weeks (work, school time, appointments, plans, routines,
-   meals, the shot and Sunday reset) and lists what overlaps:
+   the shot and Sunday reset) and lists what overlaps:
    - School time, an appointment or a plan that overlaps work or another
      one stays put unless a new time is picked for it — it's often set
      with other people.
    Each gets a few times to pick from, the best fit already picked; nothing
    changes until Apply. "Leave it" is remembered (gnd-reschedule-kept) until
-   something about that overlap changes. Meal prep and grocery shopping
-   already land in free time by themselves, and lunch, dinner and the evening routine move around
-   plans that cover them. */
+   something about that overlap changes. The evening routine moves around
+   plans that cover it. */
 const RESCHEDULE_DAYS = 28;
 const COMMITMENT_TYPES = ['work', 'appointment', 'personal', 'academic'];
 const RESCHEDULE_KEPT_KEY = 'gnd-reschedule-kept';
@@ -7905,7 +7176,7 @@ function planCommitmentMove(ctx, dk, mover, others) {
   const todayK = todayKey();
   const freeStarts = dateKey => {
     const busy = getScheduleBlocksForDate(dateKey, rest)
-      .filter(b => !b.allDay && b.time && b.source !== 'mealprep').map(rescheduleSpan);
+      .filter(b => !b.allDay && b.time).map(rescheduleSpan);
     const earliest = dateKey === todayK ? Math.max(COMMITMENT_SLOT_DAY_START, Math.ceil(nowMinutes() / 30) * 30) : COMMITMENT_SLOT_DAY_START;
     const starts = [];
     for (let t = Math.ceil((earliest + lead) / 30) * 30; t + Math.max(length, 15) <= COMMITMENT_SLOT_DAY_END; t += 30) {
@@ -7987,7 +7258,7 @@ function renderReschedule() {
   if (!plan.items.length) {
     body.innerHTML = `${title}
       <p class="rs-lead">Everything fits. Nothing overlaps from today through ${esc(lastDay)}.</p>
-      <div class="edit-hint">Checked work, school time, appointments, plans, routines and meals.</div>
+      <div class="edit-hint">Checked work, school time, appointments, plans and routines.</div>
       <button class="modal-submit" type="button" onclick="closeReschedule()">Done</button>`;
     return;
   }
@@ -8122,10 +7393,7 @@ function getIncomeSources() {
   const defaultAcct = (accts.find(a => /checking/i.test(a.name || '')) || accts[0])?.id || '';
   let sources = ls('gnd-income-sources', null);
   if (!sources) {
-    sources = [
-      { id: 'inc-va', name: 'VA Disability', amount: 0, schedule: 'monthly', day: 1, accountId: defaultAcct },
-      { id: 'inc-work', name: 'Work Check', amount: 0, schedule: 'biweekly', lastDate: '2026-05-15', accountId: defaultAcct },
-    ];
+    sources = [];
   }
   let migrated = false;
   sources.forEach(src => {
@@ -8273,7 +7541,7 @@ function deleteRandomExpense() {
 }
 
 /* ─── One-off deposits ───────────────────────────────────────────────────
-   Money in that isn't a paycheck (a casino win, a cash gift). Each goes
+   Money in that isn't a paycheck (a cash gift, a refund). Each goes
    into checking on its date and has a received tick, like a payday: the
    checking balance on the Bills tab adds it once it's in, and counts it
    as still coming until then. Listed on the Income tab, and on the
@@ -9767,7 +9035,7 @@ function renderMoneyPaychecks() {
     html += `</div>`;
     // + Add "Other" one-off expense
     html += `<div class="paycheck-add-extra">
-      <input type="text" class="text-input compact" id="ext-name-${attr(p.id)}" placeholder="e.g. Peggy birthday gift">
+      <input type="text" class="text-input compact" id="ext-name-${attr(p.id)}" placeholder="e.g. Birthday gift">
       <input type="number" class="text-input compact" id="ext-amt-${attr(p.id)}" step="0.01" inputmode="decimal" placeholder="$0">
       <button type="button" class="add-btn" style="margin:0;" onclick="submitPaycheckExtra('${attr(p.id)}')">+ Add other</button>
     </div>`;
@@ -10096,7 +9364,7 @@ function renderMoneyIncome() {
   const depositTotal = deposits.reduce((sum, d) => sum + Number(d.amount || 0), 0);
   html += `<div class="card theme-card" style="margin-top:14px;">
     <div class="card-title-row"><div class="card-title">One-off deposits</div>${deposits.length ? `<div class="paycheck-pool-total">${formatMoney(depositTotal)}</div>` : ''}</div>
-    <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">Money in that isn't a paycheck, like a casino win or a cash gift. Each one shows on the Paychecks tab so you can put bills on it.</div>
+    <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">Money in that isn't a paycheck, like a cash gift or a refund. Each one shows on the Paychecks tab so you can put bills on it.</div>
     ${deposits.length ? deposits.map(depositRowHtml).join('') : `<div style="font-size:14px;color:var(--text-muted);padding:4px 0 8px;">No one-off deposits in ${esc(billMonthName)}.</div>`}
     <button class="add-btn" style="margin:8px 0 0;" onclick="openDepositModal(null,'${randomExpenseDefaultDate(billMonth)}')">+ Add deposit</button>
   </div>`;
@@ -10248,47 +9516,7 @@ function deleteBillEdit() {
   renderMoney();
 }
 
-/* ═══════════════════════ HEALTH ═══════════════════════ */
-
-function renderHealth() {
-  const h = getHealthData();
-
-  let html = themePageHeader('Health', 'Take care of yourself.', ['healthTab']);
-
-  html += buildWaterBottle(h);
-  html += buildEatingWeek();
-
-  html += buildMealPlan(h);
-  html += buildGroceryList(h);
-
-  html += buildMedCard('Morning Meds', MEDS.morning, h);
-  html += buildMedCard('Evening Meds', MEDS.evening, h);
-
-  document.getElementById('page-health').innerHTML = html;
-}
-
-function buildWaterBottle(h) {
-  const water = h.water || 0;
-  const frac = Math.min(1, water / 8);
-  return `<div class="card water-card theme-card">
-    <div class="card-title-row"><div class="card-title">Water</div></div>
-    <div class="water-wrap">
-      <button class="water-bottle-btn" onclick="tapWaterBottle()" title="Add one glass" aria-label="Add one glass of water">
-        ${waterBottleSvg(frac)}
-      </button>
-      <div class="water-side">
-        <div class="water-count">${water}/8</div>
-        <div class="counter-unit">glasses today</div>
-        <div class="water-praise">${esc(waterPraiseText || (water ? 'Good job.' : 'Tap the bottle.'))}</div>
-        <button class="water-reset" onclick="resetWater()">Reset</button>
-      </div>
-    </div>
-  </div>`;
-}
-
-/* Inline water-bottle SVG. Scripts stripped;
-   the water fill rect is parameterized by fillFraction (0..1) so the app
-   can drive it from h.water instead of the SVG's own tap counter. */
+/* Water bottle drawing, used by Bare Minimum Day's "Drink some water" item. */
 function waterBottleSvg(fillFraction) {
   const BODY_TOP = 144.835;
   const BODY_BOTTOM = 503.983;
@@ -10311,183 +9539,6 @@ function waterBottleSvg(fillFraction) {
     </g>
     <path d="M358.079,149.289c0-10.352-3.787-20.314-10.665-28.051l-55.449-62.38c-1.48-1.665-2.295-3.808-2.295-6.036V48.16c5.093-2.829,8.551-8.26,8.551-14.489V16.569C298.221,7.432,290.789,0,281.653,0h-51.307c-9.136,0-16.568,7.432-16.568,16.568V33.67c0,6.228,3.458,11.659,8.551,14.489v4.663c0,2.228-0.816,4.371-2.295,6.036l-55.449,62.381c-6.877,7.737-10.665,17.699-10.665,28.051v46.853c0,6.603,2.564,12.614,6.745,17.102c-4.18,4.488-6.745,10.5-6.745,17.102v8.551c0,6.603,2.564,12.614,6.745,17.102c-4.18,4.488-6.745,10.5-6.745,17.102v8.551c0,6.603,2.564,12.614,6.745,17.102c-4.18,4.488-6.745,10.5-6.745,17.102v8.551c0,6.603,2.564,12.614,6.745,17.102c-4.18,4.488-6.745,10.5-6.745,17.102v8.551c0,6.603,2.564,12.614,6.745,17.102c-4.18,4.488-6.745,10.5-6.745,17.102v8.551c0,6.603,2.564,12.614,6.745,17.102c-4.18,4.488-6.745,10.5-6.745,17.102v25.653c0,23.28,18.941,42.221,42.221,42.221h119.716c23.281,0,42.221-18.941,42.221-42.221v-25.653c0-6.603-2.564-12.614-6.745-17.102c4.18-4.488,6.745-10.5,6.745-17.102v-8.551c0-6.603-2.564-12.614-6.745-17.102c4.18-4.488,6.745-10.5,6.745-17.102v-8.551c0-6.603-2.564-12.614-6.745-17.102c4.18-4.488,6.745-10.5,6.745-17.102v-8.551c0-6.603-2.564-12.614-6.745-17.102c4.18-4.488,6.745-10.5,6.745-17.102v-8.551c0-6.603-2.564-12.614-6.745-17.102c4.18-4.488,6.745-10.5,6.745-17.102v-8.551c0-6.603-2.564-12.614-6.745-17.102c4.18-4.488,6.745-10.5,6.745-17.102V149.289z M229.812,16.568c0-0.295,0.239-0.534,0.534-0.534h51.307c0.295,0,0.534,0.239,0.534,0.534V33.67c0,0.295-0.239,0.534-0.534,0.534h-51.307c-0.295,0-0.534-0.239-0.534-0.534V16.568z M176.568,131.891l55.45-62.381c4.092-4.604,6.345-10.53,6.345-16.688v-2.585h35.273v2.584c0,6.158,2.253,12.085,6.345,16.689l55.449,62.381c1.346,1.514,2.476,3.176,3.427,4.928H173.143C174.093,135.066,175.224,133.403,176.568,131.891z M342.046,469.779c0,14.44-11.748,26.188-26.188,26.188H196.142c-14.44,0-26.188-11.748-26.188-26.188v-25.653c0-5.01,4.076-9.086,9.086-9.086H332.96c5.01,0,9.086,4.076,9.086,9.086V469.779z M342.046,409.921c0,5.01-4.076,9.086-9.086,9.086H179.04c-5.01,0-9.086-4.076-9.086-9.086v-8.551c0-5.01,4.076-9.086,9.086-9.086H332.96c5.01,0,9.086,4.076,9.086,9.086V409.921z M342.046,367.165c0,5.01-4.076,9.086-9.086,9.086H179.04c-5.01,0-9.086-4.076-9.086-9.086v-8.551c0-5.01,4.076-9.086,9.086-9.086H332.96c5.01,0,9.086,4.076,9.086,9.086V367.165z M342.046,324.409c0,5.01-4.076,9.086-9.086,9.086H179.04c-5.01,0-9.086-4.076-9.086-9.086v-8.551c0-5.01,4.076-9.086,9.086-9.086H332.96c5.01,0,9.086,4.076,9.086,9.086V324.409z M342.046,281.653c0,5.01-4.076,9.086-9.086,9.086H179.04c-5.01,0-9.086-4.076-9.086-9.086v-8.551c0-5.01,4.076-9.086,9.086-9.086H332.96c5.01,0,9.086,4.076,9.086,9.086V281.653z M342.046,238.898c0,5.01-4.076,9.086-9.086,9.086H179.04c-5.01,0-9.086-4.076-9.086-9.086v-8.551c0-5.01,4.076-9.086,9.086-9.086H332.96c5.01,0,9.086,4.076,9.086,9.086V238.898z M332.96,205.228H179.04c-5.01,0-9.086-4.076-9.086-9.086v-43.29h172.092v43.29C342.046,201.152,337.97,205.228,332.96,205.228z"/>
   </svg>`;
-}
-
-let mealDayOpen = {};
-
-function healthSectionKey(id) { return `gnd-health-section-open-${id}`; }
-function isHealthSectionOpen(id, defaultOpen = true) {
-  const saved = ls(healthSectionKey(id), null);
-  return saved === null ? defaultOpen : !!saved;
-}
-function toggleHealthSection(id) {
-  lsSave(healthSectionKey(id), !isHealthSectionOpen(id));
-  renderHealth();
-}
-function collapseChevronIcon() {
-  return `<svg class="collapse-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>`;
-}
-
-function toggleMealDay(day) {
-  mealDayOpen[day] = !mealDayOpen[day];
-  renderHealth();
-}
-
-function buildMealPlan(h) {
-  const s = getMealSettings();
-  const isOpen = isHealthSectionOpen('meal-plan');
-
-  let html = `<div class="collapse-section theme-card">
-    <div class="collapse-header ${isOpen?'open':''}" onclick="toggleHealthSection('meal-plan')">
-      <div class="collapse-header-left"><div><div class="collapse-title">Meal Plan</div><div class="collapse-sub">M-F plan - pick meals for each day. Weekends are free.</div></div></div>
-      ${collapseChevronIcon()}
-    </div>
-    <div class="collapse-body ${isOpen?'open':''}">`;
-
-  if (MEAL_DAY_KEYS.some(dk => (s.days[dk]?.breakfast || 'oatmeal') === 'oatmeal')) {
-    html += `<div class="meal-choice-row" style="margin-bottom:10px;"><div class="meal-choice-label">Oat packets</div><div class="meal-choice-options">
-      ${[2,3].map(n => `<button class="meal-choice-btn ${s.oatPackets===n?'active':''}" onclick="setMealSetting('oatPackets',${n})">${n} packets</button>`).join('')}
-    </div></div>`;
-  }
-
-  MEAL_DAY_KEYS.forEach(day => {
-    const d = s.days[day] || { breakfast: 'oatmeal', lunch: 'chicken', dinner: 'chicken' };
-    const mealOptions = getMealOptionsForDay(day, s);
-    const bOpt = mealOptions.breakfast;
-    const lOpt = mealOptions.lunch;
-    const dOpt = mealOptions.dinner;
-    const cals = mealCaloriesForDay(day, s);
-    const isOpen = !!mealDayOpen[day];
-    const chevron = collapseChevronIcon();
-
-    html += `<div class="collapse-section" style="margin-bottom:8px;">
-      <div class="collapse-header ${isOpen?'open':''}" onclick="toggleMealDay('${day}')" style="padding:10px 14px;">
-        <div><div class="collapse-title-row"><div class="collapse-title" style="font-size:15px;">${MEAL_DAY_LABELS[day]}</div>${themeIcon('eat', 'meal-day-icon')}</div>
-        <div class="collapse-sub">${esc(bOpt.label)} · ${esc(lOpt.label)} · ${esc(dOpt.label)} · ${Math.round(cals)} cal</div></div>
-        ${chevron}
-      </div>
-      <div class="collapse-body ${isOpen?'open':''}">
-        ${mealDayChoiceRow('Breakfast', day, 'breakfast', d.breakfast, MEAL_OPTIONS.breakfast)}
-        ${mealDayChoiceRow('Lunch', day, 'lunch', d.lunch, MEAL_OPTIONS.entree)}
-        ${mealDayChoiceRow('Dinner', day, 'dinner', d.dinner, MEAL_OPTIONS.entree)}
-        <div style="font-size:13px;color:var(--text-muted);margin-top:8px;">
-          <div><strong>B:</strong> ${esc(bOpt.summary(s))}</div>
-          <div><strong>L:</strong> ${esc(lOpt.summary(s))}</div>
-          <div><strong>D:</strong> ${esc(dOpt.summary(s))}</div>
-        </div>
-      </div>
-    </div>`;
-  });
-
-  html += `</div></div>`;
-  return html;
-}
-
-function mealDayChoiceRow(label, day, meal, active, options) {
-  return `<div class="meal-choice-row" style="margin:6px 0;"><div class="meal-choice-label">${label}</div><div class="meal-choice-options">
-    ${Object.keys(options).map(opt => `<button class="meal-choice-btn ${active===opt?'active':''}" onclick="setMealDaySetting('${day}','${meal}','${opt}')">${themeIcon(opt, 'meal-choice-icon')}${esc(options[opt].label)}</button>`).join('')}
-  </div></div>`;
-}
-
-function setMealDaySetting(day, meal, value) {
-  const s = getMealSettings();
-  if (!s.days[day]) s.days[day] = { breakfast: 'oatmeal', lunch: 'chicken', dinner: 'chicken' };
-  s.days[day][meal] = value;
-  saveMealSettings(s);
-  renderHealth();
-}
-
-function setMealSetting(key, value) {
-  const s = getMealSettings();
-  s[key] = value;
-  saveMealSettings(s);
-  renderHealth();
-}
-
-function getMealOptionsForDay(day, settings = getMealSettings()) {
-  const d = settings.days[day] || { breakfast: 'oatmeal', lunch: 'chicken', dinner: 'chicken' };
-  return {
-    breakfast: MEAL_OPTIONS.breakfast[d.breakfast] || MEAL_OPTIONS.breakfast.oatmeal,
-    lunch: MEAL_OPTIONS.entree[d.lunch] || MEAL_OPTIONS.entree.chicken,
-    dinner: MEAL_OPTIONS.entree[d.dinner] || MEAL_OPTIONS.entree.chicken
-  };
-}
-
-function mealCaloriesForDay(day, settings = getMealSettings()) {
-  const meals = getMealOptionsForDay(day, settings);
-  return meals.breakfast.calories(settings) + meals.lunch.calories(settings) + meals.dinner.calories(settings);
-}
-
-function buildGroceryList(h) {
-  const data = getGroceryPlanData();
-  const isOpen = isHealthSectionOpen('grocery-list');
-  return `<div class="collapse-section theme-card" id="grocery-list-card">
-    <div class="collapse-header ${isOpen?'open':''}" onclick="toggleHealthSection('grocery-list')">
-      <div class="collapse-header-left"><div><div class="collapse-title">Grocery List</div><div class="collapse-sub">Avg ~${Math.round(data.avgCalories).toLocaleString()} cal/day across ${data.days} weekday${data.days>1?'s':''}.</div></div></div>
-      ${collapseChevronIcon()}
-    </div>
-    <div class="collapse-body ${isOpen?'open':''}">
-      <div class="grocery-controls"><label class="field-label" for="grocery-days">Meal-plan weekdays to stock?</label><input class="num-input" id="grocery-days" type="number" min="1" max="${MEAL_DAY_KEYS.length}" step="1" value="${data.days}" onchange="saveGroceryDays(this.value);renderHealth()"></div>
-      <div class="grocery-list">${data.groceries.map(g => `<div class="grocery-row"><span>${esc(g.item)}</span><span class="grocery-qty">${esc(formatGroceryQty(g.qty, g.unit))}</span></div>`).join('')}</div>
-    </div>
-  </div>`;
-}
-
-function getGroceryPlanData() {
-  const settings = getMealSettings();
-  const days = getGroceryDays();
-  const dayKeys = MEAL_DAY_KEYS.slice(0, days);
-  const found = new Map();
-  let calorieTotal = 0;
-  dayKeys.forEach(day => {
-    const meals = getMealOptionsForDay(day, settings);
-    calorieTotal += meals.breakfast.calories(settings) + meals.lunch.calories(settings) + meals.dinner.calories(settings);
-    [meals.breakfast, meals.lunch, meals.dinner].forEach(option => {
-      option.groceries(settings).forEach(g => addGrocery(found, g.item, g.qty, g.unit));
-    });
-  });
-  return {
-    settings,
-    days,
-    dayKeys,
-    avgCalories: calorieTotal / (dayKeys.length || 1),
-    groceries: [...found.values()].sort((a, b) => a.item.localeCompare(b.item))
-  };
-}
-
-function addGrocery(map, item, qty, unit) {
-  const key = `${item}|${unit}`;
-  const existing = map.get(key) || { item, qty: 0, unit };
-  existing.qty += qty;
-  map.set(key, existing);
-}
-
-function formatGroceryQty(qty, unit) {
-  const rounded = Math.round(qty * 4) / 4;
-  const short = Number.isInteger(rounded) ? rounded : rounded.toFixed(2).replace(/\.?0+$/, '');
-  if (unit === 'cups' && rounded >= 4) return `${short} cups (${(rounded / 4).toFixed(2).replace(/\.?0+$/, '')} qt)`;
-  if (unit === 'oz' && rounded >= 16) return `${short} oz (${(rounded / 16).toFixed(2).replace(/\.?0+$/, '')} lb)`;
-  if (unit === 'tbsp' && rounded >= 16) return `${short} tbsp (${(rounded / 16).toFixed(2).replace(/\.?0+$/, '')} cups)`;
-  return `${short} ${unit}`;
-}
-
-function buildMedCard(title, meds, healthData) {
-  const medsToShow = title === 'Morning Meds' && isShotDay() ? meds.concat(MEDS.weekly) : meds;
-  let html = `<div class="card theme-card"><div class="card-title-row"><div class="card-title">${title}</div></div>`;
-  medsToShow.forEach(m => {
-    const taken = healthData.meds?.[m.key];
-    html += `<div class="med-row ${taken?'taken':''}" onclick="toggleMed('${m.key}')"><div class="med-check">${checkSvg()}</div><div style="flex:1"><div class="med-name">${esc(m.name)}</div>${m.dose ? `<div class="med-dose">${esc(m.dose)}</div>` : ''}<div class="med-sched">${esc(m.sched)}</div></div></div>`;
-  });
-  return html + `</div>`;
-}
-
-function toggleMed(key) {
-  const h = getHealthData();
-  if (!h.meds) h.meds = {};
-  h.meds[key] = !h.meds[key];
-  saveDayData('health', h);
-  renderHealth();
-  if (currentTab === 'routines') renderRoutines();
 }
 
 /* ═══════════════════════ EVENTS / SCHEDULE ═══════════════════════ */
@@ -10547,7 +9598,7 @@ function showEventTypeFields() {
   document.getElementById('ev-recurring-wrap').style.display = (evType === 'work' || evType === 'academic') && !custom ? 'block' : 'none';
   document.getElementById('ev-commute-wrap').style.display = evType === 'appointment' && !custom ? 'block' : 'none';
   document.getElementById('ev-for-wrap').style.display = evType === 'academic' && !custom ? 'block' : 'none';
-  document.getElementById('ev-title').placeholder = evType === 'academic' ? 'e.g. Group meeting' : 'e.g. Dr. Basile, Dentist';
+  document.getElementById('ev-title').placeholder = evType === 'academic' ? 'e.g. Group meeting' : 'e.g. Dentist';
 }
 
 /* School (Calendar page): set time aside, picking one of three kinds by
@@ -10853,7 +9904,7 @@ function hideCareToast() { document.getElementById('care-toast')?.classList.remo
 const BARE_MINIMUM_ITEMS = [
   { key: 'meds', label: 'Take your meds', icon: 'meds' },
   { key: 'water', label: 'Drink some water', icon: 'water' },
-  { key: 'meals', label: 'Eat 2 meals', detail: 'A snack that looks like a meal counts.', icon: 'eat' },
+  { key: 'meals', label: 'Eat 2 meals', detail: 'A snack that looks like a meal counts.', icon: '' },
   { key: 'shower', label: 'Shower', icon: 'shower' },
   { key: 'teeth', label: 'Brush teeth', icon: 'brushTeeth' },
   { key: 'face', label: 'Wash face', icon: 'washFace' },
@@ -10916,15 +9967,15 @@ function toggleBareMinimumItem(key) {
   }
 }
 
-/* While it's on, Home drops meal prep and the full routines from its
-   lists (work, school time, appointments, meals and sleep stay). */
+/* While it's on, Home drops the full routines from its lists
+   (work, school time, appointments and sleep stay). */
 function isBareMinimumHiddenBlock(b) {
-  return b.source === 'mealprep' || b.blockKey === 'morning' || b.blockKey === 'evening';
+  return b.blockKey === 'morning' || b.blockKey === 'evening';
 }
 function trimBlocksForBareMinimum(blocks) {
   for (let i = blocks.length - 1; i >= 0; i--) if (isBareMinimumHiddenBlock(blocks[i])) blocks.splice(i, 1);
 }
-const BARE_MINIMUM_HIDDEN_TODO_GROUPS = ['morning', 'school', 'home', 'meals', 'evening'];
+const BARE_MINIMUM_HIDDEN_TODO_GROUPS = ['morning', 'school', 'home', 'evening'];
 function trimTodoGroupsForBareMinimum(groups) {
   for (let i = groups.length - 1; i >= 0; i--) if (BARE_MINIMUM_HIDDEN_TODO_GROUPS.includes(groups[i].key)) groups.splice(i, 1);
 }
@@ -10989,11 +10040,6 @@ function buildBareMinimumCard(dateKey) {
   </div>`;
 }
 
-/* Home: the checklist sits at the top while it's on. (The buttons live
-   with the section buttons — see careNavItems.) */
-function buildHomeCareTop(dateKey) {
-  return isBareMinimumToday() ? buildBareMinimumCard(dateKey) : '';
-}
 /* After Home is drawn: hide Bills this week while it's on, and remember
    the day so the page and buttons redraw themselves after midnight. */
 let bareMinimumShownOn = null;
@@ -11802,6 +10848,7 @@ function buildWeeklyResetCareExtras() {
 /* ═══════════════════════ INIT ═══════════════════════ */
 
 (async function init() {
+  purgeRemovedHealthData();
   await loadIconManifest(); // icon paths come from the manifest; draw after it's in
   applyTheme(savedTheme());
   ensureCreditCardAccount('Discover', 800);
