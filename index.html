@@ -1814,6 +1814,22 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 }
 .month-cell.past { opacity: 0.4; }
 .month-card .month-nav { gap: 6px; flex-shrink: 0; }
+/* Five-week view: every other month is tinted, and each 1st is labeled with its month. */
+.month-cell.alt-month { background: color-mix(in srgb, var(--bg-input), var(--text-muted) 12%); }
+.month-cell.month-start { border-color: var(--text-muted); border-width: 1.5px; }
+.month-cell .month-start-label {
+  display: block; font-size: 9px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--text-secondary); line-height: 1; margin-bottom: 1px;
+}
+.month-cell .cell-party { font-size: 11px; margin-left: 2px; line-height: 1; }
+.month-cell.birthday .month-date { display: inline-flex; align-items: baseline; flex-wrap: wrap; }
+.month-today-btn { width: auto; padding: 0 10px; font-size: 12px; }
+.month-today-btn[disabled] { opacity: 0.45; cursor: default; }
+/* A holiday month's light accent beside the date line (Home, Calendar). */
+.holiday-accent { display: inline-flex; gap: 2px; margin-left: 6px; vertical-align: -4px; opacity: 0.85; }
+.holiday-accent-icon { --sticker-size: 20px; width: 20px; height: 20px; }
+.home-birthday { margin-top: 6px; font-size: 18px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.home-birthday .theme-sticker { --sticker-size: 28px; width: 28px; height: 28px; }
 
 /* ── Calendar actions (top of the Calendar page) ── */
 .card.cal-actions { padding: 10px; }
@@ -4691,7 +4707,7 @@ function openThoughtResetFromSheet() {
 
 let scheduleDay = null;
 let scheduleWeekOffset = 0;
-let calendarMonthOffset = 0;
+let calendarWeekOffset = 0; // Calendar's five-week view, in weeks from the one with today
 let billMonthOffset = 0;
 
 /* The week view runs Monday → Sunday. */
@@ -4719,16 +4735,25 @@ function resetScheduleWeek() {
   renderActivePage();
 }
 
-function getCalendarMonthDate() {
-  const d = new Date();
-  d.setDate(1);
-  d.setMonth(d.getMonth() + calendarMonthOffset);
-  return d;
+/* ── Calendar: five Sunday–Saturday weeks ──
+   The top row is the week with today in it (local time), so it stays put
+   all week; when Sunday comes the finished row drops off and a new week
+   joins the bottom. The arrows step four weeks (the old bottom row becomes
+   the top one); This week comes back. */
+const CALENDAR_WEEKS = 5;
+const CALENDAR_STEP_WEEKS = 4;
+function getCalendarGridStart() {
+  return addDays(startOfWeek(dateFromKey(todayKey())), calendarWeekOffset * 7);
 }
-
-function moveCalendarMonth(delta) {
-  calendarMonthOffset = Math.max(0, Math.min(2, calendarMonthOffset + delta));
+/* A date in the middle of what's showing (for a year when none is typed). */
+function getCalendarFocusDate() { return addDays(getCalendarGridStart(), 17); }
+function moveCalendarWeeks(delta) {
+  calendarWeekOffset += delta;
   renderCalendar();
+}
+function resetCalendarWeeks() {
+  calendarWeekOffset = 0;
+  resetScheduleWeek();
 }
 
 /* Midnight on the 1st, so bills and charges due on the 1st count as
@@ -5194,7 +5219,8 @@ function renderHome() {
   const mode = getHomeMode();
   let html = `<div class="home-index-head">
     <div class="home-index-title">${esc(getTimeGreeting())}</div>
-    <div class="page-date">${esc(formatDate())}</div>
+    <div class="page-date">${esc(formatDate())}${holidayAccentHtml()}</div>
+    ${isBirthday() ? `<div class="home-birthday" role="img" aria-label="Happy birthday">${themeIcon(ICON_ROLES.birthday)}<span aria-hidden="true">🥳🎉</span></div>` : ''}
     ${bmd ? '' : homeModeLabelHtml(mode)}
   </div>`;
   if (bmd) {
@@ -5287,6 +5313,24 @@ function homeModeTick() {
 }
 setInterval(homeModeTick, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) homeModeTick(); });
+
+/* When the date changes while the app is open (midnight, or coming back to
+   it the next day): anything tied to the date moves on — the Calendar's
+   five weeks on a Sunday, the season's colors — unless something is being
+   typed in. */
+let dayShown = null;
+function dayChangeTick() {
+  const dk = todayKey();
+  if (dayShown === null) { dayShown = dk; return; }
+  if (dk === dayShown) return;
+  dayShown = dk;
+  if (typeof applySeason === 'function') applySeason();
+  const focused = document.activeElement;
+  if (focused && /^(INPUT|TEXTAREA|SELECT)$/.test(focused.tagName)) return;
+  renderActivePage();
+}
+setInterval(dayChangeTick, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) dayChangeTick(); });
 
 /* A block's start and end in minutes, the way the timeline reads them
    (no end = one minute), except a block ending before it starts runs on
@@ -5668,6 +5712,8 @@ function buildDueListCard(weekStart) {
 
 function renderCalendar() {
   let html = themePageHeader('Calendar', 'One day at a time.');
+  const accent = holidayAccentHtml();
+  if (accent) html = html.replace('One day at a time.</div>', `One day at a time.${accent}</div>`);
   html += homeSection('week', 'This week', '', buildScheduleSection());
   if (isEditMode()) html += buildCalendarActions();
   html += buildMonthCalendar();
@@ -5960,40 +6006,54 @@ function buildBrainstormCard() {
 }
 
 function buildMonthCalendar() {
-  const focus = getCalendarMonthDate();
-  const year = focus.getFullYear();
-  const month = focus.getMonth();
-  const first = new Date(year, month, 1);
-  const gridStart = startOfWeek(first);
+  const gridStart = getCalendarGridStart();
+  const gridEnd = addDays(gridStart, CALENDAR_WEEKS * 7 - 1);
   const selectedKey = localDateKey(getScheduleViewDate());
-  const monthName = focus.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
   const events = getEvents();
   const assignments = getAcademicAssignments();
+  BILLS = getBillsList();
+  const monthName = d => d.toLocaleDateString('en-US', { month: 'long' });
+  const title = gridStart.getFullYear() === gridEnd.getFullYear()
+    ? `${monthName(gridStart)} – ${monthName(gridEnd)} ${gridEnd.getFullYear()}`
+    : `${monthName(gridStart)} ${gridStart.getFullYear()} – ${monthName(gridEnd)} ${gridEnd.getFullYear()}`;
+  const range = `${formatShortDate(gridStart)} – ${formatShortDate(gridEnd)}`;
 
-  let html = `<div class="card month-card theme-card"><div class="month-head"><div><div class="month-title">${monthName}</div><div class="page-date">Today is ${formatDate()}</div></div><div class="month-nav">
-    <button class="tiny-nav-btn" onclick="moveCalendarMonth(-1)" title="Previous month" ${calendarMonthOffset===0?'disabled':''}>${arrowIcon('left')}</button>
-    <button class="tiny-nav-btn" onclick="calendarMonthOffset=0;resetScheduleWeek()" title="Jump to today" aria-label="Jump to today">•</button>
-    <button class="tiny-nav-btn" onclick="moveCalendarMonth(1)" title="Next month" ${calendarMonthOffset===2?'disabled':''}>${arrowIcon('right')}</button>
+  let html = `<div class="card month-card theme-card"><div class="month-head"><div><div class="month-title">${esc(title)}</div><div class="page-date">${esc(range)} · Today is ${formatDate()}</div></div><div class="month-nav">
+    <button class="tiny-nav-btn" onclick="moveCalendarWeeks(-${CALENDAR_STEP_WEEKS})" title="Earlier" aria-label="Earlier weeks">${arrowIcon('left')}</button>
+    <button class="tiny-nav-btn month-today-btn" onclick="resetCalendarWeeks()" title="Back to this week" aria-label="Back to this week" ${calendarWeekOffset === 0 ? 'disabled' : ''}>This week</button>
+    <button class="tiny-nav-btn" onclick="moveCalendarWeeks(${CALENDAR_STEP_WEEKS})" title="Later" aria-label="Later weeks">${arrowIcon('right')}</button>
   </div></div>`;
   const tKey = todayKey();
   html += `<div class="month-grid">${DAY_SHORT.map(d => `<div class="month-weekday">${d}</div>`).join('')}`;
-  for (let i = 0; i < 42; i++) {
+  for (let i = 0; i < CALENDAR_WEEKS * 7; i++) {
     const d = addDays(gridStart, i);
     const dk = localDateKey(d);
-    const icons = monthIconsForDate(dk, events, assignments);
+    const icons = monthIconsForDate(dk, events, assignments).map(name => themeIcon(name, 'month-day-sticker'));
+    // Decorations, drawn fresh each time (never saved as events)
+    const marker = unpaidBillMarkerHtml(d);
+    if (marker) icons.push(marker);
+    holidaysOnDate(d).forEach(h => icons.push(themeIcon(h.icon, 'month-day-sticker holiday-sticker')));
+    const birthday = isBirthday(d);
+    if (birthday) icons.push(themeIcon(ICON_ROLES.birthday, 'month-day-sticker'));
+    const shown = icons.filter(Boolean);
     const isPast = dk < tKey;
     const cls = [
-      d.getMonth() !== month ? 'muted' : '',
+      d.getMonth() % 2 ? 'alt-month' : '',
+      d.getDate() === 1 ? 'month-start' : '',
       dk === tKey ? 'today' : '',
       dk === selectedKey ? 'selected' : '',
-      isPast ? 'past' : ''
+      isPast ? 'past' : '',
+      birthday ? 'birthday' : '',
     ].filter(Boolean).join(' ');
-    const iconsHtml = icons.length
-      ? `<span class="month-icons" data-count="${icons.length}">${icons.map(name => themeIcon(name, 'month-day-sticker')).join('')}</span>`
-      : '';
-    html += `<button class="month-cell ${cls}" onclick="openDayModal('${dk}')" aria-label="${attr(d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }))}${isPast ? ', done' : ''}">
-      <span class="month-date">${d.getDate()}</span>
-      ${iconsHtml}
+    const label = [
+      d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }),
+      ...holidaysOnDate(d).map(h => h.name),
+      birthday ? 'Birthday' : '',
+      isPast ? 'done' : '',
+    ].filter(Boolean).join(', ');
+    html += `<button class="month-cell ${cls}" onclick="openDayModal('${dk}')" aria-label="${attr(label)}">
+      <span class="month-date">${d.getDate() === 1 ? `<span class="month-start-label">${esc(d.toLocaleDateString('en-US', { month: 'short' }))}</span>` : ''}${d.getDate()}${birthday ? '<span class="cell-party" aria-hidden="true">🥳🎉</span>' : ''}</span>
+      ${shown.length ? `<span class="month-icons" data-count="${shown.length}">${shown.join('')}</span>` : ''}
     </button>`;
   }
   html += `</div></div>`;
@@ -6022,6 +6082,58 @@ function monthIconsForDate(dateKey, events = getEvents(), assignments = getAcade
   if (isShotDay(dateFromKey(dateKey))) out.push('syringe');
   return out;
 }
+
+/* ── Calendar marks that aren't events ──
+   Drawn fresh on every redraw from the date alone, so they never create
+   an event and can't pile up. */
+
+/* Unpaid bills: an icon on a bill's due date (Calendar only) until it's
+   marked paid on Money. A manifest id; null shows nothing (no art picked
+   yet). Home's Bills to check list is separate. */
+const UNPAID_BILL_MARKER_ICON = null;
+function unpaidBillsOnDate(date) {
+  return BILLS.filter(b => b.category !== 'Variable' && !billIsCardPayment(b) && billOccursOnDate(b, date) && !isBillPaidOn(b.key, date));
+}
+function unpaidBillMarkerHtml(date) {
+  const src = iconPath(UNPAID_BILL_MARKER_ICON);
+  if (!src || !unpaidBillsOnDate(date).length) return '';
+  return `<img class="theme-sticker img-sticker month-day-sticker unpaid-bill-mark" src="${attr(src)}" alt="">`;
+}
+
+/* Holidays with art. All through a holiday's month, Home and Calendar get
+   a light accent with its icon; on Calendar the icon also sits on the day
+   itself (adjacent-month days included). Christmas, Valentine's Day and
+   the start of winter, spring and summer have no art yet and stay plain
+   (no stand-ins; gift is not used for Christmas). */
+function nthWeekdayOfMonth(year, month, weekday, n) {
+  const d = new Date(year, month, 1);
+  while (d.getDay() !== weekday) d.setDate(d.getDate() + 1);
+  d.setDate(d.getDate() + (n - 1) * 7);
+  return d;
+}
+const HOLIDAYS = [
+  { id: 'fall', name: 'First day of fall', icon: 'fall', on: y => new Date(y, 8, 22) },
+  { id: 'halloween', name: 'Halloween', icon: 'halloween', on: y => new Date(y, 9, 31) },
+  { id: 'thanksgiving', name: 'Thanksgiving', icon: 'thanksgiving', on: y => nthWeekdayOfMonth(y, 10, 4, 4) },
+  { id: 'nye', name: "New Year's Eve", icon: 'nye', on: y => new Date(y, 11, 31) },
+];
+function holidaysOnDate(date) {
+  return HOLIDAYS.filter(h => isSameLocalDay(h.on(date.getFullYear()), date));
+}
+function holidaysInMonth(date = new Date()) {
+  return HOLIDAYS.filter(h => h.on(date.getFullYear()).getMonth() === date.getMonth());
+}
+/* The month's holiday icons, small, beside a page's date line. */
+function holidayAccentHtml(date = new Date()) {
+  const hs = holidaysInMonth(date);
+  if (!hs.length) return '';
+  return `<span class="holiday-accent" role="img" aria-label="${attr(hs.map(h => h.name).join(', '))}">${hs.map(h => themeIcon(h.icon, 'holiday-accent-icon')).join('')}</span>`;
+}
+
+/* Birthday: every Feb 2, on Home that day and in the Feb 2 calendar day. */
+const BIRTHDAY_MONTH = 1; // February (0 = January)
+const BIRTHDAY_DAY = 2;
+function isBirthday(date = new Date()) { return date.getMonth() === BIRTHDAY_MONTH && date.getDate() === BIRTHDAY_DAY; }
 
 function nowMinutes() {
   const n = new Date();
@@ -6788,7 +6900,7 @@ function parseShiftLines(text) {
     if (!dateMatch) return;
     const month = Number(dateMatch[1]) - 1;
     const day = Number(dateMatch[2]);
-    let year = dateMatch[3] ? Number(dateMatch[3]) : getCalendarMonthDate().getFullYear();
+    let year = dateMatch[3] ? Number(dateMatch[3]) : getCalendarFocusDate().getFullYear();
     if (year < 100) year += 2000;
     const date = new Date(year, month, day);
     if (date.getMonth() !== month || date.getDate() !== day) return;
@@ -11323,6 +11435,7 @@ function renderCruise() {
   applyTheme(savedTheme());
   guardEditOnlyActions();
   updateModeToggle();
+  dayChangeTick();
   ensureCreditCardAccount('Discover', 800);
   ensureCreditCardAccount('Capital One', 1000);
   updateBrainDumpCount();
