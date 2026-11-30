@@ -13,7 +13,6 @@
 <link rel="icon" type="image/png" href="details/app/favicon.png">
 <link rel="apple-touch-icon" href="details/app/apple-touch-icon.png">
 <title>Agenda</title>
-<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.14/dist/dotlottie-wc.js" type="module"></script>
 <script>
 /* Images are being swapped out: a file that's missing leaves a blank
    space in its spot instead of a broken-image icon. Registered here in
@@ -304,8 +303,6 @@ select:focus-visible {
   background: #DEF1FF;
   border-color: #A8D7FB;
 }
-.top-btn.theme-btn { background: #EFE8FF; border-color: #CDBDF2; }
-.top-btn.theme-btn.on { background: #2E2742; border-color: #E8D67E; box-shadow: 0 0 0 2px rgba(232,214,126,0.3); }
 .brain-count {
   position: absolute; right: -3px; top: -3px;
   min-width: 15px; height: 15px; padding: 0 4px;
@@ -1661,6 +1658,20 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
   padding: calc(var(--safe-top) + 16px) var(--page-pad) calc(var(--safe-bottom) + 20px);
 }
 .settings-panel.open { transform: translateX(0); }
+.sb-status { font-size: 13px; margin-top: 10px; color: var(--text-muted); min-height: 18px; }
+.settings-guide { margin-top: 12px; border-top: 1px solid var(--border-soft); padding-top: 10px; }
+.settings-guide summary {
+  cursor: pointer; list-style: none; font-size: 14px; font-weight: 700; color: var(--espresso);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.settings-guide summary::-webkit-details-marker { display: none; }
+.settings-guide summary::after { content: '▾'; font-size: 12px; color: var(--text-muted); transition: transform 0.2s; }
+.settings-guide[open] summary::after { transform: rotate(180deg); }
+.settings-guide ol { margin-top: 10px; }
+.settings-toggle { cursor: pointer; gap: 12px; }
+.settings-toggle .card-title { display: block; }
+.settings-toggle-hint { display: block; font-size: 13px; color: var(--text-muted); }
+.settings-toggle input { width: 22px; height: 22px; accent-color: var(--espresso); flex-shrink: 0; }
 .settings-back {
   display: flex; align-items: center; gap: 6px; background: none; border: none;
   color: var(--espresso); font-size: 15px; font-weight: 500; cursor: pointer;
@@ -2289,9 +2300,6 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
   <button class="top-btn sync-btn" id="btn-force-sync" title="Force sync now" aria-label="Force sync now" onclick="forceSyncAll()">
     <img class="top-btn-sticker" data-icon="save" alt="" aria-hidden="true">
   </button>
-  <button class="top-btn theme-btn" id="btn-theme" type="button" title="Dark mode" aria-label="Dark mode" aria-pressed="false" onclick="toggleTheme()">
-    <img class="top-btn-sticker" data-icon="moon" alt="" aria-hidden="true">
-  </button>
   <button class="top-btn" id="btn-settings" title="Settings" onclick="openSettings()">
     <img class="top-btn-sticker" data-icon="gears" alt="" aria-hidden="true">
   </button>
@@ -2667,7 +2675,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 
   <div class="card">
     <div class="card-title" style="margin-bottom:8px;">Supabase Sync</div>
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Connect to Supabase to sync across devices. See setup instructions below.</p>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Connect to Supabase to sync across devices. Enter the URL and key once on each device; they stay on that device. Setup steps are in the guide below.</p>
     <div class="modal-field">
       <div class="field-label">Supabase URL</div>
       <input type="url" class="text-input" id="sb-url" placeholder="https://xxxxx.supabase.co">
@@ -2680,11 +2688,9 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
       <button class="modal-submit" style="flex:1" onclick="connectSupabase()">Connect</button>
       <button class="add-btn" style="flex:1;margin:0;border-style:solid;" onclick="disconnectSupabase()">Disconnect</button>
     </div>
-    <div id="sb-status" style="font-size:13px;margin-top:10px;color:var(--text-muted);"></div>
-  </div>
-
-  <div class="card">
-    <div class="card-title" style="margin-bottom:8px;">Supabase Setup Guide</div>
+    <div id="sb-status" class="sb-status" role="status" aria-live="polite"></div>
+    <details class="settings-guide" id="sb-guide">
+      <summary>Supabase setup guide</summary>
     <ol style="font-size:14px;color:var(--text-secondary);padding-left:18px;line-height:1.8;">
       <li>Go to <strong>supabase.com</strong> and create an account / sign in</li>
       <li>Click <strong>New Project</strong>, name it anything, set a password</li>
@@ -2847,6 +2853,14 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON public.app_data TO anon, authenticated;
 
 SELECT 'Agenda planner sync table is ready' AS status;</pre>
     </div>
+  </details>
+  </div>
+
+  <div class="card">
+    <label class="toggle-row settings-toggle">
+      <span><span class="card-title">Dark Mode</span><span class="settings-toggle-hint">Kept on this device only.</span></span>
+      <input type="checkbox" id="theme-toggle" role="switch" onchange="setTheme(this.checked ? 'dark' : 'light')">
+    </label>
   </div>
 
   <div class="card">
@@ -3408,6 +3422,7 @@ const SYNC_TIME_PREFIX = 'gsync-time:';
 let syncChain = Promise.resolve();
 let syncPullQueued = null;
 let syncPullWantsRender = false;
+let syncPullWantsFull = false;
 let syncRetryTimer = null;
 
 function syncTimeMs(t) {
@@ -3605,7 +3620,7 @@ async function initSupabase(renderAfterPull = false) {
   if (!cfg || !cfg.url || !cfg.key) return false;
   sbClient = { url: cfg.url.replace(/\/$/, ''), key: cfg.key };
   startSupabaseAutoPull();
-  const ok = await pullFromSupabase(renderAfterPull);
+  const ok = await pullFromSupabase(renderAfterPull, true);
   await pushDirtyLocalRows();
   if (ok) setSyncStatus('Connected. Auto-sync is on.', 'good');
   return ok;
@@ -3645,6 +3660,45 @@ async function sbFetchRows(keys = null) {
   return r.json();
 }
 
+/* ── Pulling only what changed ──
+   After a pull, the newest updated_at the server returned is kept (locally,
+   per Supabase URL) and the next regular pull asks only for rows changed
+   after it, using the updated_at index. The time always comes from the
+   server, never this device's clock. The query starts a few seconds before
+   it, so a row saved just as the last pull ran isn't missed; reading a row
+   twice changes nothing. Start-up and Force sync still read everything. */
+const SYNC_PULL_CURSOR_KEY = 'gsync-pull-cursor';
+const SYNC_PULL_OVERLAP_MS = 5000;
+function getPullCursor() {
+  if (!sbClient) return null;
+  const c = readStorageJson(localStorage.getItem(SYNC_PULL_CURSOR_KEY), null);
+  return c && c.url === sbClient.url && c.at ? c.at : null;
+}
+function newestUpdatedAt(rows) {
+  let best = null;
+  (rows || []).forEach(r => { if (r && r.updated_at && (!best || syncTimeMs(r.updated_at) > syncTimeMs(best))) best = r.updated_at; });
+  return best;
+}
+/* A full pull sets the cursor outright; a partial one only moves it forward. */
+function notePullCursor(rows, full) {
+  if (!sbClient) return;
+  const newest = newestUpdatedAt(rows);
+  const current = getPullCursor();
+  if (!newest) { if (full) localStorage.removeItem(SYNC_PULL_CURSOR_KEY); return; }
+  if (!full && current && syncTimeMs(current) >= syncTimeMs(newest)) return;
+  try { localStorage.setItem(SYNC_PULL_CURSOR_KEY, JSON.stringify({ url: sbClient.url, at: newest })); } catch {}
+}
+async function sbFetchRowsSince(cursor) {
+  if (!sbClient) return null;
+  const since = new Date(syncTimeMs(cursor) - SYNC_PULL_OVERLAP_MS).toISOString();
+  const r = await fetch(`${sbClient.url}/rest/v1/app_data?select=data_key,data_value,updated_at&updated_at=gt.${encodeURIComponent(since)}&order=updated_at.asc`, {
+    method: 'GET',
+    headers: { 'apikey': sbClient.key, 'Authorization': `Bearer ${sbClient.key}` },
+  });
+  if (!r.ok) throw new Error(`Supabase ${r.status}`);
+  return r.json();
+}
+
 /* Re-draw after a sync changed something, but not under someone's typing:
    that waits until the field is left. */
 let syncRenderPending = false;
@@ -3662,21 +3716,26 @@ function renderAfterSync() {
   refreshDayModalIfOpen();
 }
 
-/* Pulls asked for while one is already waiting share it. Resolves true
-   if the server could be read. */
-function pullFromSupabase(renderAfterPull = false) {
+/* Pulls asked for while one is already waiting share it (a full one wins).
+   Regular pulls read only what changed since the last one; `full` reads
+   everything. Resolves true if the server could be read. */
+function pullFromSupabase(renderAfterPull = false, full = false) {
   if (!sbClient) return Promise.resolve(false);
   syncPullWantsRender = syncPullWantsRender || renderAfterPull;
+  syncPullWantsFull = syncPullWantsFull || full;
   if (syncPullQueued) return syncPullQueued;
   syncPullQueued = runSyncTask(async () => {
     syncPullQueued = null;
     const wantsRender = syncPullWantsRender;
+    const cursor = syncPullWantsFull ? null : getPullCursor();
     syncPullWantsRender = false;
+    syncPullWantsFull = false;
     if (!sbClient) return false;
     try {
-      const rows = await sbFetchRows();
+      const rows = cursor ? await sbFetchRowsSince(cursor) : await sbFetchRows();
       if (!rows) return false;
       const changedKeys = absorbRemoteRows(rows);
+      notePullCursor(rows, !cursor);
       // Anything still waiting to go up (say a push that failed offline) goes next.
       queueDirtyLocalRows();
       if (syncQueue.size) scheduleSyncFlush(300);
@@ -3742,10 +3801,18 @@ function syncDebounced(key, value) {
   setSyncStatus('Waiting to sync changes...');
 }
 
+/* Every 30 seconds while the tab is showing. A hidden tab doesn't poll;
+   the visibility and focus handlers pull as soon as it's back. */
+const SYNC_AUTO_PULL_MS = 30000;
 function startSupabaseAutoPull() {
   clearInterval(syncPollTimer);
-  if (!sbClient) return;
-  syncPollTimer = setInterval(() => pullFromSupabase(true), 30000);
+  syncPollTimer = null;
+  if (!sbClient || document.hidden) return;
+  syncPollTimer = setInterval(() => { if (!document.hidden) pullFromSupabase(true); }, SYNC_AUTO_PULL_MS);
+}
+function stopSupabaseAutoPull() {
+  clearInterval(syncPollTimer);
+  syncPollTimer = null;
 }
 
 /* Pull first so nothing newer on the server is overwritten, then send up
@@ -3756,6 +3823,7 @@ async function forceSyncAll(showAlert = true) {
   await runSyncTask(async () => {
     const rows = await sbFetchRows();
     absorbRemoteRows(rows);
+    notePullCursor(rows, true);
     const onServer = new Set((rows || []).map(r => r.data_key));
     getSyncableStorageKeys().forEach(key => {
       if (onServer.has(key) && !isLocalDirty(key)) return;
@@ -3785,9 +3853,10 @@ function connectSupabase() {
 
 function disconnectSupabase() {
   sbClient = null;
-  clearInterval(syncPollTimer);
+  stopSupabaseAutoPull();
   syncQueue.clear();
   localStorage.removeItem('gnd-supabase');
+  localStorage.removeItem(SYNC_PULL_CURSOR_KEY);
   document.getElementById('sb-url').value = '';
   document.getElementById('sb-key').value = '';
   document.getElementById('sb-status').textContent = 'Disconnected.';
@@ -3813,8 +3882,24 @@ function startOfMondayWeek(date) {
 }
 function currentMondayKey(date = new Date()) { return localDateKey(startOfMondayWeek(date)); }
 
+/* The celebration animation's library loads the first time a celebration
+   plays, not with the page. The <dotlottie-wc> tag waits as a plain element
+   until then, and starts on its own (autoplay) once the library defines it. */
+const CELEBRATE_LIB_URL = 'https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.14/dist/dotlottie-wc.js';
+let celebrateLibRequested = false;
+function loadCelebrationLib() {
+  if (celebrateLibRequested || (window.customElements && customElements.get('dotlottie-wc'))) return;
+  celebrateLibRequested = true;
+  const el = document.createElement('script');
+  el.type = 'module';
+  el.src = CELEBRATE_LIB_URL;
+  el.onerror = () => { celebrateLibRequested = false; el.remove(); };
+  document.head.appendChild(el);
+}
+
 let _celebrateTimer = null;
 function celebrate(message = 'Great job!', duration = 2400) {
+  loadCelebrationLib();
   const overlay = document.getElementById('celebrate-overlay');
   const msg = document.getElementById('celebrate-message');
   const lottie = document.getElementById('celebrate-lottie');
@@ -9699,8 +9784,16 @@ function openSettings() {
   if (cfg) {
     document.getElementById('sb-url').value = cfg.url || '';
     document.getElementById('sb-key').value = cfg.key || '';
-    document.getElementById('sb-status').innerHTML = sbClient ? '<span style="color:var(--success)">Connected</span>' : '';
   }
+  const status = document.getElementById('sb-status');
+  if (status && !status.textContent.trim()) {
+    if (sbClient) setSyncStatus('Connected. Auto-sync is on.', 'good');
+    else setSyncStatus(cfg ? 'Not connected yet. I will keep trying.' : 'Not connected.');
+  }
+  const guide = document.getElementById('sb-guide');
+  if (guide) guide.open = false;
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) toggle.checked = document.documentElement.getAttribute('data-theme') === 'dark';
   document.getElementById('settings-panel').classList.add('open');
 }
 
@@ -9708,8 +9801,8 @@ function closeSettings() {
   document.getElementById('settings-panel').classList.remove('open');
 }
 
-/* Light or dark, picked with the moon button at the top. It's kept per
-   device (not synced), so a phone can be dark while a laptop stays light. */
+/* Light or dark, picked in Settings. It's kept per device (not synced),
+   so a phone can be dark while a laptop stays light. */
 const THEME_KEY = 'device-theme';
 function savedTheme() {
   try {
@@ -9718,20 +9811,16 @@ function savedTheme() {
   } catch (e) {}
   return getSettings().theme === 'dark' ? 'dark' : 'light';
 }
-function toggleTheme() {
-  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+function setTheme(mode) {
+  const next = mode === 'dark' ? 'dark' : 'light';
   try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
   applyTheme(next);
 }
 function applyTheme(mode) {
   const dark = mode === 'dark';
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-  const btn = document.getElementById('btn-theme');
-  if (btn) {
-    btn.classList.toggle('on', dark);
-    btn.setAttribute('aria-pressed', dark);
-    btn.title = dark ? 'Dark mode is on (tap for light)' : 'Dark mode';
-  }
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) toggle.checked = dark;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = dark ? '#1E1915' : '#F7F2EB';
 }
@@ -9749,8 +9838,10 @@ window.addEventListener('pagehide', () => {
 });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
+    stopSupabaseAutoPull();
     if (syncQueue.size) flushSyncQueue();
   } else {
+    startSupabaseAutoPull();
     pullFromSupabase(true);
   }
 });
