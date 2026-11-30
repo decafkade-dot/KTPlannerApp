@@ -3246,13 +3246,13 @@ function isPrioritySyncKey(key) {
     || /^gnd-bills-\d{4}-\d{1,2}$/.test(key) || /^gnd-income-received-/.test(key);
 }
 
-/* Health and meal-plan data was removed from the app. Its keys are deleted
-   on load (purgeRemovedHealthData) and never synced, so no device can push
-   them back or pull them in. */
-const REMOVED_DATA_KEYS = new Set(['gnd-meal-settings', 'gnd-meal-prep-plan']);
+/* Health, meal and grocery data was removed from the app along with its
+   pages. Its keys are deleted on load (purgeRemovedHealthData) and never
+   synced, so no device can push them back or pull them in. */
+const REMOVED_DATA_KEYS = new Set(['gnd-meal-settings', 'gnd-meal-prep-plan', 'gnd-grocery-checked', 'gnd-grocery-days']);
 function isRemovedDataKey(key) {
   const base = String(key || '').replace(/(_ts|_dirty)$/, '');
-  return REMOVED_DATA_KEYS.has(base) || /^gnd-\d{4}-\d{2}-\d{2}-health$/.test(base);
+  return REMOVED_DATA_KEYS.has(base) || /^gnd-\d{4}-\d{2}-\d{2}-(health|meallog|autodone)$/.test(base);
 }
 function purgeRemovedHealthData() {
   const doomed = [];
