@@ -9,9 +9,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#F7F2EB">
 <meta name="msapplication-TileColor" content="#A2BFFE">
-<link rel="manifest" href="Assets/manifest.webmanifest">
-<link rel="icon" type="image/png" href="Assets/images/favicon.png">
-<link rel="apple-touch-icon" href="Assets/images/apple-touch-icon.png">
+<link rel="manifest" href="details/manifest.webmanifest">
+<link rel="icon" type="image/png" href="details/app/favicon.png">
+<link rel="apple-touch-icon" href="details/app/apple-touch-icon.png">
 <title>Grounded</title>
 <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.14/dist/dotlottie-wc.js" type="module"></script>
 <script>
@@ -28,10 +28,10 @@ try { if (localStorage.getItem('device-theme') === 'dark') document.documentElem
 img.img-missing { visibility: hidden; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* ── Patrick Hand SC (display face, licensed under OFL — see Assets/Fonts/Patrick_Hand_SC/OFL.txt) ── */
+/* ── Patrick Hand SC (display face, licensed under OFL — see details/fonts/patrick-hand/OFL.txt) ── */
 @font-face {
   font-family: 'Patrick Hand SC';
-  src: url('Assets/Fonts/Patrick_Hand_SC/PatrickHandSC-Regular.ttf') format('truetype');
+  src: url('details/fonts/patrick-hand/PatrickHandSC-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -214,6 +214,8 @@ select:focus-visible {
 .arrow-icon.dir-up    { transform: rotate(-90deg); }
 .arrow-icon.dir-down  { transform: rotate(90deg); }
 .arrow-icon.small { width: 12px; height: 12px; }
+.arrow-icon.arrow-text { width: auto; height: auto; transform: none; font-size: 20px; line-height: 1; font-weight: 700; }
+.arrow-icon.arrow-text.small { font-size: 15px; margin-right: 2px; }
 
 .mop-icon {
   width: 26px; height: 26px;
@@ -295,6 +297,8 @@ select:focus-visible {
 .top-btn-sticker {
   width: 20px; height: 20px; object-fit: contain; display: block;
 }
+.top-btn-sticker:not([src]) { visibility: hidden; }
+.top-btn-text { font-size: 10px; font-weight: 700; line-height: 1; }
 .top-btn.brain-btn {
   background: #E0EAFF;
   border-color: #A2BFFE;
@@ -1810,14 +1814,14 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
   .month-cell { padding: 8px; }
 }
 
-/* ── Picture icons (Assets/images/*.svg) share the sticker sizing ── */
+/* ── Picture icons (details/icons/, see icon-manifest.json) share the sticker sizing ── */
 .theme-sticker.img-sticker {
   object-fit: contain;
   filter: drop-shadow(0 2px 2px rgba(60,40,25,0.08));
 }
 
 /* ── Month calendar: the date, then big work / school / appointment icons.
-   Days that are done fade out, with a small cross over just the number. ── */
+   Days that are done fade out. ── */
 .month-grid { gap: 4px; }
 .month-cell {
   padding: 4px; display: flex; flex-direction: column; align-items: stretch;
@@ -1848,11 +1852,6 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
   .month-cell { aspect-ratio: 4 / 5; }
 }
 .month-cell.past { opacity: 0.4; }
-.month-cell.past .month-date::after {
-  content: ''; position: absolute; inset: -3px -3px;
-  background: url('Assets/images/cross out.svg?v=2') center / contain no-repeat;
-  opacity: 0.85;
-}
 .month-card .month-nav { gap: 6px; flex-shrink: 0; }
 
 /* ── Calendar actions (top of the Calendar page) ── */
@@ -2418,7 +2417,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 </style>
 </head>
 <body>
-<div class="loading-screen" id="loading-screen" aria-hidden="true"><img src="Assets/images/loading-book.svg" alt=""></div>
+<div class="loading-screen" id="loading-screen" aria-hidden="true"><img src="details/app/loading-book.svg" alt=""></div>
 <script>/* Never leave the loading screen up if start-up hits an error. */ setTimeout(() => document.getElementById('loading-screen')?.classList.add('done'), 6000);</script>
 
 <div class="celebrate-overlay" id="celebrate-overlay" aria-hidden="true" onclick="dismissCelebrate()">
@@ -2430,17 +2429,17 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 
 <div class="top-bar" id="top-bar">
   <button class="top-btn brain-btn" id="btn-brain-dump" title="Brain dump" onclick="openBrainDump()">
-    <img class="top-btn-sticker" src="Assets/images/brainstorm.svg" alt="" aria-hidden="true">
+    <span class="top-btn-text" aria-hidden="true">Dump</span>
     <span class="brain-count" id="brain-count" style="display:none;">0</span>
   </button>
   <button class="top-btn sync-btn" id="btn-force-sync" title="Force sync now" aria-label="Force sync now" onclick="forceSyncAll()">
-    <img class="top-btn-sticker" src="Assets/images/save.svg" alt="" aria-hidden="true">
+    <img class="top-btn-sticker" data-icon="save" alt="" aria-hidden="true">
   </button>
   <button class="top-btn theme-btn" id="btn-theme" type="button" title="Dark mode" aria-label="Dark mode" aria-pressed="false" onclick="toggleTheme()">
-    <img class="top-btn-sticker" src="Assets/images/moon.svg" alt="" aria-hidden="true">
+    <img class="top-btn-sticker" data-icon="moon" alt="" aria-hidden="true">
   </button>
   <button class="top-btn" id="btn-settings" title="Settings" onclick="openSettings()">
-    <img class="top-btn-sticker" src="Assets/images/gears.svg" alt="" aria-hidden="true">
+    <img class="top-btn-sticker" data-icon="gears" alt="" aria-hidden="true">
   </button>
 </div>
 
@@ -3317,63 +3316,92 @@ const THEME_ICONS = {
   academic: `<svg viewBox="0 0 512 512" fill="none"><rect y="8.198" fill="#CFDCE5" width="370.957" height="495.607"/><path fill="#4EBFED" d="M432.203 93.909l39.898-85.711 39.898 85.711v385.139c0 13.673-11.083 24.756-24.756 24.756h-30.286c-13.673 0-24.756-11.083-24.756-24.756V93.909z"/><path fill="#FF6F52" d="M511.996 438.44v40.606c0 13.671-11.086 24.757-24.757 24.757h-30.287c-13.671 0-24.744-11.086-24.744-24.757V438.44h79.788z"/><rect x="473.027" y="93.909" fill="#97E1F7" width="14.845" height="344.529"/><path fill="#3BA4BC" d="M432.203 479.048c0 13.673 11.083 24.756 24.756 24.756h7.55c-6.855 0-12.414-11.083-12.414-24.756V93.909l20.007-85.711-39.898 85.711v385.139z"/><polygon fill="#FCD577" points="511.996 93.91 432.208 93.91 472.096 8.195"/><path fill="#E25749" d="M464.512 503.802h-7.559c-13.671 0-24.744-11.086-24.744-24.757V438.44h19.882v40.606c0 13.671 5.567 24.756 12.421 24.756z"/><polygon fill="#EAC36E" points="452.09 93.91 432.208 93.91 472.096 8.195"/><rect x="432.199" y="429.156" fill="#FCD577" width="79.801" height="18.558"/><rect x="76.918" y="72.858" fill="#415E72" width="217.12" height="18.558"/><rect x="268.279" y="168.287" fill="#415E72" width="56.291" height="18.558"/><rect x="46.393" y="168.287" fill="#415E72" width="209.511" height="18.558"/><rect x="46.393" y="264.395" fill="#415E72" width="278.177" height="18.558"/><rect x="121.681" y="216.341" fill="#415E72" width="202.892" height="18.558"/><rect x="46.393" y="216.341" fill="#415E72" width="62.912" height="18.558"/><rect x="46.393" y="408.556" fill="#415E72" width="278.177" height="18.558"/><rect x="244.154" y="360.502" fill="#415E72" width="80.416" height="18.558"/><rect x="46.393" y="360.502" fill="#415E72" width="185.385" height="18.558"/></svg>`,
 };
 
-/* Picture icons from Assets/images/. themeIcon() checks these first, so a name
-   here (e.g. 'work') wins over an inline THEME_ICONS drawing. */
+/* Picture icons. Each key maps to an id in details/icons/icon-manifest.json,
+   which holds the real file path; null means the art was removed on purpose
+   (the label/button still works, it just has no picture). themeIcon() checks
+   these first, so a name here (e.g. 'work') wins over an inline THEME_ICONS drawing. */
+const ICON_MANIFEST_URL = 'details/icons/icon-manifest.json';
+let ICON_PATHS = {}; // manifest id -> path, filled by loadIconManifest()
+async function loadIconManifest() {
+  try {
+    const res = await fetch(ICON_MANIFEST_URL, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const list = await res.json();
+    const map = {};
+    (Array.isArray(list) ? list : []).forEach(e => { if (e && e.id && e.path) map[e.id] = e.path; });
+    ICON_PATHS = map;
+  } catch (e) {
+    console.warn('Icon manifest failed to load', e);
+  }
+  applyStaticIcons();
+}
+/* Path for a manifest id, or '' if it has none (yet). */
+function iconPath(id) { return (id && ICON_PATHS[id]) || ''; }
+/* Fill <img data-icon="id"> in the page markup (top bar). */
+function applyStaticIcons(root = document) {
+  root.querySelectorAll('img[data-icon]').forEach(img => {
+    const src = iconPath(img.dataset.icon);
+    if (src) img.setAttribute('src', src); else img.removeAttribute('src');
+  });
+}
 const IMG_ICONS = {
-  brainstorm: 'Assets/images/brainstorm.svg',
-  work: 'Assets/images/work.svg?v=3', // ?v: same filename as the old art, skip the cached copy
-  todayTab: 'Assets/images/todo.png',
-  calendarTab: 'Assets/images/calendar.svg',
-  routinesTab: 'Assets/images/routines.png',
-  clock: 'Assets/images/clock.svg',
-  healthTab: 'Assets/images/health.png',
-  payday: 'Assets/images/piggy-bank.png',
-  pay: 'Assets/images/pay.png',
-  creditCard: 'Assets/images/credit-card.png',
-  notesTab: 'Assets/images/notes.svg',
-  moon: 'Assets/images/evening-routine.png',
-  morning: 'Assets/images/morning-routine.png',
-  eat: 'Assets/images/eat.png',
-  mealPrep: 'Assets/images/meal-prep.png',
-  chef: 'Assets/images/chef.svg',
-  chicken: 'Assets/images/chicken.svg',
-  oatmeal: 'Assets/images/oatmeal.png',
-  eggs: 'Assets/images/waffles.png',
-  beef: 'Assets/images/beef.svg',
-  bathroom: 'Assets/images/bathroom.svg',
-  litterbox: 'Assets/images/litterbox.svg',
-  laundry: 'Assets/images/laundry.svg',
-  dishes: 'Assets/images/dishes.svg',
-  trash: 'Assets/images/trash.svg',
-  mop: 'Assets/images/cleaning-mop.svg',
-  schoolTime: 'Assets/images/hw.svg',
-  zoom: 'Assets/images/computer-tv-svgrepo-com.svg',
-  personal: 'Assets/images/schedule-svgrepo-com.svg',
-  syringe: 'Assets/images/syringe.svg',
+  brainstorm: null,          // brainstorm.svg removed
+  work: 'briefcase',
+  todayTab: 'news',
+  calendarTab: 'calendar',
+  routinesTab: null,         // routines.png removed
+  clock: 'clock',
+  healthTab: null,          // health.png removed (Health page goes in section 3)
+  payday: null,              // piggy-bank.png removed
+  pay: 'pay',
+  creditCard: 'cards',       // stand-in for credit-card.png
+  notesTab: 'notes',
+  moon: 'evening',
+  morning: 'morning',
+  eat: null,
+  mealPrep: null,
+  chef: null,
+  chicken: 'chicken',
+  oatmeal: null,
+  eggs: 'waffles',
+  beef: 'beef',
+  bathroom: 'bathroom',
+  litterbox: 'litterbox',
+  laundry: 'laundry',
+  dishes: 'dishes',
+  trash: 'trash',
+  mop: 'mop',
+  schoolTime: 'homework',
+  zoom: null,                // computer-tv-svgrepo-com.svg removed
+  personal: null,            // schedule-svgrepo-com.svg removed
+  syringe: 'syringe',
   // Gentle tools (Bare Minimum Day, Hard Day, Dopamine Menu, Notes)
-  bareMinimum: 'Assets/images/bare-minimum.png',
-  hardDay: 'Assets/images/hard-day.png',
-  thoughtReset: 'Assets/images/thought-reset.png',
-  dailyJournal: 'Assets/images/daily-journal.png',
-  shower: 'Assets/images/shower-head.png',
-  dopamineMenu: 'Assets/images/dopamine-menu.png',
-  meds: 'Assets/images/meds.png',
-  senses: 'Assets/images/senses.png',
-  reachOut: 'Assets/images/reach-out.png',
-  brushTeeth: 'Assets/images/brush-teeth.png',
-  washFace: 'Assets/images/wash-face.png',
-  appetizers: 'Assets/images/appetizers.png',
-  mains: 'Assets/images/mains.png',
-  sides: 'Assets/images/sides.png',
-  desserts: 'Assets/images/desserts.png',
-  timer: 'Assets/images/timer.png',
-  boxBreathing: 'Assets/images/box-breathing.png',
-  careHelps: 'Assets/images/things-that-help.png',
-  careEasy: 'Assets/images/go-easy.png',
+  bareMinimum: 'minimum',
+  hardDay: 'hardday',
+  thoughtReset: null,        // thought-reset.png removed
+  dailyJournal: 'notebook',
+  shower: 'shower',          // stand-in for shower-head.png
+  dopamineMenu: null,        // dopamine-menu.png removed
+  meds: 'meds',
+  senses: 'senses',
+  reachOut: 'reachout',
+  brushTeeth: 'teeth',
+  washFace: 'face',
+  appetizers: null,
+  mains: null,
+  sides: null,
+  desserts: null,
+  timer: 'timer',
+  boxBreathing: null,        // box-breathing.png removed
+  careHelps: 'helps',
+  careEasy: null,            // go-easy.png removed
 };
 
 function themeIcon(name, cls = '') {
-  if (IMG_ICONS[name]) return `<img class="theme-sticker img-sticker ${cls}" src="${attr(IMG_ICONS[name])}" alt="" aria-hidden="true">`;
+  if (Object.prototype.hasOwnProperty.call(IMG_ICONS, name)) {
+    const src = iconPath(IMG_ICONS[name]);
+    return src ? `<img class="theme-sticker img-sticker ${cls}" src="${attr(src)}" alt="" aria-hidden="true">` : '';
+  }
   if (!THEME_ICONS[name]) return '';
   return `<span class="theme-sticker ${cls}" aria-hidden="true">${THEME_ICONS[name]}</span>`;
 }
@@ -3388,6 +3416,7 @@ function cardIconSvg(card, cls = 'card-icon') {
 }
 const QUICK_PAY_CARDS = ['Capital One', 'Discover'];
 function pngSticker(src, cls = '') {
+  if (!src) return '';
   return `<img class="${cls}" src="${attr(src)}" alt="" aria-hidden="true">`;
 }
 
@@ -3402,11 +3431,12 @@ const ICONS = {
   pencil: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
 };
 
-/* Global arrow icon (Assets/images/arrow.png, a curved arrow pointing
-   right); CSS turns it left/up/down as needed. */
+/* Arrow for prev/next buttons. The arrow.png art was removed, so this is a
+   plain text chevron until a new icon is picked. */
 function arrowIcon(dir = 'right', extra = '') {
-  const cls = `arrow-icon dir-${dir}${extra ? ' ' + extra : ''}`;
-  return `<img class="${cls}" src="Assets/images/arrow.png" alt="" aria-hidden="true">`;
+  const cls = `arrow-icon arrow-text${extra ? ' ' + extra : ''}`;
+  const glyph = { left: '‹', right: '›', up: '˄', down: '˅' }[dir] || '›';
+  return `<span class="${cls}" aria-hidden="true">${glyph}</span>`;
 }
 
 /* Household task icons: bathroom, litter box, laundry, dishes, trash and
@@ -3426,7 +3456,8 @@ function cleaningIconKey(task) {
 }
 function cleaningIcon(task, size = '') {
   const cls = `mop-icon${size ? ' ' + size : ''}`;
-  return `<img class="${cls}" src="${attr(IMG_ICONS[cleaningIconKey(task)])}" alt="" aria-hidden="true">`;
+  const src = iconPath(IMG_ICONS[cleaningIconKey(task)]);
+  return src ? `<img class="${cls}" src="${attr(src)}" alt="" aria-hidden="true">` : '';
 }
 /* ═══════════════════════ SUPABASE SYNC ═══════════════════════ */
 
@@ -4553,11 +4584,11 @@ let currentTab = 'home';
 
 /* The sections, in the order their buttons appear (Home is added first). */
 const BOOK_SECTIONS = [
-  { tab: 'calendar', label: 'Calendar', img: 'Assets/images/calendar.svg', color: 'var(--pal-blue-strong)' },
-  { tab: 'routines', label: 'Routines', img: 'Assets/images/routines.png', color: 'var(--pal-purple-strong)' },
-  { tab: 'health', label: 'Health', img: 'Assets/images/health.png', color: 'var(--pal-pink-strong)' },
-  { tab: 'money', label: 'Money', img: 'Assets/images/money.png', color: 'var(--pal-green-strong)' },
-  { tab: 'notes', label: 'Notes', img: 'Assets/images/notes.svg', color: '#9C86E0' },
+  { tab: 'calendar', label: 'Calendar', icon: 'calendar', color: 'var(--pal-blue-strong)' },
+  { tab: 'routines', label: 'Routines', icon: null, color: 'var(--pal-purple-strong)' },
+  { tab: 'health', label: 'Health', icon: null, color: 'var(--pal-pink-strong)' },
+  { tab: 'money', label: 'Money', icon: 'money', color: 'var(--pal-green-strong)' },
+  { tab: 'notes', label: 'Notes', icon: 'notes', color: '#9C86E0' },
 ];
 /* Pages without their own button belong to a section, whose button stays lit. */
 const SUB_PAGES = { grocery: 'routines' };
@@ -4588,7 +4619,7 @@ function render(t) {
 function renderActivePage() { render(currentTab); }
 
 function bookSectionIcon(section, cls) {
-  return pngSticker(section.img, cls);
+  return pngSticker(iconPath(section.icon), cls);
 }
 
 /* Section buttons: half beside each side of the page on wide screens, one
@@ -4596,7 +4627,7 @@ function bookSectionIcon(section, cls) {
 function updateBookTabs() {
   const nav = document.getElementById('book-tabs');
   if (!nav) return;
-  const tabs = [{ tab: 'home', label: 'Home', img: 'Assets/images/home.svg', color: 'var(--nude)' }, ...BOOK_SECTIONS];
+  const tabs = [{ tab: 'home', label: 'Home', icon: null, color: 'var(--nude)' }, ...BOOK_SECTIONS];
   const tabHtml = section => `<button class="book-tab ${(SUB_PAGES[currentTab] || currentTab) === section.tab ? 'active' : ''}" type="button" style="--tab-color:${section.color}" onclick="switchTab('${section.tab}')" title="${esc(section.label)}" aria-label="${esc(section.label)}">
     ${bookSectionIcon(section, 'book-tab-sticker')}<span class="book-tab-label">${esc(section.label)}</span>
   </button>`;
@@ -10354,7 +10385,7 @@ function buildMealPlan(h) {
 
 function mealDayChoiceRow(label, day, meal, active, options) {
   return `<div class="meal-choice-row" style="margin:6px 0;"><div class="meal-choice-label">${label}</div><div class="meal-choice-options">
-    ${Object.keys(options).map(opt => `<button class="meal-choice-btn ${active===opt?'active':''}" onclick="setMealDaySetting('${day}','${meal}','${opt}')">${IMG_ICONS[opt] ? themeIcon(opt, 'meal-choice-icon') : ''}${esc(options[opt].label)}</button>`).join('')}
+    ${Object.keys(options).map(opt => `<button class="meal-choice-btn ${active===opt?'active':''}" onclick="setMealDaySetting('${day}','${meal}','${opt}')">${themeIcon(opt, 'meal-choice-icon')}${esc(options[opt].label)}</button>`).join('')}
   </div></div>`;
 }
 
@@ -11770,7 +11801,8 @@ function buildWeeklyResetCareExtras() {
 
 /* ═══════════════════════ INIT ═══════════════════════ */
 
-(function init() {
+(async function init() {
+  await loadIconManifest(); // icon paths come from the manifest; draw after it's in
   applyTheme(savedTheme());
   ensureCreditCardAccount('Discover', 800);
   ensureCreditCardAccount('Capital One', 1000);
