@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Grounded">
+<meta name="apple-mobile-web-app-title" content="Agenda">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#F7F2EB">
 <meta name="msapplication-TileColor" content="#A2BFFE">
 <link rel="manifest" href="details/manifest.webmanifest">
 <link rel="icon" type="image/png" href="details/app/favicon.png">
 <link rel="apple-touch-icon" href="details/app/apple-touch-icon.png">
-<title>Grounded</title>
+<title>Agenda</title>
 <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.14/dist/dotlottie-wc.js" type="module"></script>
 <script>
 /* Images are being swapped out: a file that's missing leaves a blank
@@ -2845,7 +2845,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
     </ol>
     <div style="margin-top:12px;">
       <div class="field-label">SQL to run in Supabase SQL Editor:</div>
-      <pre style="font-size:12px;background:var(--bg-input);padding:12px;border-radius:8px;overflow-x:auto;color:var(--text);line-height:1.6;white-space:pre-wrap;">-- Grounded Planner sync table
+      <pre style="font-size:12px;background:var(--bg-input);padding:12px;border-radius:8px;overflow-x:auto;color:var(--text);line-height:1.6;white-space:pre-wrap;">-- Agenda Planner sync table
 -- Stores every planner localStorage bucket as one JSON row.
 -- Work and academic schedules live in gnd-events.
 -- updated_at is the cross-device source of truth.
@@ -2994,7 +2994,7 @@ CREATE POLICY "Planner sync delete"
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.app_data TO anon, authenticated;
 
-SELECT 'Grounded planner sync table is ready' AS status;</pre>
+SELECT 'Agenda planner sync table is ready' AS status;</pre>
     </div>
   </div>
 
