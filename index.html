@@ -1792,6 +1792,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 .settings-toggle { cursor: pointer; gap: 12px; }
 .settings-toggle .card-title { display: block; }
 .settings-toggle-hint { display: block; font-size: 13px; color: var(--text-muted); }
+.birthday-fields { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
 .settings-toggle input { width: 22px; height: 22px; accent-color: var(--espresso); flex-shrink: 0; }
 .settings-back {
   display: flex; align-items: center; gap: 6px; background: none; border: none;
@@ -3006,6 +3007,15 @@ SELECT 'Agenda planner sync table is ready' AS status;</pre>
   </div>
 
   <div class="card">
+    <div class="card-title" style="margin-bottom:4px;">Birthday</div>
+    <div class="settings-toggle-hint" style="margin-bottom:8px;">Shows a little celebration on Home and Calendar that day. Saved with your data and synced, not in the app's code.</div>
+    <div class="birthday-fields">
+      <select class="text-input" id="birthday-month" aria-label="Birthday month" onchange="saveBirthdayFromSettings()"></select>
+      <select class="text-input" id="birthday-day" aria-label="Birthday day" onchange="saveBirthdayFromSettings()"></select>
+    </div>
+  </div>
+
+  <div class="card">
     <div class="card-title" style="margin-bottom:8px;">Data</div>
     <button class="add-btn" style="margin-bottom:8px;border-style:solid;color:var(--danger);" onclick="if(confirm('Clear ALL local data? This cannot be undone.')){localStorage.clear();location.reload();}">Reset All Local Data</button>
   </div>
@@ -3322,7 +3332,7 @@ const ICON_ROLES = {
   notebook: 'notebook',                        // journaling: Daily Journal, Weekly Reset
   cruise: 'cruise',
   vacation: ['cocktail', 'waves', 'suitcase'], // all three, beside the cruise ship on Home
-***REMOVED***
+  birthday: 'birthday',                        // birthday treatment ('cake' is kept but unused)
   holidays: { nye: 'nye', halloween: 'halloween', thanksgiving: 'thanksgiving', gift: 'gift', fall: 'fall' },
   // No art yet, left plain on purpose (no stand-ins): winter, spring, summer, Christmas, Valentine's Day.
 };
@@ -6098,6 +6108,7 @@ function buildMonthCalendar() {
     <button class="tiny-nav-btn" onclick="moveCalendarWeeks(${CALENDAR_STEP_WEEKS})" title="Later" aria-label="Later weeks">${arrowIcon('right')}</button>
   </div></div>`;
   const tKey = todayKey();
+  const birthdayDate = getBirthday();
   html += `<div class="month-grid">${DAY_SHORT.map(d => `<div class="month-weekday">${d}</div>`).join('')}`;
   for (let i = 0; i < CALENDAR_WEEKS * 7; i++) {
     const d = addDays(gridStart, i);
@@ -6107,7 +6118,7 @@ function buildMonthCalendar() {
     const marker = unpaidBillMarkerHtml(d);
     if (marker) icons.push(marker);
     holidaysOnDate(d).forEach(h => icons.push(themeIcon(h.icon, 'month-day-sticker holiday-sticker')));
-    const birthday = isBirthday(d);
+    const birthday = isBirthday(d, birthdayDate);
     if (birthday) icons.push(themeIcon(ICON_ROLES.birthday, 'month-day-sticker'));
     const shown = icons.filter(Boolean);
     const isPast = dk < tKey;
@@ -6204,10 +6215,36 @@ function holidayAccentHtml(date = new Date()) {
   return `<span class="holiday-accent" role="img" aria-label="${attr(hs.map(h => h.name).join(', '))}">${hs.map(h => themeIcon(h.icon, 'holiday-accent-icon')).join('')}</span>`;
 }
 
-***REMOVED***
-***REMOVED***
-***REMOVED***
-***REMOVED***
+/* Birthday: the icon and 🥳🎉 on Home that day and in its calendar day.
+   The date lives in saved data (gnd-birthday = { month: 1–12, day }),
+   set in Settings and synced, so it's never in this public file. */
+const BIRTHDAY_KEY = 'gnd-birthday';
+function getBirthday() {
+  const b = ls(BIRTHDAY_KEY, null);
+  const month = Number(b?.month), day = Number(b?.day);
+  return month >= 1 && month <= 12 && day >= 1 && day <= 31 ? { month, day } : null;
+}
+function isBirthday(date = new Date(), b = getBirthday()) {
+  return !!b && date.getMonth() + 1 === b.month && date.getDate() === b.day;
+}
+function fillBirthdaySettings() {
+  const b = getBirthday();
+  const month = document.getElementById('birthday-month');
+  const day = document.getElementById('birthday-day');
+  if (!month || !day) return;
+  const months = Array.from({ length: 12 }, (_, i) => new Date(2000, i, 1).toLocaleDateString('en-US', { month: 'long' }));
+  month.innerHTML = `<option value="">Not set</option>` + months.map((m, i) => `<option value="${i + 1}" ${b && b.month === i + 1 ? 'selected' : ''}>${m}</option>`).join('');
+  day.innerHTML = `<option value="">Day</option>` + Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}" ${b && b.day === i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('');
+}
+/* Saves once both are picked; "Not set" clears it. */
+function saveBirthdayFromSettings() {
+  const month = Number(document.getElementById('birthday-month')?.value) || 0;
+  const day = Number(document.getElementById('birthday-day')?.value) || 0;
+  if (!month) lsSave(BIRTHDAY_KEY, {});
+  else if (day) lsSave(BIRTHDAY_KEY, { month, day });
+  else return;
+  renderActivePage();
+}
 
 function nowMinutes() {
   const n = new Date();
@@ -10337,6 +10374,7 @@ function openSettings() {
   if (guide) guide.open = false;
   const toggle = document.getElementById('theme-toggle');
   if (toggle) toggle.checked = document.documentElement.getAttribute('data-theme') === 'dark';
+  fillBirthdaySettings();
   document.getElementById('settings-panel').classList.add('open');
 }
 
