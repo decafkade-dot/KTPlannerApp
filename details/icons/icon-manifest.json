@@ -1515,5 +1515,1801 @@
     "legacyPaths": [
       "details/images/events and activities/virtual meeting.svg"
     ]
+  },
+  {
+    "id": "protest",
+    "path": "details/icons/misc/protest.png",
+    "description": "Protest signs",
+    "category": "misc",
+    "aliases": [
+      "protest",
+      "rally",
+      "march"
+    ],
+    "keywords": [
+      "protest",
+      "activism",
+      "rally",
+      "march"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "bandage",
+    "path": "details/icons/appointments/bandage.svg",
+    "description": "Adhesive bandage",
+    "category": "appointments",
+    "aliases": [
+      "urgent care",
+      "first aid"
+    ],
+    "keywords": [
+      "bandage",
+      "injury",
+      "urgent",
+      "first aid",
+      "hurt"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "free-time",
+    "path": "details/icons/nav/free-time.png",
+    "description": "Alarm clock labeled Free Time",
+    "category": "nav",
+    "aliases": [
+      "free time",
+      "open time"
+    ],
+    "keywords": [
+      "break",
+      "alarm"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "globe",
+    "path": "details/icons/misc/globe.svg",
+    "description": "Globe",
+    "category": "misc",
+    "aliases": [
+      "earth day"
+    ],
+    "keywords": [
+      "globe",
+      "earth",
+      "geography"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "aquarius",
+    "path": "details/icons/misc/aquarius.svg",
+    "description": "Aquarius zodiac sign",
+    "category": "misc",
+    "aliases": [
+      "aquarius",
+      "zodiac"
+    ],
+    "keywords": [
+      "zodiac",
+      "astrology",
+      "aquarius"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "arrow",
+    "path": "details/icons/nav/arrow.svg",
+    "description": "Double chevron pointing right",
+    "category": "nav",
+    "aliases": [],
+    "keywords": [
+      "arrow",
+      "next"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "atm",
+    "path": "details/icons/finance/atm.svg",
+    "description": "ATM sign",
+    "category": "finance",
+    "aliases": [
+      "atm",
+      "cash withdrawal"
+    ],
+    "keywords": [
+      "atm",
+      "cash",
+      "withdraw",
+      "bank"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "bagel",
+    "path": "details/icons/food/bagel.png",
+    "description": "Bagel",
+    "category": "food",
+    "aliases": [],
+    "keywords": [
+      "bagel",
+      "breakfast",
+      "snack"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "balloon-hearts",
+    "path": "details/icons/holidays/balloon-hearts.png",
+    "description": "Heart balloons",
+    "category": "holidays",
+    "aliases": [
+      "anniversary"
+    ],
+    "keywords": [
+      "love",
+      "balloons",
+      "anniversary",
+      "valentine"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "bats",
+    "path": "details/icons/holidays/bats.png",
+    "description": "Bats",
+    "category": "holidays",
+    "aliases": [],
+    "keywords": [
+      "halloween",
+      "bats",
+      "spooky"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "beach-ball",
+    "path": "details/icons/travel/beach-ball.png",
+    "description": "Beach ball",
+    "category": "travel",
+    "aliases": [
+      "beach day",
+      "pool day"
+    ],
+    "keywords": [
+      "beach",
+      "pool",
+      "summer",
+      "swim"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "bee",
+    "path": "details/icons/nature/bee.png",
+    "description": "Bee",
+    "category": "nature",
+    "aliases": [],
+    "keywords": [
+      "bee",
+      "spring",
+      "garden"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "billiards",
+    "path": "details/icons/fun/billiards.png",
+    "description": "Billiard ball and cue",
+    "category": "fun",
+    "aliases": [
+      "pool hall",
+      "billiards"
+    ],
+    "keywords": [
+      "pool",
+      "billiards",
+      "bar",
+      "game"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "bonfire",
+    "path": "details/icons/fun/bonfire.png",
+    "description": "Bonfire",
+    "category": "fun",
+    "aliases": [
+      "bonfire",
+      "campfire"
+    ],
+    "keywords": [
+      "bonfire",
+      "campfire",
+      "camping",
+      "fire"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "book",
+    "path": "details/icons/fun/book.svg",
+    "description": "Closed book",
+    "category": "fun",
+    "aliases": [
+      "reading",
+      "book club",
+      "library"
+    ],
+    "keywords": [
+      "book",
+      "read",
+      "reading",
+      "library"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "brain",
+    "path": "details/icons/nav/brain.svg",
+    "description": "Brain",
+    "category": "nav",
+    "aliases": [
+      "brain dump",
+      "brainstorm"
+    ],
+    "keywords": [
+      "brain",
+      "think",
+      "ideas",
+      "dump"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "match",
+    "path": "details/icons/misc/match.png",
+    "description": "Lit match",
+    "category": "misc",
+    "aliases": [
+      "candle"
+    ],
+    "keywords": [
+      "match",
+      "candle"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "butterfly",
+    "path": "details/icons/nature/butterfly.png",
+    "description": "Butterfly",
+    "category": "nature",
+    "aliases": [],
+    "keywords": [
+      "butterfly",
+      "spring",
+      "nature"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "calculator",
+    "path": "details/icons/finance/calculator.png",
+    "description": "Calculator",
+    "category": "finance",
+    "aliases": [
+      "taxes",
+      "budget"
+    ],
+    "keywords": [
+      "budget",
+      "taxes",
+      "math",
+      "calculate"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "phone-call",
+    "path": "details/icons/work/phone-call.png",
+    "description": "Phone handset with an alert",
+    "category": "work",
+    "aliases": [
+      "missed call",
+      "call back"
+    ],
+    "keywords": [
+      "call",
+      "phone",
+      "callback",
+      "missed"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "candy-corn",
+    "path": "details/icons/holidays/candy-corn.png",
+    "description": "Candy corn",
+    "category": "holidays",
+    "aliases": [],
+    "keywords": [
+      "halloween",
+      "candy",
+      "fall"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "cash",
+    "path": "details/icons/finance/cash.png",
+    "description": "Cash and coins",
+    "category": "finance",
+    "aliases": [
+      "payday",
+      "paycheck"
+    ],
+    "keywords": [
+      "payday",
+      "cash",
+      "paycheck",
+      "income",
+      "deposit"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "cat-food",
+    "path": "details/icons/pets/cat-food.png",
+    "description": "Cat food",
+    "category": "pets",
+    "aliases": [
+      "feed the cat",
+      "cat food"
+    ],
+    "keywords": [
+      "cat",
+      "feed",
+      "pet"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "cat-toy",
+    "path": "details/icons/pets/cat-toy.png",
+    "description": "Yarn ball cat toy",
+    "category": "pets",
+    "aliases": [
+      "play with cat"
+    ],
+    "keywords": [
+      "cat",
+      "toy",
+      "pet"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "cat",
+    "path": "details/icons/pets/cat.png",
+    "description": "Cat",
+    "category": "pets",
+    "aliases": [
+      "cat"
+    ],
+    "keywords": [
+      "cat",
+      "kitty",
+      "pet"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "chocolates",
+    "path": "details/icons/food/chocolates.png",
+    "description": "Heart box of chocolates",
+    "category": "food",
+    "aliases": [],
+    "keywords": [
+      "chocolate",
+      "candy",
+      "valentine",
+      "treat"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "christmas-tree",
+    "path": "details/icons/holidays/christmas-tree.png",
+    "description": "Christmas tree",
+    "category": "holidays",
+    "aliases": [
+      "christmas",
+      "xmas"
+    ],
+    "keywords": [
+      "christmas",
+      "xmas",
+      "tree",
+      "holiday"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "cinema",
+    "path": "details/icons/fun/cinema.png",
+    "description": "Popcorn and movie ticket",
+    "category": "fun",
+    "aliases": [
+      "movie theater",
+      "cinema"
+    ],
+    "keywords": [
+      "movie",
+      "cinema",
+      "theater",
+      "film"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "clover",
+    "path": "details/icons/holidays/clover.png",
+    "description": "Four-leaf clover",
+    "category": "holidays",
+    "aliases": [
+      "st. patrick's day",
+      "st patricks"
+    ],
+    "keywords": [
+      "clover",
+      "irish",
+      "patrick"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "coffee-maker",
+    "path": "details/icons/food/coffee-maker.png",
+    "description": "Coffee maker",
+    "category": "food",
+    "aliases": [],
+    "keywords": [
+      "coffee",
+      "brew"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "new-year",
+    "path": "details/icons/holidays/new-year.png",
+    "description": "New Year confetti",
+    "category": "holidays",
+    "aliases": [
+      "new year's day",
+      "new year"
+    ],
+    "keywords": [
+      "january",
+      "celebrate"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "confetti",
+    "path": "details/icons/fun/confetti.png",
+    "description": "Party popper",
+    "category": "fun",
+    "aliases": [
+      "celebrate",
+      "win"
+    ],
+    "keywords": [
+      "celebrate",
+      "party",
+      "win",
+      "yay"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "cupid",
+    "path": "details/icons/holidays/cupid.png",
+    "description": "Cupid",
+    "category": "holidays",
+    "aliases": [
+      "valentines"
+    ],
+    "keywords": [
+      "valentine",
+      "cupid",
+      "love"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "tree",
+    "path": "details/icons/nature/tree.svg",
+    "description": "Green tree",
+    "category": "nature",
+    "aliases": [
+      "park"
+    ],
+    "keywords": [
+      "tree",
+      "park",
+      "nature"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "dentist",
+    "path": "details/icons/appointments/dentist.png",
+    "description": "Tooth with a dental mirror",
+    "category": "appointments",
+    "aliases": [
+      "dentist",
+      "teeth cleaning",
+      "dental"
+    ],
+    "keywords": [
+      "dentist",
+      "dental",
+      "teeth",
+      "tooth",
+      "cleaning"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "dont-forget",
+    "path": "details/icons/nav/dont-forget.png",
+    "description": "Don't Forget sign",
+    "category": "nav",
+    "aliases": [
+      "don't forget"
+    ],
+    "keywords": [
+      "forget",
+      "reminder"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "capsules",
+    "path": "details/icons/wellness/capsules.png",
+    "description": "Capsule and pills",
+    "category": "wellness",
+    "aliases": [
+      "prescription"
+    ],
+    "keywords": [
+      "pills",
+      "meds",
+      "medicine",
+      "prescription"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "dumbbell",
+    "path": "details/icons/wellness/dumbbell.png",
+    "description": "Dumbbell",
+    "category": "wellness",
+    "aliases": [
+      "gym",
+      "workout",
+      "lift"
+    ],
+    "keywords": [
+      "gym",
+      "workout",
+      "exercise",
+      "lift",
+      "weights"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "easter-bunny",
+    "path": "details/icons/holidays/easter-bunny.png",
+    "description": "Easter bunny",
+    "category": "holidays",
+    "aliases": [],
+    "keywords": [
+      "easter",
+      "bunny",
+      "spring"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "easter-eggs",
+    "path": "details/icons/holidays/easter-eggs.png",
+    "description": "Easter eggs",
+    "category": "holidays",
+    "aliases": [
+      "easter"
+    ],
+    "keywords": [
+      "easter",
+      "eggs",
+      "spring"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "egg",
+    "path": "details/icons/food/egg.svg",
+    "description": "Fried egg",
+    "category": "food",
+    "aliases": [],
+    "keywords": [
+      "egg",
+      "breakfast",
+      "cook"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "fireworks",
+    "path": "details/icons/holidays/fireworks.png",
+    "description": "Fireworks",
+    "category": "holidays",
+    "aliases": [
+      "fourth of july",
+      "4th of july",
+      "independence day"
+    ],
+    "keywords": [
+      "fireworks",
+      "july",
+      "celebrate"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "spring",
+    "path": "details/icons/seasons/spring.png",
+    "description": "Potted flower (first day of spring)",
+    "category": "seasons",
+    "aliases": [
+      "spring",
+      "plant",
+      "gardening"
+    ],
+    "keywords": [
+      "spring",
+      "flower",
+      "plant",
+      "garden"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "ghost",
+    "path": "details/icons/holidays/ghost.png",
+    "description": "Ghost",
+    "category": "holidays",
+    "aliases": [],
+    "keywords": [
+      "halloween",
+      "ghost",
+      "spooky"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "shopping-cart",
+    "path": "details/icons/misc/shopping-cart.png",
+    "description": "Shopping cart",
+    "category": "misc",
+    "aliases": [
+      "shopping",
+      "target run"
+    ],
+    "keywords": [
+      "shopping",
+      "store",
+      "cart",
+      "buy"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "groceries",
+    "path": "details/icons/food/groceries.png",
+    "description": "Cart full of groceries",
+    "category": "food",
+    "aliases": [
+      "groceries",
+      "grocery run",
+      "grocery shopping"
+    ],
+    "keywords": [
+      "groceries",
+      "grocery",
+      "store",
+      "shopping"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "guitar",
+    "path": "details/icons/fun/guitar.svg",
+    "description": "Guitar",
+    "category": "fun",
+    "aliases": [
+      "guitar",
+      "band practice"
+    ],
+    "keywords": [
+      "guitar",
+      "music",
+      "practice",
+      "lesson"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "hand-puppet",
+    "path": "details/icons/fun/hand-puppet.png",
+    "description": "Dinosaur hand puppet",
+    "category": "fun",
+    "aliases": [],
+    "keywords": [
+      "puppet",
+      "kids",
+      "toy"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "leprechaun-hat",
+    "path": "details/icons/holidays/leprechaun-hat.png",
+    "description": "Leprechaun hat with gold",
+    "category": "holidays",
+    "aliases": [],
+    "keywords": [
+      "patrick",
+      "irish"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "heart-gift",
+    "path": "details/icons/holidays/heart-gift.png",
+    "description": "Gift box with hearts",
+    "category": "holidays",
+    "aliases": [
+      "treat yourself"
+    ],
+    "keywords": [
+      "gift",
+      "love",
+      "treat",
+      "present"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "help",
+    "path": "details/icons/misc/help.png",
+    "description": "Hand holding a Help sign",
+    "category": "misc",
+    "aliases": [
+      "ask for help"
+    ],
+    "keywords": [
+      "help",
+      "support"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "hot-chocolate",
+    "path": "details/icons/food/hot-chocolate.png",
+    "description": "Mug of hot chocolate",
+    "category": "food",
+    "aliases": [
+      "cocoa"
+    ],
+    "keywords": [
+      "cocoa",
+      "chocolate",
+      "winter",
+      "cozy"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "hot-dog",
+    "path": "details/icons/food/hot-dog.png",
+    "description": "Hot dog",
+    "category": "food",
+    "aliases": [],
+    "keywords": [
+      "hot dog",
+      "cookout",
+      "bbq"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "home",
+    "path": "details/icons/nav/home.svg",
+    "description": "House with a garden",
+    "category": "nav",
+    "aliases": [
+      "home",
+      "house"
+    ],
+    "keywords": [
+      "home",
+      "house"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "ice-cream",
+    "path": "details/icons/food/ice-cream.png",
+    "description": "Ice pops",
+    "category": "food",
+    "aliases": [
+      "ice cream",
+      "dessert"
+    ],
+    "keywords": [
+      "ice",
+      "cream",
+      "dessert",
+      "treat",
+      "summer"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "job-interview",
+    "path": "details/icons/work/job-interview.png",
+    "description": "Job interview",
+    "category": "work",
+    "aliases": [
+      "job interview",
+      "interview"
+    ],
+    "keywords": [
+      "interview",
+      "job",
+      "hiring",
+      "career"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "snowy-tree",
+    "path": "details/icons/nature/snowy-tree.png",
+    "description": "Bare tree in the snow",
+    "category": "nature",
+    "aliases": [
+      "snow day"
+    ],
+    "keywords": [
+      "snow",
+      "winter"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "falling-leaves",
+    "path": "details/icons/nature/falling-leaves.png",
+    "description": "Falling leaves",
+    "category": "nature",
+    "aliases": [
+      "raking leaves"
+    ],
+    "keywords": [
+      "leaves",
+      "fall",
+      "autumn",
+      "rake"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "leprechaun",
+    "path": "details/icons/holidays/leprechaun.png",
+    "description": "Leprechaun pot of gold",
+    "category": "holidays",
+    "aliases": [],
+    "keywords": [
+      "patrick",
+      "irish"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "letter-to-santa",
+    "path": "details/icons/holidays/letter-to-santa.png",
+    "description": "Letter to Santa",
+    "category": "holidays",
+    "aliases": [],
+    "keywords": [
+      "christmas",
+      "santa",
+      "letter",
+      "wish list"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "lips",
+    "path": "details/icons/misc/lips.png",
+    "description": "Lips",
+    "category": "misc",
+    "aliases": [
+      "lip balm"
+    ],
+    "keywords": [
+      "lips",
+      "kiss",
+      "makeup"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "lotion",
+    "path": "details/icons/routines/lotion.svg",
+    "description": "Lotion pump bottle",
+    "category": "routines",
+    "aliases": [
+      "lotion",
+      "moisturize",
+      "skincare"
+    ],
+    "keywords": [
+      "lotion",
+      "moisturizer",
+      "skincare",
+      "skin"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "lotus",
+    "path": "details/icons/wellness/lotus.svg",
+    "description": "Lotus flower",
+    "category": "wellness",
+    "aliases": [
+      "meditate",
+      "breathing",
+      "yoga"
+    ],
+    "keywords": [
+      "meditate",
+      "breathe",
+      "calm",
+      "yoga",
+      "lotus"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "love-letter",
+    "path": "details/icons/holidays/love-letter.png",
+    "description": "Love letter",
+    "category": "holidays",
+    "aliases": [
+      "valentine's day",
+      "valentines"
+    ],
+    "keywords": [
+      "valentine",
+      "love",
+      "letter",
+      "card"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "love",
+    "path": "details/icons/holidays/love.png",
+    "description": "The word LOVE",
+    "category": "holidays",
+    "aliases": [
+      "date night"
+    ],
+    "keywords": [
+      "love",
+      "valentine"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "face-mask",
+    "path": "details/icons/appointments/face-mask.png",
+    "description": "Face mask",
+    "category": "appointments",
+    "aliases": [
+      "sick",
+      "covid test"
+    ],
+    "keywords": [
+      "sick",
+      "mask",
+      "ill",
+      "covid",
+      "flu"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "mental-health",
+    "path": "details/icons/wellness/mental-health.png",
+    "description": "Head with a heart inside",
+    "category": "wellness",
+    "aliases": [
+      "thought reset",
+      "mental health",
+      "therapy"
+    ],
+    "keywords": [
+      "mental",
+      "health",
+      "therapy",
+      "mind",
+      "feelings"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "money-stack",
+    "path": "details/icons/finance/money-stack.png",
+    "description": "Stacks of bills",
+    "category": "finance",
+    "aliases": [
+      "savings deposit"
+    ],
+    "keywords": [
+      "money",
+      "cash",
+      "bills",
+      "stack"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "movie",
+    "path": "details/icons/fun/movie.png",
+    "description": "Popcorn and film reel",
+    "category": "fun",
+    "aliases": [
+      "movie night",
+      "watch a movie"
+    ],
+    "keywords": [
+      "movie",
+      "film",
+      "popcorn",
+      "netflix"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "nest",
+    "path": "details/icons/nature/nest.png",
+    "description": "Bird in a nest",
+    "category": "nature",
+    "aliases": [
+      "nesting",
+      "stay home"
+    ],
+    "keywords": [
+      "bird",
+      "nest"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "no-gambling",
+    "path": "details/icons/wellness/no-gambling.png",
+    "description": "No gambling sign",
+    "category": "wellness",
+    "aliases": [
+      "no gambling"
+    ],
+    "keywords": [
+      "gambling",
+      "casino",
+      "bet"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "bell-ringing",
+    "path": "details/icons/nav/bell-ringing.png",
+    "description": "Ringing bell",
+    "category": "nav",
+    "aliases": [
+      "alert"
+    ],
+    "keywords": [
+      "bell",
+      "alert",
+      "ring",
+      "notify"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "bell",
+    "path": "details/icons/nav/bell.png",
+    "description": "Bell with a notification dot",
+    "category": "nav",
+    "aliases": [
+      "notification"
+    ],
+    "keywords": [
+      "bell",
+      "notification",
+      "reminder"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "online-meeting",
+    "path": "details/icons/work/online-meeting.png",
+    "description": "Video call on a laptop",
+    "category": "work",
+    "aliases": [
+      "zoom",
+      "teams",
+      "video call",
+      "online class"
+    ],
+    "keywords": [
+      "zoom",
+      "video",
+      "online",
+      "teams",
+      "webinar"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "orthodontist",
+    "path": "details/icons/appointments/orthodontist.png",
+    "description": "Orthodontist",
+    "category": "appointments",
+    "aliases": [
+      "orthodontist",
+      "braces"
+    ],
+    "keywords": [
+      "orthodontist",
+      "braces",
+      "retainer",
+      "teeth"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "overdue",
+    "path": "details/icons/finance/overdue.png",
+    "description": "Stopwatch on fire (overdue)",
+    "category": "finance",
+    "aliases": [
+      "overdue",
+      "late"
+    ],
+    "keywords": [
+      "overdue",
+      "late",
+      "due",
+      "past due"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "paint",
+    "path": "details/icons/fun/paint.png",
+    "description": "Paint palette and brush",
+    "category": "fun",
+    "aliases": [
+      "painting",
+      "art class"
+    ],
+    "keywords": [
+      "paint",
+      "art",
+      "craft",
+      "draw"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "paw",
+    "path": "details/icons/pets/paw.png",
+    "description": "Paw print",
+    "category": "pets",
+    "aliases": [
+      "vet",
+      "pet"
+    ],
+    "keywords": [
+      "vet",
+      "pet",
+      "paw",
+      "animal"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "bill-payment",
+    "path": "details/icons/finance/bill-payment.png",
+    "description": "Bill with a card",
+    "category": "finance",
+    "aliases": [
+      "pay bill",
+      "bill due"
+    ],
+    "keywords": [
+      "bill",
+      "pay",
+      "payment",
+      "due"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "pill",
+    "path": "details/icons/wellness/pill.png",
+    "description": "Capsule pill",
+    "category": "wellness",
+    "aliases": [
+      "take meds",
+      "medication"
+    ],
+    "keywords": [
+      "pill",
+      "meds",
+      "medicine"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "pineapple",
+    "path": "details/icons/food/pineapple.png",
+    "description": "Pineapple",
+    "category": "food",
+    "aliases": [],
+    "keywords": [
+      "pineapple",
+      "fruit",
+      "tropical"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "playing-cards",
+    "path": "details/icons/fun/playing-cards.png",
+    "description": "Playing cards",
+    "category": "fun",
+    "aliases": [
+      "game night",
+      "card game"
+    ],
+    "keywords": [
+      "cards",
+      "poker",
+      "game"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "podium",
+    "path": "details/icons/holidays/podium.png",
+    "description": "Podium with microphone",
+    "category": "holidays",
+    "aliases": [
+      "presidents' day",
+      "speech"
+    ],
+    "keywords": [
+      "president",
+      "speech",
+      "podium",
+      "presentation"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "insurance",
+    "path": "details/icons/finance/insurance.png",
+    "description": "Umbrella in the rain",
+    "category": "finance",
+    "aliases": [
+      "insurance"
+    ],
+    "keywords": [
+      "insurance",
+      "protect",
+      "coverage"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "jack-o-lantern",
+    "path": "details/icons/holidays/jack-o-lantern.png",
+    "description": "Jack-o'-lantern",
+    "category": "holidays",
+    "aliases": [
+      "pumpkin carving"
+    ],
+    "keywords": [
+      "halloween",
+      "pumpkin",
+      "carve"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "pumpkin",
+    "path": "details/icons/holidays/pumpkin.png",
+    "description": "Pumpkin",
+    "category": "holidays",
+    "aliases": [
+      "pumpkin patch"
+    ],
+    "keywords": [
+      "pumpkin",
+      "fall",
+      "autumn",
+      "harvest"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "question",
+    "path": "details/icons/misc/question.png",
+    "description": "Question bubbles",
+    "category": "misc",
+    "aliases": [
+      "questions",
+      "q&a"
+    ],
+    "keywords": [
+      "question",
+      "faq"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "rain",
+    "path": "details/icons/nature/rain.png",
+    "description": "Rain cloud",
+    "category": "nature",
+    "aliases": [
+      "rainy day"
+    ],
+    "keywords": [
+      "rain",
+      "weather",
+      "storm"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "rainbow",
+    "path": "details/icons/nature/rainbow.png",
+    "description": "Rainbow with a pot of gold",
+    "category": "nature",
+    "aliases": [],
+    "keywords": [
+      "rainbow",
+      "pride"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "reminder",
+    "path": "details/icons/nav/reminder.png",
+    "description": "Reminder sign",
+    "category": "nav",
+    "aliases": [
+      "reminder"
+    ],
+    "keywords": [
+      "reminder"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "rice-cooker",
+    "path": "details/icons/food/rice-cooker.png",
+    "description": "Rice cooker",
+    "category": "food",
+    "aliases": [
+      "meal prep",
+      "cook dinner"
+    ],
+    "keywords": [
+      "cook",
+      "meal",
+      "prep",
+      "rice",
+      "dinner"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "santa",
+    "path": "details/icons/holidays/santa.png",
+    "description": "Santa Claus",
+    "category": "holidays",
+    "aliases": [
+      "santa"
+    ],
+    "keywords": [
+      "christmas",
+      "santa",
+      "xmas"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "savings",
+    "path": "details/icons/finance/savings.png",
+    "description": "Piggy bank with coins",
+    "category": "finance",
+    "aliases": [
+      "savings",
+      "save money"
+    ],
+    "keywords": [
+      "savings",
+      "save",
+      "piggy",
+      "goal"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "scales",
+    "path": "details/icons/misc/scales.png",
+    "description": "Scales of justice",
+    "category": "misc",
+    "aliases": [
+      "court",
+      "jury duty",
+      "lawyer"
+    ],
+    "keywords": [
+      "court",
+      "legal",
+      "law",
+      "jury",
+      "lawyer"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "give-thanks",
+    "path": "details/icons/holidays/give-thanks.png",
+    "description": "Give Thanks sign",
+    "category": "holidays",
+    "aliases": [
+      "friendsgiving"
+    ],
+    "keywords": [
+      "thanks",
+      "thanksgiving",
+      "grateful",
+      "gratitude"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "nap",
+    "path": "details/icons/wellness/nap.png",
+    "description": "Sleeping moon",
+    "category": "wellness",
+    "aliases": [
+      "nap",
+      "rest"
+    ],
+    "keywords": [
+      "nap",
+      "sleep",
+      "rest",
+      "tired"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "winter",
+    "path": "details/icons/seasons/winter.png",
+    "description": "Snowflake (first day of winter)",
+    "category": "seasons",
+    "aliases": [
+      "winter",
+      "snow"
+    ],
+    "keywords": [
+      "winter",
+      "snow",
+      "snowflake"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "medical",
+    "path": "details/icons/appointments/medical.png",
+    "description": "Stethoscope",
+    "category": "appointments",
+    "aliases": [
+      "doctor",
+      "eye doctor",
+      "optometrist",
+      "checkup",
+      "physical"
+    ],
+    "keywords": [
+      "doctor",
+      "medical",
+      "clinic",
+      "checkup",
+      "physical",
+      "optometrist",
+      "eye"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "luggage",
+    "path": "details/icons/travel/luggage.svg",
+    "description": "Rolling suitcase",
+    "category": "travel",
+    "aliases": [
+      "pack",
+      "luggage"
+    ],
+    "keywords": [
+      "luggage",
+      "trip",
+      "travel",
+      "pack"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "sunscreen",
+    "path": "details/icons/travel/sunscreen.png",
+    "description": "Sunscreen",
+    "category": "travel",
+    "aliases": [
+      "sunscreen"
+    ],
+    "keywords": [
+      "sunscreen",
+      "sun",
+      "beach",
+      "spf"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "summer",
+    "path": "details/icons/seasons/summer.png",
+    "description": "Sun with sunglasses (first day of summer)",
+    "category": "seasons",
+    "aliases": [
+      "summer",
+      "sunny"
+    ],
+    "keywords": [
+      "summer",
+      "sun",
+      "sunny"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "support",
+    "path": "details/icons/wellness/support.png",
+    "description": "Hands holding a person (support)",
+    "category": "wellness",
+    "aliases": [
+      "support group"
+    ],
+    "keywords": [
+      "support"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "swimsuit",
+    "path": "details/icons/travel/swimsuit.png",
+    "description": "Swimsuit",
+    "category": "travel",
+    "aliases": [
+      "swimming",
+      "pool"
+    ],
+    "keywords": [
+      "swim",
+      "pool",
+      "beach",
+      "swimsuit"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "wash-hands",
+    "path": "details/icons/routines/wash-hands.svg",
+    "description": "Hands under a tap",
+    "category": "routines",
+    "aliases": [
+      "wash hands"
+    ],
+    "keywords": [
+      "wash",
+      "hands",
+      "sink"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "tattoo",
+    "path": "details/icons/appointments/tattoo.png",
+    "description": "Tattoo machine",
+    "category": "appointments",
+    "aliases": [
+      "tattoo appointment"
+    ],
+    "keywords": [
+      "tattoo",
+      "ink",
+      "piercing"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "teddy-bear",
+    "path": "details/icons/wellness/teddy-bear.png",
+    "description": "Teddy bear",
+    "category": "wellness",
+    "aliases": [
+      "comfort",
+      "go easy"
+    ],
+    "keywords": [
+      "comfort",
+      "gentle",
+      "teddy"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "autumn-tree",
+    "path": "details/icons/nature/autumn-tree.png",
+    "description": "Autumn tree",
+    "category": "nature",
+    "aliases": [],
+    "keywords": [
+      "fall",
+      "autumn",
+      "tree",
+      "leaves"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "turkey",
+    "path": "details/icons/holidays/turkey.png",
+    "description": "Turkey",
+    "category": "holidays",
+    "aliases": [],
+    "keywords": [
+      "thanksgiving",
+      "turkey",
+      "dinner"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "vote",
+    "path": "details/icons/holidays/vote.png",
+    "description": "Ballot box",
+    "category": "holidays",
+    "aliases": [
+      "election day",
+      "vote"
+    ],
+    "keywords": [
+      "vote",
+      "election",
+      "ballot",
+      "poll"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "water",
+    "path": "details/icons/wellness/water.png",
+    "description": "Water bottle",
+    "category": "wellness",
+    "aliases": [
+      "drink water",
+      "hydrate"
+    ],
+    "keywords": [
+      "water",
+      "drink",
+      "hydrate"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "car-wash",
+    "path": "details/icons/misc/car-wash.png",
+    "description": "Car wash",
+    "category": "misc",
+    "aliases": [
+      "car wash",
+      "oil change",
+      "mechanic"
+    ],
+    "keywords": [
+      "car",
+      "wash",
+      "oil",
+      "mechanic",
+      "tires"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "watermelon",
+    "path": "details/icons/food/watermelon.png",
+    "description": "Watermelon",
+    "category": "food",
+    "aliases": [],
+    "keywords": [
+      "watermelon",
+      "fruit",
+      "summer"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "wine",
+    "path": "details/icons/food/wine.png",
+    "description": "Wine glass",
+    "category": "food",
+    "aliases": [
+      "wine night",
+      "drinks"
+    ],
+    "keywords": [
+      "wine",
+      "drinks",
+      "bar"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "winter-hat",
+    "path": "details/icons/misc/winter-hat.png",
+    "description": "Knit winter hat",
+    "category": "misc",
+    "aliases": [],
+    "keywords": [
+      "winter",
+      "hat",
+      "knit"
+    ],
+    "legacyPaths": []
   }
 ]

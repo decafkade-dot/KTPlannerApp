@@ -282,6 +282,9 @@ select:focus-visible {
 /* The picture points right; left is a mirror image so the curve still
    reads naturally. */
 
+.arrow-icon.arrow-left { transform: scaleX(-1); }
+.arrow-icon.arrow-up { transform: rotate(-90deg); }
+.arrow-icon.arrow-down { transform: rotate(90deg); }
 .arrow-icon.small { width: 12px; height: 12px; }
 .arrow-icon.arrow-text { width: auto; height: auto; transform: none; font-size: 20px; line-height: 1; font-weight: 700; }
 .arrow-icon.arrow-text.small { font-size: 15px; margin-right: 2px; }
@@ -2549,8 +2552,8 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 </div>
 
 <div class="top-bar" id="top-bar">
-  <button class="top-btn brain-btn" id="btn-brain-dump" title="Brain dump" onclick="openBrainDump()">
-    <span class="top-btn-text" aria-hidden="true">Dump</span>
+  <button class="top-btn brain-btn" id="btn-brain-dump" title="Brain dump" aria-label="Brain dump" onclick="openBrainDump()">
+    <img class="top-btn-sticker" data-icon="brain" alt="" aria-hidden="true">
     <span class="brain-count" id="brain-count" style="display:none;">0</span>
   </button>
   <button class="top-btn sync-btn" id="btn-force-sync" title="Force sync now" aria-label="Force sync now" onclick="forceSyncAll()">
@@ -3402,13 +3405,13 @@ function applyStaticIcons(root = document) {
   });
 }
 const IMG_ICONS = {
-  brainstorm: null,          // brainstorm.svg removed
+  brainstorm: 'brain',
   work: 'briefcase',
   todayTab: 'news',
   calendarTab: 'calendar',
   routinesTab: null,         // routines.png removed
   clock: 'clock',
-  payday: null,              // piggy-bank.png removed
+  payday: 'cash',
   pay: 'pay',
   creditCard: 'cards',       // stand-in for credit-card.png
   notesTab: 'notes',
@@ -3421,25 +3424,39 @@ const IMG_ICONS = {
   trash: 'trash',
   mop: 'mop',
   schoolTime: 'homework',
-  zoom: null,                // computer-tv-svgrepo-com.svg removed
+  zoom: 'online-meeting',
   personal: null,            // schedule-svgrepo-com.svg removed
   syringe: 'syringe',
   // Gentle tools (Bare Minimum Day, Hard Day, Dopamine Menu, Notes)
   bareMinimum: 'minimum',
   hardDay: 'hardday',
-  thoughtReset: null,        // thought-reset.png removed
+  thoughtReset: 'mental-health',
   dailyJournal: 'notebook',
   shower: 'shower',          // stand-in for shower-head.png
-  dopamineMenu: null,        // dopamine-menu.png removed
+  dopamineMenu: 'heart-gift',
   meds: 'meds',
   senses: 'senses',
   reachOut: 'reachout',
   brushTeeth: 'teeth',
   washFace: 'face',
   timer: 'timer',
-  boxBreathing: null,        // box-breathing.png removed
+  boxBreathing: 'lotus',
   careHelps: 'helps',
-  careEasy: null,            // go-easy.png removed
+  careEasy: 'teddy-bear',
+  // Dopamine Menu course headings (keys are the course ids)
+  appetizers: 'bagel',
+  mains: 'hot-dog',
+  sides: 'watermelon',
+  desserts: 'ice-cream',
+  // Home card titles
+  freeTime: 'free-time',
+  reminder: 'reminder',
+  billsToCheck: 'bill-payment',
+  wins: 'confetti',
+  savings: 'savings',
+  // Appointments worked out from the title (see APPOINTMENT_ICON_WORDS)
+  medical: 'medical',
+  dentist: 'dentist',
   // Roles (see ICON_ROLES)
   exclamation: 'exclamation',
   clipboard: 'clipboard',
@@ -3459,18 +3476,17 @@ const IMG_ICONS = {
 /* Icon roles: which manifest id plays each part. null = no art yet (the
    spot shows nothing until one is picked). */
 const ICON_ROLES = {
-  home: null,                                  // Home nav button stays without an image
+  home: 'home',                                // Home nav button
   briefcase: 'briefcase',                      // work shifts
   clipboard: 'clipboard',                      // Add a to-do (Edit mode)
   exclamation: 'exclamation',                  // shown as a pair: due today or overdue
-  medical: null,                               // eye doctor, optometrist… (no art yet)
+  medical: 'medical',                          // doctor, eye doctor, optometrist
   barber: 'barber',                            // "haircut", "barber appointment"
   notebook: 'notebook',                        // journaling: Daily Journal, Weekly Reset
   cruise: 'cruise',
   vacation: ['cocktail', 'waves', 'suitcase'], // all three, beside the cruise ship on Home
   birthday: 'birthday',                        // birthday treatment ('cake' is kept but unused)
   holidays: { nye: 'nye', halloween: 'halloween', thanksgiving: 'thanksgiving', gift: 'gift', fall: 'fall' },
-  // No art yet, left plain on purpose (no stand-ins): winter, spring, summer, Christmas, Valentine's Day.
 };
 
 /* Two exclamation marks side by side: something unchecked is due today or
@@ -3521,9 +3537,11 @@ const ICONS = {
   pencil: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
 };
 
-/* Arrow for prev/next buttons. The arrow.png art was removed, so this is a
-   plain text chevron until a new icon is picked. */
+/* Arrow for prev/next buttons: the arrow icon (it points right; the other
+   directions turn it), or a text chevron if the icon can't be found. */
 function arrowIcon(dir = 'right', extra = '') {
+  const src = iconPath('arrow');
+  if (src) return `<img class="arrow-icon arrow-${dir}${extra ? ' ' + extra : ''}" src="${attr(src)}" alt="" aria-hidden="true">`;
   const cls = `arrow-icon arrow-text${extra ? ' ' + extra : ''}`;
   const glyph = { left: '‹', right: '›', up: '˄', down: '˅' }[dir] || '›';
   return `<span class="${cls}" aria-hidden="true">${glyph}</span>`;
@@ -4885,7 +4903,7 @@ function bookSectionIcon(section, cls) {
 function updateBookTabs() {
   const nav = document.getElementById('book-tabs');
   if (!nav) return;
-  const tabs = [{ tab: 'home', label: 'Home', icon: null, color: 'var(--nude)' }, ...BOOK_SECTIONS];
+  const tabs = [{ tab: 'home', label: 'Home', icon: ICON_ROLES.home, color: 'var(--nude)' }, ...BOOK_SECTIONS];
   const tabHtml = section => `<button class="book-tab ${(SUB_PAGES[currentTab] || currentTab) === section.tab ? 'active' : ''}" type="button" style="--tab-color:${section.color}" onclick="switchTab('${section.tab}')" title="${esc(section.label)}" aria-label="${esc(section.label)}">
     ${bookSectionIcon(section, 'book-tab-sticker')}<span class="book-tab-label">${esc(section.label)}</span>
   </button>`;
@@ -5579,8 +5597,8 @@ function homeTodoRows(dk, meta = '') {
     toggle: `toggleTodoForDate('${attr(dk)}','${attr(t.id)}');renderActivePage()`,
   }));
 }
-function homeRowsCard(title, rows, urgent = false) {
-  return `<div class="card theme-card"><div class="card-title-row"><div class="card-title">${esc(title)}${urgent ? urgentPair() : ''}</div></div>${rows.map(todoRowHtml).join('')}</div>`;
+function homeRowsCard(title, rows, urgent = false, icon = '') {
+  return `<div class="card theme-card"><div class="card-title-row"><div class="card-title">${icon ? themeIcon(icon, 'title-icon') : ''}${esc(title)}${urgent ? urgentPair() : ''}</div></div>${rows.map(todoRowHtml).join('')}</div>`;
 }
 
 /* Homework due today, on Home (the whole week's list is on Calendar). */
@@ -5616,7 +5634,7 @@ function buildHomeFreeTimes(dk) {
       <span class="todo-meta">${esc(minutesLabel(f.e - f.s))}</span>
     </div>`).join('');
   return `<div class="card theme-card">
-    <div class="card-title-row"><div class="card-title">Free time today</div>${total ? `<span class="due-list-left">${esc(minutesLabel(total))} total</span>` : ''}</div>
+    <div class="card-title-row"><div class="card-title">${themeIcon('freeTime', 'title-icon')}Free time today</div>${total ? `<span class="due-list-left">${esc(minutesLabel(total))} total</span>` : ''}</div>
     ${rows || '<div class="day-panel-empty">No open stretches left today.</div>'}
   </div>`;
 }
@@ -5737,7 +5755,7 @@ function buildHomeEvening(dk) {
   }
   if (!afterMidnight) {
     const wins = getTodayTodoGroups(dk).flatMap(g => g.rows).concat(homeTodoRows(dk)).filter(r => r.done);
-    if (wins.length) html += homeRowsCard("Today's wins", wins);
+    if (wins.length) html += homeRowsCard("Today's wins", wins, false, 'wins');
     html += buildHomeCommitmentLine('Tomorrow', localDateKey(addDays(dateFromKey(dk), 1)));
   } else {
     html += buildHomeCommitmentLine('Later today', dk, now);
@@ -5761,7 +5779,7 @@ function buildHomeShotReminder(dk) {
     </div>`;
   }).join('');
   return `<div class="card theme-card home-shot-card">
-    <div class="card-title-row"><div class="card-title">Reminder${urgentPair(dates.length === 1 && dates[0] === dk ? 'Due today' : 'Due today or overdue')}</div></div>
+    <div class="card-title-row"><div class="card-title">${themeIcon('reminder', 'title-icon')}Reminder${urgentPair(dates.length === 1 && dates[0] === dk ? 'Due today' : 'Due today or overdue')}</div></div>
     ${rows}
   </div>`;
 }
@@ -5770,10 +5788,9 @@ function buildHomeShotReminder(dk) {
    One check a day, on Home only; no list. A single synced key holds the
    day it was last ticked, so it starts fresh every morning. */
 const MEDS_CARD_KEY = 'gnd-meds-card';
-/* The card's two decorative icons: a manifest id each (e.g. 'pill').
-   None picked yet, so null shows nothing. */
-const MEDS_CARD_ICON_1 = null;
-const MEDS_CARD_ICON_2 = null;
+/* The card's two decorative icons: a manifest id each (null shows nothing). */
+const MEDS_CARD_ICON_1 = 'pill';
+const MEDS_CARD_ICON_2 = 'water';
 function medsTakenOn(dk = todayKey()) { return (ls(MEDS_CARD_KEY, null) || {}).takenOn === dk; }
 function toggleMedsCard() {
   const dk = todayKey();
@@ -5836,7 +5853,7 @@ function buildHomeBillsToCheck(dk) {
     toggle: `toggleBill('${attr(b.key)}','${localDateKey(date)}',true);renderActivePage()`,
   })).join('');
   return `<div class="card theme-card home-bills-card">
-    <div class="card-title-row"><div class="card-title">Bills to check${urgentPair('Due today or overdue')}</div><span class="due-list-left">${formatMoney(total)}</span></div>
+    <div class="card-title-row"><div class="card-title">${themeIcon('billsToCheck', 'title-icon')}Bills to check${urgentPair('Due today or overdue')}</div><span class="due-list-left">${formatMoney(total)}</span></div>
     ${list}
   </div>`;
 }
@@ -6017,6 +6034,15 @@ function buildTodayTodoBody(dateKey) {
 
 /* Which icon a schedule block gets in lists (What to do when, This week). */
 const BARBER_WORDS = /\b(haircut|hair cut|barber)/i;
+/* Plans whose title names a doctor or dentist get that icon. */
+const APPOINTMENT_ICON_WORDS = [
+  [/\b(dentist|dental|teeth cleaning|orthodontist)/i, 'dentist'],
+  [/\b(doctor|dr\.?|eye doctor|optometrist|clinic|check-?up|physical|urgent care)\b/i, 'medical'],
+];
+function appointmentIconFor(title) {
+  const hit = APPOINTMENT_ICON_WORDS.find(([re]) => re.test(title || ''));
+  return hit ? hit[1] : null;
+}
 function blockIconName(b) {
   // An event's own icons (picked in the scheduler or the icon grid) win;
   // an empty list means "no icon" on purpose.
@@ -6030,7 +6056,7 @@ function blockIconName(b) {
   if (b.type === 'work') return 'work';
   if (b.type === 'academic') return b.academicKind === 'internship' ? 'work' : (SCHOOL_TIME_KINDS[b.academicKind]?.icon || 'schoolTime');
   if (b.type === 'personal') return 'personal';
-  return 'calendarTab'; // appointments and other plans
+  return appointmentIconFor(b.title) || 'calendarTab'; // appointments and other plans
 }
 
 /* The day as a simple list: what to be doing, at what time. */
@@ -6301,7 +6327,8 @@ function monthIconsForDate(dateKey, events = getEvents(), assignments = getAcade
   if (dayEvents.some(e => e.type === 'personal')) out.push('personal');
   const plans = dayEvents.filter(e => e.type !== 'work' && e.type !== 'academic' && e.type !== 'personal');
   if (plans.some(e => BARBER_WORDS.test(e.title || ''))) out.push('barber');
-  if (plans.some(e => !BARBER_WORDS.test(e.title || ''))) out.push('calendarTab');
+  plans.forEach(e => { const ic = !BARBER_WORDS.test(e.title || '') && appointmentIconFor(e.title); if (ic && !out.includes(ic)) out.push(ic); });
+  if (plans.some(e => !BARBER_WORDS.test(e.title || '') && !appointmentIconFor(e.title))) out.push('calendarTab');
   if (incomeOccurrencesForDate(dateFromKey(dateKey)).length) out.push('payday');
   if (isShotDay(dateFromKey(dateKey))) out.push('syringe');
   own.forEach(e => { if (e.icons.length && !out.includes(`icon:${e.icons[0]}`)) out.push(`icon:${e.icons[0]}`); });
@@ -6313,9 +6340,9 @@ function monthIconsForDate(dateKey, events = getEvents(), assignments = getAcade
    an event and can't pile up. */
 
 /* Unpaid bills: an icon on a bill's due date (Calendar only) until it's
-   marked paid on Money. A manifest id; null shows nothing (no art picked
-   yet). Home's Bills to check list is separate. */
-const UNPAID_BILL_MARKER_ICON = null;
+   marked paid on Money. A manifest id; null shows nothing. Home's Bills
+   to check list is separate. */
+const UNPAID_BILL_MARKER_ICON = 'overdue';
 function unpaidBillsOnDate(date) {
   return BILLS.filter(b => b.category !== 'Variable' && !billIsCardPayment(b) && billOccursOnDate(b, date) && !isBillPaidOn(b.key, date));
 }
@@ -6327,19 +6354,37 @@ function unpaidBillMarkerHtml(date) {
 
 /* Holidays with art. All through a holiday's month, Home and Calendar get
    a light accent with its icon; on Calendar the icon also sits on the day
-   itself (adjacent-month days included). Christmas, Valentine's Day and
-   the start of winter, spring and summer have no art yet and stay plain
-   (no stand-ins; gift is not used for Christmas). */
+   itself (adjacent-month days included). Gift is not used for Christmas. */
 function nthWeekdayOfMonth(year, month, weekday, n) {
   const d = new Date(year, month, 1);
   while (d.getDay() !== weekday) d.setDate(d.getDate() + 1);
   d.setDate(d.getDate() + (n - 1) * 7);
   return d;
 }
+/* Easter Sunday (Gregorian calendar, anonymous algorithm). */
+function easterSunday(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;
+  const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  return new Date(y, month - 1, ((h + l - 7 * m + 114) % 31) + 1);
+}
 const HOLIDAYS = [
+  { id: 'newyear', name: "New Year's Day", icon: 'icon:new-year', on: y => new Date(y, 0, 1) },
+  { id: 'valentines', name: "Valentine's Day", icon: 'icon:love-letter', on: y => new Date(y, 1, 14) },
+  { id: 'stpatricks', name: "St. Patrick's Day", icon: 'icon:clover', on: y => new Date(y, 2, 17) },
+  { id: 'spring', name: 'First day of spring', icon: 'icon:spring', on: y => new Date(y, 2, 20) },
+  { id: 'easter', name: 'Easter', icon: 'icon:easter-eggs', on: easterSunday },
+  { id: 'summer', name: 'First day of summer', icon: 'icon:summer', on: y => new Date(y, 5, 21) },
+  { id: 'july4', name: 'Fourth of July', icon: 'icon:fireworks', on: y => new Date(y, 6, 4) },
   { id: 'fall', name: 'First day of fall', icon: 'fall', on: y => new Date(y, 8, 22) },
   { id: 'halloween', name: 'Halloween', icon: 'halloween', on: y => new Date(y, 9, 31) },
   { id: 'thanksgiving', name: 'Thanksgiving', icon: 'thanksgiving', on: y => nthWeekdayOfMonth(y, 10, 4, 4) },
+  // Election Day: the Tuesday after the first Monday in November.
+  { id: 'election', name: 'Election Day', icon: 'icon:vote', on: y => addDays(nthWeekdayOfMonth(y, 10, 1, 1), 1) },
+  { id: 'winter', name: 'First day of winter', icon: 'icon:winter', on: y => new Date(y, 11, 21) },
+  { id: 'christmas', name: 'Christmas', icon: 'icon:christmas-tree', on: y => new Date(y, 11, 25) },
   { id: 'nye', name: "New Year's Eve", icon: 'nye', on: y => new Date(y, 11, 31) },
 ];
 function holidaysOnDate(date) {
@@ -8337,22 +8382,36 @@ function schedSplitEntries(text) {
    homework, apple, graduation), then a few that suit the event's type. */
 const SCHED_RELATED = [
   [/\b(school|class|lecture|study|studying|homework|exam|midterm|final|quiz|teacher|tutor|tutoring|campus|course|seminar|lab)\b/i, ['homework', 'apple', 'graduation']],
-  [/\b(doctor|dr|dentist|clinic|check-?up|appointment|appt|therapy|therapist|optometrist|eye)\b/i, ['calendar', 'clock', 'clipboard']],
+  [/\b(dentist|dental|teeth|orthodontist|braces)\b/i, ['dentist', 'orthodontist']],
+  [/\b(doctor|dr|clinic|check-?up|physical|optometrist|eye|urgent care|sick)\b/i, ['medical', 'bandage', 'face-mask']],
+  [/\b(therapy|therapist|counseling|counselor|psychiatrist)\b/i, ['mental-health', 'support', 'lotus']],
+  [/\b(pharmacy|refill|prescription|meds)\b/i, ['pill', 'capsules']],
+  [/\b(appointment|appt)\b/i, ['calendar', 'clock', 'clipboard']],
   [/\b(vaccine|flu|booster|shot)\b/i, ['syringe']],
-  [/\b(lunch|dinner|breakfast|brunch|eat|food|restaurant|cook|bbq)\b/i, ['waffles', 'chicken', 'beef', 'coffee']],
+  [/\b(lunch|dinner|breakfast|brunch|eat|food|restaurant|cook|bbq)\b/i, ['waffles', 'chicken', 'hot-dog', 'coffee']],
+  [/\b(grocer\w*|costco|walmart|kroger|aldi)\b/i, ['groceries', 'shopping-cart']],
   [/\b(party|celebrat\w*|bday|birthday|shower|wedding)\b/i, ['party', 'birthday', 'cake']],
-  [/\b(gym|workout|run|walk|yoga|exercise)\b/i, ['target', 'timer', 'music']],
-  [/\b(call|phone|zoom|teams|meeting|interview)\b/i, ['meeting', 'call', 'briefcase']],
-  [/\b(trip|travel|flight|airport|vacation|beach|cruise|hotel)\b/i, ['flight', 'suitcase', 'waves']],
+  [/\b(gym|workout|running|jog|walk|yoga|exercise)\b/i, ['dumbbell', 'lotus', 'timer']],
+  [/\b(zoom|teams|webinar|online)\b/i, ['online-meeting', 'meeting']],
+  [/\b(interview)\b/i, ['job-interview', 'briefcase']],
+  [/\b(call|phone|meeting)\b/i, ['meeting', 'call', 'phone-call']],
+  [/\b(trip|travel|flight|airport|vacation|beach|cruise|hotel|pool|swim)\b/i, ['flight', 'luggage', 'beach-ball']],
   [/\b(clean|cleaning|chores|laundry|dishes|trash)\b/i, ['mop', 'laundry', 'dishes']],
-  [/\b(movie|tv|show|game|bowling|concert|music)\b/i, ['youtube', 'bowling', 'music']],
-  [/\b(bank|pay|bill|rent|budget|taxes)\b/i, ['money', 'pay', 'cards']],
+  [/\b(movie|movies|film|theater|cinema)\b/i, ['movie', 'cinema']],
+  [/\b(tv|show|game|bowling|concert|music|pool|billiards|cards)\b/i, ['playing-cards', 'bowling', 'music']],
+  [/\b(bank|pay|bill|rent|budget|taxes)\b/i, ['bill-payment', 'calculator', 'money']],
+  [/\b(oil change|mechanic|car wash|tires?)\b/i, ['car-wash']],
   [/\b(drive|commute|car|bus|pick ?up|drop ?off)\b/i, ['commute']],
-  [/\b(friend|family|mom|dad|visit|hang ?out|date)\b/i, ['reachout', 'party', 'coffee']],
-  [/\b(rest|nap|relax|self[- ]care|spa)\b/i, ['slowdown', 'senses', 'moon']],
-  [/\b(pet|cat|vet)\b/i, ['litterbox']],
+  [/\b(friend|family|mom|dad|visit|hang ?out)\b/i, ['reachout', 'party', 'coffee']],
+  [/\b(date|date night|anniversary)\b/i, ['love', 'balloon-hearts', 'wine']],
+  [/\b(rest|nap|relax|self[- ]care|spa)\b/i, ['nap', 'teddy-bear', 'senses']],
+  [/\b(pet|cat|vet)\b/i, ['paw', 'cat', 'cat-food']],
   [/\b(fix|repair|diy|build|move|moving)\b/i, ['drill', 'packing', 'legos']],
-  [/\b(gift|present|shopping|store)\b/i, ['gift', 'money']],
+  [/\b(gift|present|shopping|store)\b/i, ['gift', 'shopping-cart']],
+  [/\b(vote|voting|election)\b/i, ['vote']],
+  [/\b(court|jury|lawyer|legal)\b/i, ['scales']],
+  [/\b(art|paint|painting|craft)\b/i, ['paint']],
+  [/\b(read|reading|library|book)\b/i, ['book']],
 ];
 const SCHED_TYPE_ICONS = {
   work: ['briefcase', 'clipboard', 'clock'],
