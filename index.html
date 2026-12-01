@@ -2016,6 +2016,15 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 .time-row-time small { font-size: 11px; font-weight: 600; color: var(--text-muted); }
 .time-row-icon { --sticker-size: 26px; }
 .time-row-icon-blank { width: 26px; flex-shrink: 0; }
+.time-row-icon-wrap { position: relative; display: inline-flex; flex-shrink: 0; }
+.time-row-badge {
+  position: absolute; top: -5px; right: -6px; z-index: 1;
+  min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box;
+  border-radius: 8px; background: #E5484D; color: #fff;
+  font-size: 10px; font-weight: 700; line-height: 16px; text-align: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  box-shadow: 0 0 0 1.5px var(--bg-card); pointer-events: none;
+}
 .time-row-inline-icon { --sticker-size: 20px; }
 .time-row-main { flex: 1; min-width: 0; }
 .time-row-title {
@@ -2587,6 +2596,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
       <div class="field-label">Schedule</div>
       <div style="display:flex;gap:8px;">
         <button class="cat-btn active" id="income-add-monthly-btn" onclick="setIncomeAddSchedule('monthly')">Monthly</button>
+        <button class="cat-btn" id="income-add-weekly-btn" onclick="setIncomeAddSchedule('weekly')">Weekly</button>
         <button class="cat-btn" id="income-add-biweekly-btn" onclick="setIncomeAddSchedule('biweekly')">Biweekly</button>
       </div>
     </div>
@@ -5403,9 +5413,8 @@ function paycheckOtherExtras(instance) {
   return instance.extras.filter(e => !QUICK_PAY_CARDS.includes(e.card));
 }
 
-/* Home: the day at a glance. What to do when stays open at the top; the
-   to-do list, bills due this week, the week view and notes fold up like
-   the Routines page. */
+/* Home: the day at a glance, with What to do when at the top under the
+   greeting. Sections that fold up work like the Routines page. */
 const HOME_SECTIONS_KEY = 'device-home-open';
 function getHomeOpen() {
   try { return { todo: true, bills: true, week: true, notes: true, ...JSON.parse(localStorage.getItem(HOME_SECTIONS_KEY) || '{}') }; }
@@ -5450,6 +5459,7 @@ function renderHome() {
     html += buildHomeShotReminder(dk);
     html += homeSection('everything', 'Everything else', '', buildTodayTodoBody(dk).html + buildTodayTimeList(dk) + buildTodayNotesCard(dk), 'todayTab');
   } else {
+    html += buildTodayTimeList(dk);
     html += buildHomeHomework(dk);
     html += buildHomeFreeTimes(dk);
     html += mode === 'morning' ? buildHomeMorning(dk) : mode === 'day' ? buildHomeDay(dk) : buildHomeEvening(dk);
@@ -5461,7 +5471,6 @@ function renderHome() {
       html += buildHomeAddTodo(dk);
       html += buildHomeAddExpense();
     }
-    html += buildHomeRest(mode, dk);
   }
   document.getElementById('page-home').innerHTML = html;
   homeShown = { mode: bmd ? 'bmd' : mode, day: dk };
@@ -5476,8 +5485,6 @@ function renderHome() {
 const HOME_MORNING_START = 4 * 60;   // 4:00 AM
 const HOME_DAY_START = 13 * 60;      // 1:00 PM
 const HOME_EVENING_START = 20 * 60;  // 8:00 PM
-/* Missed to-dos and chores carry over from this day on. */
-const CARRYOVER_START = '2026-10-12';
 /* Shortest gap listed under Open time today, and where the day ends
    when there's no evening routine block. */
 const HOME_OPEN_TIME_MIN = 15;
@@ -5566,12 +5573,6 @@ function homeBlockSpan(b) {
 }
 function homeRoutineData(type, dk) { return ls(`gnd-${dk}-${type}`, null) || defRoutine(type); }
 function homeTimedBlocks(dk) { return getScheduleBlocksForDate(dk).filter(b => !b.allDay && b.time); }
-/* "from yesterday", "from Tue", or a date when it's over a week old. */
-function homeFromTag(dk) {
-  const days = Math.round((dateFromKey(todayKey()) - dateFromKey(dk)) / 86400000);
-  if (days === 1) return 'from yesterday';
-  return days < 7 ? `from ${DAY_NAMES[dateFromKey(dk).getDay()]}` : `from ${formatShortDate(dateFromKey(dk))}`;
-}
 function homeTodoRows(dk, meta = '') {
   return getTodosForDate(dk).map(t => ({
     title: t.title, done: !!t.done, meta,
@@ -5860,41 +5861,6 @@ function buildHomeAddExpense() {
   </div>`;
 }
 
-/* Missed items from earlier days (display only, stored dates untouched):
-   my to-dos since CARRYOVER_START, and this week's chores. Late homework
-   stays on the week's due list. */
-function homeCarryoverRows(dk) {
-  const rows = [];
-  for (let d = dateFromKey(CARRYOVER_START); localDateKey(d) < dk; d = addDays(d, 1)) {
-    const day = localDateKey(d);
-    homeTodoRows(day, homeFromTag(day)).filter(r => !r.done).forEach(r => rows.push(r));
-  }
-  for (let d = startOfMondayWeek(dateFromKey(dk)); localDateKey(d) < dk; d = addDays(d, 1)) {
-    const day = localDateKey(d);
-    if (day < CARRYOVER_START) continue;
-    getChoresForDate(day).filter(c => !c.cleaningDone).forEach(c => rows.push({
-      title: c.title, done: false, meta: homeFromTag(day), toggle: `toggleCleaningTask('${attr(c.cleaningTaskId)}')`, icon: cleaningIcon({ id: c.cleaningTaskId, title: c.title }, 'small'),
-    }));
-  }
-  return rows;
-}
-
-/* Everything else, folded into one row: carried-over items, the To do
-   card, the timeline and today's note. */
-function buildHomeRest(mode, dk) {
-  const carry = homeCarryoverRows(dk);
-  let title = mode === 'morning' ? 'Saved for later' : 'Also today';
-  if (mode === 'evening') {
-    const open = getTodayTodoGroups(dk).filter(g => g.key !== 'morning' && g.key !== 'evening').flatMap(g => g.rows)
-      .concat(homeTodoRows(dk)).filter(r => !r.done).length;
-    title = `Still open · ${open + carry.length}`;
-  }
-  const from = carry.length ? `<div class="today-todo-card"><div class="todo-group"><div class="todo-group-label">From earlier${urgentPair('Overdue')}</div>${carry.map(todoRowHtml).join('')}</div></div>` : '';
-  return homeSection('later', title, carry.length ? `${carry.length} from earlier` : '',
-    from + buildTodayTodoBody(dk).html + buildTodayTimeList(dk) + buildTodayNotesCard(dk), 'todayTab');
-}
-
-
 /* ── Due list ──
    Everything due in a Monday–Sunday week, with its due date, to cross off
    as it's done. This week's list also keeps anything still open from
@@ -6103,7 +6069,7 @@ function buildTodayTimeList(dateKey) {
       onclick="toggleTimeRow(this, ${jsArg(rowId)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTimeRow(this, ${jsArg(rowId)})}"` : '';
     html += `<div class="time-row ${state}${open ? ' open' : ''}" style="--block-color:${evColor(b.type)}"${tap}>
       <div class="time-row-time">${formatTime(b.time)}${hasEnd ? `<small>${formatTime(b.end)}</small>` : ''}</div>
-      ${themeIcon(blockIconName(b), 'time-row-icon') || '<span class="time-row-icon-blank" aria-hidden="true"></span>'}
+      ${timeRowIconHtml(b, dateKey, end <= now && !isFocus)}
       <div class="time-row-main">
         <div class="time-row-title">${esc(b.title)}${isFocus ? `<span class="time-row-now">${focusLabel}</span>` : ''}</div>
         ${b.detail ? `<div class="time-row-detail">${esc(b.detail)}</div>` : ''}
@@ -6114,6 +6080,33 @@ function buildTodayTimeList(dateKey) {
   });
   if (!timed.length && !anyTime.length) html += `<div class="day-panel-empty">Nothing scheduled.</div>`;
   return html + `</div>`;
+}
+
+/* What's still left on a row: unchecked routine steps, the weekly reset's
+   two parts, or an unfinished assignment for school time. */
+function timeRowOpenCount(b, dateKey) {
+  if (b.blockKey === 'morning' || b.blockKey === 'evening') {
+    const items = b.blockKey === 'morning' ? getMorningItemsForDate(dateKey) : EVENING_ITEMS;
+    const data = ls(`gnd-${dateKey}-${b.blockKey}`, null) || defRoutine(b.blockKey);
+    return items.filter(i => !data[i.key]).length;
+  }
+  if (b.source === 'reset') {
+    const reset = getWeeklyReset(dateFromKey(dateKey));
+    return (reset.meds ? 0 : 1) + (reset.journal.trim() ? 0 : 1);
+  }
+  if (b.source === 'event' && b.type === 'academic') {
+    const assignment = schoolTimeAssignment(getEvents().find(e => e.id === b.id) || {});
+    return assignment && !assignment.done ? 1 : 0;
+  }
+  return 0;
+}
+/* A row's icon, with a small red count in its top right corner once the
+   block is over and something on it was left open. */
+function timeRowIconHtml(b, dateKey, isPast) {
+  const icon = themeIcon(blockIconName(b), 'time-row-icon') || '<span class="time-row-icon-blank" aria-hidden="true"></span>';
+  const count = isPast ? timeRowOpenCount(b, dateKey) : 0;
+  if (!count) return icon;
+  return `<span class="time-row-icon-wrap">${icon}<span class="time-row-badge" aria-label="${count} still open">${count > 99 ? '99+' : count}</span></span>`;
 }
 
 /* Tapping a row opens its details; which rows are open survives redraws
@@ -7113,7 +7106,7 @@ function getEventsForDateFromList(dateKey, events = getEvents()) {
 }
 
 function evColor(type) {
-  const colors = { work: 'var(--mocha)', routine: 'var(--latte)', appointment: 'var(--espresso)', personal: 'var(--nude)', academic: 'var(--pal-blue-strong)', sleep: 'var(--text-muted)', bill: 'var(--danger)', cleaning: 'var(--pal-pink)', health: '#F2C14E', meal: '#9FD48A', 'income-monthly': 'var(--pal-blue)', 'income-biweekly': 'var(--pal-purple)' };
+  const colors = { work: 'var(--mocha)', routine: 'var(--latte)', appointment: 'var(--espresso)', personal: 'var(--nude)', academic: 'var(--pal-blue-strong)', sleep: 'var(--text-muted)', bill: 'var(--danger)', cleaning: 'var(--pal-pink)', health: '#F2C14E', meal: '#9FD48A', 'income-monthly': 'var(--pal-blue)', 'income-biweekly': 'var(--pal-purple)', 'income-weekly': 'var(--pal-purple)' };
   return colors[type] || 'var(--nude)';
 }
 
@@ -8933,6 +8926,8 @@ function toggleIncomeReceived(occId, dateKey, isReceived) {
 }
 function monthlyIncomeEstimateForSource(src) {
   const amt = Number(src.amount || 0);
+  // At least this many paychecks land in any month: 4 weekly, 2 biweekly.
+  if (src.schedule === 'weekly') return amt * 4;
   return src.schedule === 'biweekly' ? amt * 2 : amt;
 }
 
@@ -8944,15 +8939,16 @@ function incomeOccurrencesForMonth(monthDate = getBillMonthDate()) {
   const end = new Date(y, m + 1, 0);
   const entries = [];
   sources.forEach(src => {
-    if (src.schedule === 'biweekly') {
+    if (src.schedule === 'biweekly' || src.schedule === 'weekly') {
+      const step = src.schedule === 'weekly' ? 7 : 14;
       let d = dateFromKey(src.lastDate || todayKey());
-      while (d > start) d = addDays(d, -14);
-      while (d < start) d = addDays(d, 14);
+      while (d > start) d = addDays(d, -step);
+      while (d < start) d = addDays(d, step);
       while (d <= end) {
         const dateKey = localDateKey(d);
         const received = isIncomeReceived(src.id, dateKey);
-        entries.push({ id: incomeOccurrenceId(src, dateKey), sourceId: src.id, accountId: src.accountId, date: new Date(d), dateKey, label: src.name, amount: Number(src.amount), cadence: 'biweekly', received, status: received ? 'Received income' : 'Expected income' });
-        d = addDays(d, 14);
+        entries.push({ id: incomeOccurrenceId(src, dateKey), sourceId: src.id, accountId: src.accountId, date: new Date(d), dateKey, label: src.name, amount: Number(src.amount), cadence: src.schedule, received, status: received ? 'Received income' : 'Expected income' });
+        d = addDays(d, step);
       }
     } else {
       const d = clampMonthDate(monthDate, src.day || 1);
@@ -8984,7 +8980,7 @@ function getIncomeSources() {
     if (defaultAcct && !accts.some(a => a.id === src.accountId)) { src.accountId = defaultAcct; migrated = true; }
     if (!src.schedule) { src.schedule = 'monthly'; migrated = true; }
     if (src.schedule === 'monthly' && !src.day) { src.day = 1; migrated = true; }
-    if (src.schedule === 'biweekly' && !src.lastDate) { src.lastDate = todayKey(); migrated = true; }
+    if ((src.schedule === 'biweekly' || src.schedule === 'weekly') && !src.lastDate) { src.lastDate = todayKey(); migrated = true; }
   });
   if (migrated) saveIncomeSources(sources);
   return sources;
@@ -9000,7 +8996,7 @@ function updateIncomeSource(id, field, value) {
   else if (field === 'schedule') {
     src.schedule = value;
     if (value === 'monthly' && !src.day) src.day = 1;
-    if (value === 'biweekly' && !src.lastDate) src.lastDate = todayKey();
+    if ((value === 'biweekly' || value === 'weekly') && !src.lastDate) src.lastDate = todayKey();
   }
   else src[field] = value;
   saveIncomeSources(sources);
@@ -10654,27 +10650,39 @@ function renderMoneyPaychecks() {
   html += editOnly(`<button class="add-btn" onclick="openDepositModal(null,'${randomExpenseDefaultDate(monthDate)}')">+ Add a one-off deposit</button>`);
 
   // Unassigned pool — everything starts here and stays here until dragged.
-  if (unassigned.length) {
-    const total = unassigned.reduce((s, o) => s + Number(o.bill?.amount || 0), 0);
-    html += `<div class="card theme-card paycheck-pool">${themeIcon('bill', 'theme-corner')}
-      <div class="card-title-row"><div class="card-title">Unassigned</div><div class="paycheck-pool-total">${formatMoney(total)}</div></div>
-      <div class="paycheck-pool-hint">${isEditMode() ? 'Long-press to drag onto a paycheck. Assignments stay put until you move them again.' : 'Not on a paycheck yet.'}</div>
-      <div class="paycheck-pool-list">`;
-    unassigned.sort((a, b) => a.date - b.date);
-    unassigned.forEach(o => {
-      const b = o.bill;
-      const freqSuffix = b.frequency === 'biweekly' ? ' · biweekly' : '';
-      html += `<div class="paycheck-pool-row ${o.fromNextMonth?'next-month':''}" data-occ="${attr(o.occId)}">
+  // Split in two: bills due this month (still to pay before it ends) and
+  // next month's bills, each with its own total.
+  const poolRow = o => {
+    const b = o.bill;
+    const freqSuffix = b.frequency === 'biweekly' ? ' · biweekly' : '';
+    const paid = !o.fromNextMonth && isBillPaidOn(o.billKey, o.date);
+    return `<div class="paycheck-pool-row ${o.fromNextMonth?'next-month':''}" data-occ="${attr(o.occId)}">
         ${editOnly('<span class="paycheck-pool-grip" aria-hidden="true">⋮⋮</span>')}
         <div class="paycheck-pool-info">
-          <div class="paycheck-pool-name">${esc(b.name)}${o.fromNextMonth ? ` <span class="paycheck-pool-chip">${esc(nextMonthShort)}</span>` : ''}</div>
-          <div class="paycheck-pool-meta">Due ${esc(formatOccDate(o))}${o.fromNextMonth ? ' · next month' : ''}${freqSuffix}${b.category ? ' · ' + esc(b.category) : ''}</div>
+          <div class="paycheck-pool-name">${esc(b.name)}</div>
+          <div class="paycheck-pool-meta">${paid ? 'Paid · ' : ''}Due ${esc(formatOccDate(o))}${freqSuffix}${b.category ? ' · ' + esc(b.category) : ''}</div>
         </div>
         <div class="paycheck-pool-amt">${formatMoney(b.amount)}</div>
         ${editOnly(`<button class="cleaning-assign-btn" type="button" onclick="pickPaycheckForBill('${attr(o.occId)}')">Assign</button>`)}
       </div>`;
-    });
-    html += `</div></div>`;
+  };
+  const poolCard = (title, hint, list, total) => `<div class="card theme-card paycheck-pool">${themeIcon('bill', 'theme-corner')}
+      <div class="card-title-row"><div class="card-title">${title}</div><div class="paycheck-pool-total">${formatMoney(total)}</div></div>
+      <div class="paycheck-pool-hint">${hint}</div>
+      <div class="paycheck-pool-list">${list.sort((a, b) => a.date - b.date).map(poolRow).join('')}</div>
+    </div>`;
+  const dragHint = isEditMode() ? ' Long-press to drag onto a paycheck.' : '';
+  const thisMonthPool = unassigned.filter(o => !o.fromNextMonth);
+  const nextMonthPool = unassigned.filter(o => o.fromNextMonth);
+  if (thisMonthPool.length) {
+    const left = thisMonthPool.filter(o => !isBillPaidOn(o.billKey, o.date)).reduce((s, o) => s + Number(o.bill?.amount || 0), 0);
+    html += poolCard(`Unassigned · due by end of ${esc(monthDate.toLocaleDateString('en-US', { month: 'long' }))}`,
+      `Still to pay this month, not on a paycheck yet.${dragHint}`, thisMonthPool, left);
+  }
+  if (nextMonthPool.length) {
+    const total = nextMonthPool.reduce((s, o) => s + Number(o.bill?.amount || 0), 0);
+    html += poolCard(`Unassigned · due in ${esc(next.toLocaleDateString('en-US', { month: 'long' }))}`,
+      `Due next month, not on a paycheck yet.${dragHint}`, nextMonthPool, total);
   }
 
   // Random expenses stay off the paychecks: just a checklist of what to pay.
@@ -10883,7 +10891,7 @@ function renderMoneyIncome() {
   sources.forEach((src, i) => {
     const isOpen = isEditMode() && moneyIncomeOpen === src.id;
     const estimate = monthlyIncomeEstimateForSource(src);
-    const cadenceLabel = src.schedule === 'biweekly' ? 'Biweekly' : 'Monthly';
+    const cadenceLabel = { weekly: 'Weekly', biweekly: 'Biweekly' }[src.schedule] || 'Monthly';
     const acct = accounts.find(a => a.id === src.accountId);
     html += `<div class="acct-card theme-card ${isOpen?'open':''}">
       <div class="acct-card-header"${isEditMode() ? ` onclick="moneyIncomeOpen=moneyIncomeOpen==='${src.id}'?null:'${src.id}';renderMoney()"` : ''}>
@@ -10907,11 +10915,12 @@ function renderMoneyIncome() {
         <div class="acct-edit-row">
           <div class="field-label">Schedule</div>
           <select class="text-input" onchange="updateIncomeSource('${src.id}','schedule',this.value);renderMoney()">
-            <option value="monthly" ${src.schedule !== 'biweekly' ? 'selected' : ''}>Monthly</option>
+            <option value="monthly" ${src.schedule !== 'biweekly' && src.schedule !== 'weekly' ? 'selected' : ''}>Monthly</option>
+            <option value="weekly" ${src.schedule === 'weekly' ? 'selected' : ''}>Weekly</option>
             <option value="biweekly" ${src.schedule === 'biweekly' ? 'selected' : ''}>Biweekly</option>
           </select>
         </div>
-        ${src.schedule === 'biweekly' ? `
+        ${src.schedule === 'biweekly' || src.schedule === 'weekly' ? `
         <div class="acct-edit-row">
           <div class="field-label">Anchor Payday</div>
           <input type="date" class="text-input" value="${attr(src.lastDate || todayKey())}" onchange="updateIncomeSource('${src.id}','lastDate',this.value);renderMoney()">
@@ -10981,6 +10990,7 @@ function openIncomeAddModal() {
   document.getElementById('income-add-lastdate').value = todayKey();
   document.getElementById('income-add-monthly-btn').classList.add('active');
   document.getElementById('income-add-biweekly-btn').classList.remove('active');
+  document.getElementById('income-add-weekly-btn').classList.remove('active');
   document.getElementById('income-add-monthly-field').style.display = '';
   document.getElementById('income-add-biweekly-field').style.display = 'none';
   document.getElementById('income-add-account').innerHTML = accts.map(a => `<option value="${attr(a.id)}">${esc(a.name)}</option>`).join('');
@@ -10991,8 +11001,9 @@ function setIncomeAddSchedule(s) {
   incomeAddSchedule = s;
   document.getElementById('income-add-monthly-btn').classList.toggle('active', s === 'monthly');
   document.getElementById('income-add-biweekly-btn').classList.toggle('active', s === 'biweekly');
+  document.getElementById('income-add-weekly-btn').classList.toggle('active', s === 'weekly');
   document.getElementById('income-add-monthly-field').style.display = s === 'monthly' ? '' : 'none';
-  document.getElementById('income-add-biweekly-field').style.display = s === 'biweekly' ? '' : 'none';
+  document.getElementById('income-add-biweekly-field').style.display = s === 'monthly' ? 'none' : '';
 }
 
 function saveIncomeAdd() {
