@@ -3311,5 +3311,48 @@
       "knit"
     ],
     "legacyPaths": []
+  },
+  {
+    "id": "calendar-date",
+    "path": "details/icons/nav/calendar-date.png",
+    "description": "Calendar date page (Calendar button)",
+    "category": "nav",
+    "aliases": [
+      "calendar button"
+    ],
+    "keywords": [
+      "calendar",
+      "date"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "routine",
+    "path": "details/icons/nav/routine.png",
+    "description": "Routine (Routines button)",
+    "category": "nav",
+    "aliases": [
+      "routines button"
+    ],
+    "keywords": [
+      "routine",
+      "routines"
+    ],
+    "legacyPaths": []
+  },
+  {
+    "id": "sticky-note",
+    "path": "details/icons/nav/sticky-note.png",
+    "description": "Sticky note (Notes button)",
+    "category": "nav",
+    "aliases": [
+      "notes button"
+    ],
+    "keywords": [
+      "sticky",
+      "note",
+      "notes"
+    ],
+    "legacyPaths": []
   }
 ]
