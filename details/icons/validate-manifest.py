@@ -10,7 +10,7 @@ def exists_exact(p):
     return True
 ids = [e['id'] for e in M]
 for d in {i for i in ids if ids.count(i) > 1}: errs.append(f'duplicate id: {d}')
-keys = {'id','path','description','category','aliases','keywords','legacyPaths'}
+keys = {'id','path','description','category','aliases','keywords'}
 for e in M:
     if set(e) != keys: errs.append(f"{e.get('id')}: bad keys {sorted(set(e) ^ keys)}")
     p = e['path']

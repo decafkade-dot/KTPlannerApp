@@ -212,7 +212,6 @@ html[data-palette="winter"]:not([data-theme="dark"]) {
   --pal-green: #ffd5cc;   --pal-green-strong: #E6C0B8;
 }
 
-
 /* ═══ Dark Mode + Seasonal colors: each season's deep tones are mixed from its palette (--seed), so the page stays dark with light text. Dark Mode with Seasonal off keeps the original dark colors. ═══ */
 html[data-palette="fall"][data-theme="dark"] { --seed: #f2a974; }
 html[data-palette="spring"][data-theme="dark"] { --seed: #8bf482; }
@@ -233,7 +232,6 @@ html:is([data-palette="fall"],[data-palette="spring"],[data-palette="summer"],[d
   --border: color-mix(in srgb, var(--seed) 28%, #181514);
   --border-soft: color-mix(in srgb, var(--seed) 20%, #181514);
 }
-
 
 :root {
   --bg: #F7F2EB;
@@ -306,7 +304,7 @@ html:is([data-palette="fall"],[data-palette="spring"],[data-palette="summer"],[d
 /* Dark mode: the caramel accent turns light, so text and check marks
    sitting on it (and on the pastel chips) turn dark to stay readable. */
 [data-theme="dark"] :is(.modal-submit, .money-tab.active, .cat-btn.active,
-  .paycheck-tool-btn.on, .paycheck-drag-ghost, .day-todo-add button, .care-person-add button, .care-scale button.active,
+  .paycheck-tool-btn.on, .paycheck-drag-ghost, .day-todo-add button, .care-scale button.active,
   .time-row-now, .chore-day-btn.active, .chore-day-btn.active b, .bill-sched-tag) { color: var(--bg); }
 [data-theme="dark"] :is(.check-box, .day-todo-check, .bill-check) svg { stroke: var(--bg); }
 [data-theme="dark"] .paycheck-card.overdraft { background: linear-gradient(180deg, var(--bg-card), var(--danger-light)); }
@@ -475,7 +473,6 @@ select:focus-visible {
   width: 20px; height: 20px; object-fit: contain; display: block;
 }
 .top-btn-sticker:not([src]) { visibility: hidden; }
-.top-btn-text { font-size: 10px; font-weight: 700; line-height: 1; }
 .top-btn.brain-btn {
   background: color-mix(in srgb, var(--pal-blue) 33%, #fff);
   border-color: var(--pal-blue);
@@ -541,7 +538,14 @@ select:focus-visible {
 @media (max-width: 380px) { .home-cruise-icons { grid-template-columns: repeat(3, 38px); gap: 6px; } .home-cruise-icons .cruise-ship, .home-cruise-icons .cruise-extra { width: 38px; height: 38px; } }
 /* Home: the shot reminder's Skip, and the meds card's two icons. */
 .shot-reminder-row .shot-skip-btn { margin-left: 4px; flex-shrink: 0; }
-.home-meds-card .day-todo-row { border-bottom: 0; }
+.home-icon-card { display: flex; align-items: flex-start; gap: 10px; }
+.home-icon-card-center { align-items: center; }
+.home-icon-card-icon { flex-shrink: 0; display: flex; align-items: center; }
+.home-icon-card-icon .title-icon { margin: 0; vertical-align: baseline; }
+.home-icon-card-body { flex: 1; min-width: 0; font-size: 13px; }
+.home-icon-card-body .day-todo-text, .home-icon-card-body .todo-meta { font-size: 13px; }
+.home-icon-card-total { font-size: 12px; color: var(--text-muted); margin-bottom: 2px; }
+.home-icon-card-body .day-todo-row:last-child { border-bottom: 0; }
 .meds-card-icons { display: inline-flex; gap: 6px; margin-left: auto; flex-shrink: 0; }
 .meds-card-icon { width: 26px; height: 26px; object-fit: contain; }
 /* A safety net: anything marked edit-only takes no room in View mode. */
@@ -610,9 +614,9 @@ body { background: var(--bg); }
   .book-tab::before { top: 0; left: 20%; right: 20%; height: 3px; border-radius: 0 0 3px 3px; }
   .book-tab-sticker { width: 24px; height: 24px; }
   .book-tab-label { font-size: 10px; letter-spacing: 0; }
-  .app { padding-bottom: calc(var(--phone-tabs-h) + var(--care-dock-h) + var(--safe-bottom)); }
+  .app { padding-bottom: calc(var(--phone-tabs-h) + var(--safe-bottom)); }
 
-  body .cleaning-picker-sheet { bottom: calc(var(--phone-tabs-h) + var(--care-dock-h) + var(--safe-bottom) + 10px); }
+  body .cleaning-picker-sheet { bottom: calc(var(--phone-tabs-h) + var(--safe-bottom) + 10px); }
 }
 
 @media (min-width: 800px) {
@@ -859,15 +863,12 @@ body { background: var(--bg); }
 .paycheck-pool-row.next-month {
   background: #fff8e8; border-color: rgba(170,130,40,0.35);
 }
-.paycheck-pool-chip {
-  font-size: 9.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
-  padding: 1px 6px; border-radius: 999px;
-  background: var(--pal-yellow); color: #6b5400;
-  border: 1px solid rgba(170,130,40,0.3);
-  margin-left: 4px;
-}
 .paycheck-pool { margin-bottom: 14px; }
 .paycheck-pool-total { font-size: 14px; font-weight: 800; color: var(--espresso); margin-left: auto; }
+/* The envelope sits beside the total, never over it. */
+.paycheck-pool-total { flex-shrink: 0; }
+.paycheck-pool .card-title-row > .theme-corner { position: static; --sticker-size: 34px; margin-left: auto; flex-shrink: 0; transform: rotate(8deg); }
+.paycheck-pool .card-title-row > .theme-corner + .paycheck-pool-total { margin-left: 0; }
 .paycheck-pool-hint { font-size: 13px; color: var(--text-muted); margin: 4px 0 10px; }
 .paycheck-pool-list { display: flex; flex-direction: column; gap: 6px; }
 .paycheck-pool-row {
@@ -1110,13 +1111,6 @@ body { background: var(--bg); }
 .ff-item .paycheck-row-amt-input { width: 64px; font-size: 13px; }
 .ff-item.has-edit { align-items: center; }
 .ff-item-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
-.ff-item-del {
-  width: 28px; height: 28px; padding: 0; border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(192,40,40,0.35); background: var(--bg-card); color: var(--danger);
-  font-size: 16px; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent;
-}
-.ff-item-del:hover { background: rgba(192,40,40,0.08); }
 .ff-item.paid .paycheck-row-amt-edit { opacity: 0.5; }
 
 /* ── Credit tab ── */
@@ -1170,8 +1164,6 @@ body { background: var(--bg); }
 .paycheck-card-totals > div { display: flex; flex-direction: column; }
 .paycheck-card-totals span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; color: var(--text-muted); font-weight: 700; }
 .paycheck-card-totals strong { font-size: 16px; font-weight: 800; color: var(--espresso); margin-top: 2px; }
-.paycheck-card-totals .total-remaining strong { color: var(--success, #4c8f61); }
-.paycheck-card-totals .total-remaining.over strong { color: var(--danger); }
 
 /* Long-press drag visuals. */
 .paycheck-drag-ghost {
@@ -2403,43 +2395,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
   color: var(--text-secondary); font-size: 15px; cursor: pointer;
 }
 
-/* ══ Gentle tools: Bare Minimum Day + Hard Day (Home), Dopamine Menu,
-   Thought Reset + Daily Journal (Notes). ══ */
-/* Bare Minimum Day, Hard Day and Dopamine Menu buttons: cards under the
-   section buttons on wide screens, a row just above the bottom bar on
-   phones. Text only until their icons are picked. */
-:root { --care-dock-h: 0px; }
-.care-tab-sub { font-size: 11.5px; color: var(--text-muted); line-height: 1.2; font-variant-numeric: tabular-nums; }
-.care-dock { display: none; }
-@media (min-width: 800px) {
-  .book-tab.care-tab { padding: 12px 8px 10px; gap: 3px; }
-  .book-tab.care-tab .book-tab-label {
-    font-size: 14px; line-height: 1.15; text-align: center;
-    white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere;
-  }
-  .book-tab.care-tab.lead { margin-top: 8px; }
-  .book-tab.care-tab.on { background: var(--success-light); }
-}
-@media (max-width: 799px) {
-  .book-tab.care-tab { display: none; }
-  .care-dock {
-    position: fixed; left: 0; right: 0; z-index: 189;
-    bottom: calc(var(--phone-tabs-h) + var(--safe-bottom)); height: var(--care-dock-h);
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 7px 8px;
-    background: var(--bg); border-top: 1px solid var(--border-soft);
-  }
-}
-.care-dock-btn {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0;
-  padding: 2px 4px; border-radius: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  border: 1px solid var(--border-soft); border-top: 3px solid var(--tab-color, var(--nude));
-  background: var(--bg-card); color: var(--espresso); box-shadow: var(--shadow-sm);
-  font-family: var(--font-display); font-size: 13px; line-height: 1.1; text-align: center;
-}
-.care-dock-btn > span { max-width: 100%; overflow-wrap: anywhere; }
-.care-dock-btn small { font-family: var(--font-body); font-size: 10.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.care-dock-btn.on { background: var(--success-light); }
-.care-dock-btn:active { transform: scale(0.97); }
+/* ══ Gentle tools: Bare Minimum Day (Home), Dopamine Menu (Personal), Daily Journal (Notes). ══ */
 /* Bare Minimum checklist */
 .bmd-card { border-top: 4px solid var(--pal-green-strong); }
 .bmd-count { font-size: 13px; font-weight: 700; color: var(--text-muted); flex-shrink: 0; }
@@ -2451,20 +2407,8 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 .care-muted { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; overflow-wrap: anywhere; }
 .care-hint { font-size: 12.5px; color: var(--text-muted); line-height: 1.35; }
 .care-empty { font-size: 13.5px; color: var(--text-muted); padding: 4px 0; }
-/* Hard Day sheet */
-.care-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
-.care-sheet-head .modal-title { margin-bottom: 0; }
 .care-intro { font-size: 14.5px; color: var(--text-secondary); margin-bottom: 6px; }
-.care-section { padding: 14px 0 12px; border-top: 1px solid var(--border-soft); }
-.care-section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; min-width: 0; }
-.care-section-head > div { min-width: 0; }
-.care-section-title { font-family: var(--font-display); font-size: 17px; color: var(--espresso); line-height: 1.25; }
-.care-list { list-style: none; display: grid; gap: 6px; }
-.care-list li {
-  padding: 8px 12px; border-radius: var(--radius-sm); background: var(--bg-input);
-  font-size: 15px; color: var(--text); overflow-wrap: anywhere;
-}
-.care-list.soft li { background: transparent; border: 1px dashed var(--border); color: var(--text-secondary); }
+
 /* Editing a list: one input per item, then an add row */
 .care-editor { display: grid; gap: 6px; }
 .care-editor-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
@@ -2476,88 +2420,13 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 .care-cost-btn.on { border-style: solid; border-color: var(--pal-green-strong); background: var(--pal-green); color: #3A2F28; }
 .care-editor .day-todo-add { margin-top: 2px; }
 /* Reach out */
-.care-people { display: grid; gap: 6px; }
-.care-person {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0;
-  padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-input);
-  color: var(--text); text-decoration: none; -webkit-tap-highlight-color: transparent;
-}
-.care-person b { font-size: 15.5px; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
-.care-person span { font-size: 13px; color: var(--espresso); font-weight: 700; flex-shrink: 0; }
-.care-person-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 30px; gap: 6px; align-items: center; }
-.care-person-edit .modal-input { padding: 8px 10px; min-width: 0; }
-.care-person-add { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 36px; gap: 6px; margin-top: 4px; }
-.care-person-add .modal-input { padding: 8px 10px; min-width: 0; }
-.care-person-add button {
-  width: 36px; height: 36px; border-radius: 10px; border: 0; background: var(--espresso); color: #fff;
-  font-size: 19.5px; line-height: 1; cursor: pointer; align-self: center;
-}
-.care-msg { display: block; margin-top: 10px; }
-.care-msg .text-area { margin-top: 4px; }
+
 /* Grounding */
 .care-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .care-choice .cat-btn { padding: 10px 8px; border-radius: var(--radius-sm); font-size: 14.5px; }
-.ground-panel { margin-top: 10px; padding: 16px 12px; border-radius: var(--radius); background: var(--bg-input); text-align: center; }
-.ground-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
-.ground-actions .routine-link-btn { padding: 7px 16px; font-size: 13.5px; }
-.breath-box {
-  position: relative; width: 160px; height: 160px; margin: 8px auto 6px;
-  border: 3px solid var(--border); border-radius: 16px;
-  display: flex; align-items: center; justify-content: center;
-}
-.breath-box.p0 { border-top-color: var(--pal-blue-strong); }
-.breath-box.p1 { border-right-color: var(--pal-blue-strong); }
-.breath-box.p2 { border-bottom-color: var(--pal-blue-strong); }
-.breath-box.p3 { border-left-color: var(--pal-blue-strong); }
-.breath-fill {
-  position: absolute; inset: 18px; border-radius: 12px; background: var(--pal-blue); opacity: 0.5;
-  transform: scale(0.45); transition: transform 4s linear;
-}
-.breath-box.p0 .breath-fill, .breath-box.p1 .breath-fill { transform: scale(1); }
-.breath-dot {
-  position: absolute; left: 0; top: 0; width: 16px; height: 16px; margin: -9.5px 0 0 -9.5px;
-  border-radius: 50%; background: var(--pal-blue-strong); box-shadow: 0 0 0 3px var(--bg-input);
-  transition: left 4s linear, top 4s linear;
-}
-.breath-box.p0 .breath-dot { left: 100%; top: 0; }
-.breath-box.p1 .breath-dot { left: 100%; top: 100%; }
-.breath-box.p2 .breath-dot { left: 0; top: 100%; }
-.breath-box.p3 .breath-dot { left: 0; top: 0; }
-.breath-text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
-.breath-phase { font-family: var(--font-display); font-size: 20px; color: var(--text); line-height: 1.2; }
-.breath-count { font-size: 34px; font-weight: 800; color: var(--text); line-height: 1.1; min-height: 37px; font-variant-numeric: tabular-nums; }
-@media (prefers-reduced-motion: reduce) {
-  .breath-fill, .breath-dot { transition: none; }
-  .breath-dot { display: none; }
-  .breath-fill { transform: scale(0.75) !important; }
-}
-.senses-progress { font-size: 12px; font-weight: 700; color: var(--text-muted); }
-.senses-num { font-family: var(--font-display); font-size: 46px; color: var(--espresso); line-height: 1.1; }
-.senses-prompt { font-size: 16px; color: var(--text); margin: 2px 0 12px; }
-.senses-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 8px; }
-.senses-dot {
-  width: 36px; height: 36px; border-radius: 50%; padding: 0; cursor: pointer;
-  border: 2px dashed var(--border); background: var(--bg-card);
-  display: inline-flex; align-items: center; justify-content: center;
-}
-.senses-dot svg { width: 16px; height: 16px; stroke: #3A2F28; stroke-width: 2.5; opacity: 0; }
-.senses-dot.on { border-style: solid; border-color: var(--pal-blue-strong); background: var(--pal-blue); }
-.senses-dot.on svg { opacity: 1; }
-.care-on-note { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--success-light); color: var(--text); font-size: 14.5px; }
-.care-bmd-btn { margin-top: 0; }
+
 /* Crisis lines: plain and calm */
-.crisis-box { margin-top: 6px; padding: 14px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-input); }
-.crisis-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
-.crisis-line { padding: 10px 0 2px; }
-.crisis-line + .crisis-line { border-top: 1px solid var(--border-soft); margin-top: 8px; }
-.crisis-name { font-size: 15px; font-weight: 700; color: var(--text); }
-.crisis-how { font-size: 13.5px; color: var(--text-secondary); margin: 2px 0 8px; }
-.crisis-links { display: flex; flex-wrap: wrap; gap: 6px; }
-.crisis-links a {
-  display: inline-block; padding: 7px 14px; border-radius: 999px; max-width: 100%; overflow-wrap: anywhere;
-  border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
-  font-size: 14px; font-weight: 700; text-decoration: none;
-}
+
 /* A quiet message along the bottom (the dessert timer uses it) */
 .care-toast {
   position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 20px); z-index: 9990;
@@ -2569,7 +2438,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 }
 .care-toast > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .care-toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-@media (max-width: 799px) { .care-toast { bottom: calc(var(--phone-tabs-h) + var(--care-dock-h) + var(--safe-bottom) + 10px); } }
+@media (max-width: 799px) { .care-toast { bottom: calc(var(--phone-tabs-h) + var(--safe-bottom) + 10px); } }
 @media (prefers-reduced-motion: reduce) { .care-toast { transition: opacity 0.2s ease, visibility 0.2s; } }
 /* Notes: collapsible sections under Brainstorm */
 .notes-care-intro { font-size: 14px; color: var(--text-secondary); margin: 6px 0 12px; }
@@ -2599,24 +2468,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 .dm-dessert-side { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .dm-timer { font-size: 14px; font-weight: 800; color: var(--espresso); font-variant-numeric: tabular-nums; }
 /* Thought Reset + Daily Journal forms */
-.tr-form { display: grid; gap: 16px; }
-.tr-step { min-width: 0; }
-.tr-step-label { font-size: 14.5px; font-weight: 700; color: var(--espresso); margin-bottom: 6px; }
-.tr-step .care-section-head { margin-bottom: 0; align-items: center; }
-.tr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.tr-chip {
-  max-width: 100%; padding: 5px 11px; border-radius: 999px; text-align: left; cursor: pointer;
-  border: 1px dashed var(--border); background: transparent; color: var(--text-secondary); font-size: 13.5px;
-}
-.tr-chip:active { background: var(--espresso-light); }
-.tr-traps { display: grid; gap: 6px; }
-.tr-trap {
-  display: block; width: 100%; text-align: left; padding: 9px 12px; cursor: pointer;
-  border-radius: var(--radius-sm); border: 1.5px solid var(--border-soft); background: var(--bg-input); color: var(--text);
-}
-.tr-trap b { display: block; font-size: 14.5px; }
-.tr-trap span { display: block; font-size: 12.5px; color: var(--text-muted); line-height: 1.35; }
-.tr-trap.active { border-color: var(--espresso); background: var(--espresso-light); }
+
 .care-scale { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; }
 .care-scale button {
   min-height: 38px; padding: 0; border-radius: 10px; cursor: pointer;
@@ -2650,7 +2502,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 }
 .care-more { margin: 8px 0 0; }
 .dj-form { display: grid; gap: 10px; }
-.dj-form .tr-step-label { margin-bottom: 4px; }
+
 .dj-prompt { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--pal-purple); color: #3A2F28; overflow-wrap: anywhere; }
 .dj-prompt small { display: block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; }
 .dj-prompt p { font-size: 16px; margin-top: 2px; }
@@ -2673,14 +2525,8 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 .bmd-water svg { width: 15px; height: 26px; }
 .check-item.checked .bmd-item-icon { opacity: 0.45; }
 .care-title-icon { --sticker-size: 24px; margin-right: 6px; vertical-align: -5px; display: inline-block; }
-.care-sheet-title { display: flex; align-items: center; gap: 8px; }
-.care-sheet-icon { --sticker-size: 30px; }
-.care-btn-icon { --sticker-size: 20px; display: inline-block; vertical-align: -5px; margin-right: 6px; }
+
 .care-timer-icon { --sticker-size: 20px; }
-.care-dock-label { display: inline-flex; align-items: center; justify-content: center; gap: 4px; max-width: 100%; min-width: 0; }
-.care-dock-label > span { min-width: 0; overflow-wrap: anywhere; }
-.care-dock-icon { --sticker-size: 20px; flex-shrink: 0; }
-@media (min-width: 800px) { .book-tab.care-tab .care-tab-icon { width: 36px; height: 36px; } }
 
 /* ── Typography hierarchy: bold titles, regular body (weight + size only; no colors) ── */
 :root { --fw-title: 700; --fw-body: 400; }
@@ -3381,9 +3227,6 @@ function normalizeBillCategory(bill) {
   return 'Other';
 }
 
-/* Accounts that aren't used any more: they're taken off the accounts list,
-   and a bill still marked as paid from one is paid from checking. */
-const RETIRED_ACCOUNTS = /***REMOVED***|cash\s*app/i;
 const CHECKING_ACCOUNT_NAME = 'Checking Account';
 
 function normalizeBillRecord(bill) {
@@ -3398,7 +3241,7 @@ function normalizeBillRecord(bill) {
     amount: Number(bill.amount || 0),
     day: Math.max(1, Math.min(31, parseInt(bill.day, 10) || 1)),
     category: normalizeBillCategory(bill),
-    source: RETIRED_ACCOUNTS.test(bill.source || '') ? CHECKING_ACCOUNT_NAME : (bill.source || ''),
+    source: bill.source || '',
     note: bill.note || '',
     paysAccountId: bill.paysAccountId || '',
     frequency,
@@ -3588,13 +3431,10 @@ const IMG_ICONS = {
   zoom: 'online-meeting',
   personal: null,            // schedule-svgrepo-com.svg removed
   syringe: 'syringe',
-  // Gentle tools (Bare Minimum Day, Hard Day, Dopamine Menu, Notes)
+  // Gentle tools (Bare Minimum Day, Dopamine Menu, Notes)
   bareMinimum: 'minimum',
-  hardDay: 'hardday',
-  thoughtReset: 'mental-health',
   dailyJournal: 'notebook',
   shower: 'shower',          // stand-in for shower-head.png
-  dopamineMenu: 'heart-gift',
   meds: 'capsules',
   senses: 'senses',
   reachOut: 'reachout',
@@ -3602,8 +3442,6 @@ const IMG_ICONS = {
   washFace: 'face',
   timer: 'timer',
   boxBreathing: 'lotus',
-  careHelps: 'helps',
-  careEasy: 'teddy-bear',
   // Dopamine Menu course headings (keys are the course ids)
   appetizers: 'bagel',
   mains: 'hot-dog',
@@ -3774,29 +3612,8 @@ function isPrioritySyncKey(key) {
     || /^gnd-bills-\d{4}-\d{1,2}$/.test(key) || /^gnd-income-received-/.test(key);
 }
 
-/* Health, meal and grocery data was removed from the app along with its
-   pages. Its keys are deleted on load (purgeRemovedHealthData) and never
-   synced, so no device can push them back or pull them in. */
-const REMOVED_DATA_KEYS = new Set(['gnd-meal-settings', 'gnd-meal-prep-plan', 'gnd-grocery-checked', 'gnd-grocery-days']);
-function isRemovedDataKey(key) {
-  const base = String(key || '').replace(/(_ts|_dirty)$/, '');
-  return REMOVED_DATA_KEYS.has(base) || /^gnd-\d{4}-\d{2}-\d{2}-(health|meallog|autodone)$/.test(base);
-}
-function purgeRemovedHealthData() {
-  const doomed = [];
-  for (let i = 0; i < localStorage.length; i++) {
-    const k = localStorage.key(i);
-    if (!k) continue;
-    const base = k.startsWith(SYNC_BASE_PREFIX) ? k.slice(SYNC_BASE_PREFIX.length)
-      : k.startsWith(SYNC_TIME_PREFIX) ? k.slice(SYNC_TIME_PREFIX.length) : k;
-    if (isRemovedDataKey(base)) doomed.push(k);
-  }
-  doomed.forEach(k => { try { localStorage.removeItem(k); } catch {} });
-  doomed.forEach(k => syncQueue.delete(k));
-}
-
 function isSyncStorageKey(key) {
-  return key.startsWith('gnd-') && !key.endsWith('_ts') && !key.endsWith('_dirty') && key !== 'gnd-supabase' && !isRemovedDataKey(key);
+  return key.startsWith('gnd-') && !key.endsWith('_ts') && !key.endsWith('_dirty') && key !== 'gnd-supabase';
 }
 
 function dirtyFlagKey(key) {
@@ -4756,11 +4573,6 @@ function getAccounts() {
       lsSeed('gnd-accounts-seeded', true);
     }
   }
-  // Retired accounts are no longer used.
-  if (Array.isArray(accounts) && accounts.some(a => RETIRED_ACCOUNTS.test(a?.name || ''))) {
-    accounts = accounts.filter(a => !RETIRED_ACCOUNTS.test(a?.name || ''));
-    saveAccounts(accounts);
-  }
   return accounts;
 }
 function saveAccounts(a) {
@@ -4874,14 +4686,11 @@ function getTimeGreeting() {
 }
 
 function formatDate(d) { return (d || new Date()).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
-/* Day of the weekly shot reminder (0=Sun … 6=Sat): Tuesdays, from
-   SHOT_TUESDAYS_FROM on. Days before that keep the old Friday, so past
-   weeks on the calendar (and their check marks) stay where they were. */
-const SHOT_DOW = 5; // Friday (moved back from Tuesday)
-const SHOT_TUESDAYS_FROM = '2026-12-01';
-const SHOT_DOW_BEFORE = 5;
-function shotDowFor(date) { return localDateKey(date) < SHOT_TUESDAYS_FROM ? SHOT_DOW_BEFORE : SHOT_DOW; }
-function isShotDay(date = new Date()) { return date.getDay() === shotDowFor(date); }
+/* The weekly shot reminder falls on Fridays. Reminders start from
+   SHOT_REMINDERS_FROM; earlier weeks never get one. */
+const SHOT_DOW = 5; // Friday (0=Sun … 6=Sat)
+const SHOT_REMINDERS_FROM = '2026-12-01';
+function isShotDay(date = new Date()) { return date.getDay() === SHOT_DOW; }
 
 function ordinal(n) { const s = ['th','st','nd','rd']; const v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); }
 
@@ -4967,7 +4776,7 @@ function setAppMode(mode) {
     closeCleaningPicker();
     routineEditing.morning = false;
     routineEditing.evening = false;
-    [...careEditing].forEach(listId => { if (!careListInNotes(listId)) careEditing.delete(listId); });
+    careEditing.clear();
   }
   renderActivePage();
   const day = document.getElementById('day-modal');
@@ -5003,8 +4812,6 @@ const EDIT_ONLY_ACTIONS = [
   'addCreditEstimate', 'updateCreditEstimate', 'removeCreditEstimate', 'setCreditEstimateFreq', 'toggleCreditSkip',
   // Cruise page
   'openCruiseImport', 'importCruisePlanFile', 'importCruisePlan', 'setCruiseField', 'setCruiseMilestone', 'setCruisePaySchedule', 'addCruisePayment',
-  // Hard Day people and message
-  'addHardDayPerson', 'updateHardDayPerson', 'removeHardDayPerson', 'saveHardDayMessage',
 ];
 function editModeNeeded() {
   if (typeof showCareToast === 'function') showCareToast('Switch to Edit to change this.', 1800);
@@ -5572,7 +5379,6 @@ function paycheckOtherExtras(instance) {
 
 /* Home: the day at a glance, with What to do when at the top under the
    greeting. Sections that fold up work like the Routines page. */
-const HOME_SECTIONS_KEY = 'device-home-open';
 /* Dropdowns always start closed on every load (nothing is saved between visits). */
 const homeOpenState = { todo: false, bills: false, week: false, notes: false };
 function getHomeOpen() { return homeOpenState; }
@@ -5611,7 +5417,7 @@ function renderHome() {
   </div>`;
   if (bmd) {
     html += buildBareMinimumCard(dk);
-    html += buildHomeShotReminder(dk);
+    html += buildHomeShotReminder(dk, false);
     html += homeSection('everything', 'Everything else', '', buildTodayTodoBody(dk).html + buildTodayTimeList(dk) + buildTodayNotesCard(dk), 'todayTab');
   } else {
     html += buildTodayTimeList(dk);
@@ -5619,7 +5425,6 @@ function renderHome() {
     html += buildHomeFreeTimes(dk);
     html += mode === 'morning' ? buildHomeMorning(dk) : mode === 'day' ? buildHomeDay(dk) : buildHomeEvening(dk);
     html += buildHomeShotReminder(dk);
-    html += buildHomeMedsCard(dk);
     html += buildHomeBillsToCheck(dk);
     html += buildHomeCruiseButton();
     if (isEditMode()) {
@@ -5782,6 +5587,13 @@ function freeTimesForDate(dk) {
   if (dayEnd - t >= FREE_TIME_MIN_MINUTES) free.push({ s: t, e: dayEnd });
   return free.filter(f => f.e - f.s >= FREE_TIME_MIN_MINUTES);
 }
+/* Free time and Reminder: always open. Icon on the left, smaller text beside it. */
+function homeIconCard(extraClass, iconHtml, bodyHtml) {
+  return `<div class="card theme-card home-icon-card ${extraClass}">
+    <div class="home-icon-card-icon">${iconHtml}</div>
+    <div class="home-icon-card-body">${bodyHtml}</div>
+  </div>`;
+}
 function buildHomeFreeTimes(dk) {
   const free = freeTimesForDate(dk);
   const total = free.reduce((sum, f) => sum + f.e - f.s, 0);
@@ -5789,7 +5601,8 @@ function buildHomeFreeTimes(dk) {
       <span class="day-todo-text">${esc(shortTimeRange(f.s, f.e))}</span>
       <span class="todo-meta">${esc(minutesLabel(f.e - f.s))}</span>
     </div>`).join('');
-  return homeSecCard('free', '', `${themeIcon('freeTime', 'title-icon title-icon-lg')}<span class="sr-only">Free time today</span>`, total ? `<span class="due-list-left">${esc(minutesLabel(total))} total</span>` : '', rows || '<div class="day-panel-empty">No open stretches left today.</div>');
+  const head = total ? `<div class="home-icon-card-total">${esc(minutesLabel(total))} total</div>` : '';
+  return homeIconCard('home-free-card', `${themeIcon('freeTime', 'title-icon title-icon-lg')}<span class="sr-only">Free time today</span>`, head + (rows || '<div class="day-panel-empty">No open stretches left today.</div>'));
 }
 
 /* One routine step at a time: Done checks it off, Skip shows the next one
@@ -5919,9 +5732,8 @@ function buildHomeEvening(dk) {
 /* ── Weekly shot reminder on Home ──
    Today's shot (on a shot day) and any missed one, each with its own date,
    until it's done or skipped. Both work in View mode. */
-function buildHomeShotReminder(dk) {
+function buildHomeShotReminder(dk, withMeds = true) {
   const dates = openShotDates(dk);
-  if (!dates.length) return '';
   const rows = dates.map(k => {
     const when = k === dk ? 'Today' : dateFromKey(k).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
     return `<div class="day-todo-row todo-row shot-reminder-row">
@@ -5930,8 +5742,9 @@ function buildHomeShotReminder(dk) {
       <span class="todo-meta">${esc(when)}</span>
       <button class="today-add-btn shot-skip-btn" type="button" onclick="skipShot('${attr(k)}')" aria-label="Skip ${attr(SHOT_LABEL)}, ${attr(when)}">Skip</button>
     </div>`;
-  }).join('');
-  return homeSecCard('reminder', 'home-shot-card', `${themeIcon('reminder', 'title-icon title-icon-lg title-icon-xl')}<span class="sr-only">Reminder</span>${urgentPair(dates.length === 1 && dates[0] === dk ? 'Due today' : 'Due today or overdue')}`, '', rows);
+  }).join('') + (withMeds ? buildHomeMedsRow(dk) : '');
+  if (!rows) return '';
+  return homeIconCard('home-shot-card home-icon-card-center', `${themeIcon('reminder', 'title-icon title-icon-lg title-icon-xl')}<span class="sr-only">Reminder</span>`, rows);
 }
 
 /* ── Take your meds ──
@@ -5947,16 +5760,14 @@ function toggleMedsCard() {
   lsSave(MEDS_CARD_KEY, { takenOn: medsTakenOn(dk) ? '' : dk });
   renderActivePage();
 }
-function buildHomeMedsCard(dk) {
+function buildHomeMedsRow(dk) {
   const done = medsTakenOn(dk);
   const icons = [MEDS_CARD_ICON_1, MEDS_CARD_ICON_2].map(id => pngSticker(iconPath(id), 'meds-card-icon')).join('');
-  return `<div class="card theme-card home-meds-card">
-    <div class="day-todo-row todo-row ${done ? 'checked' : ''}">
+  return `<div class="day-todo-row todo-row meds-row ${done ? 'checked' : ''}">
       <button class="day-todo-check" type="button" onclick="toggleMedsCard()" aria-label="${done ? 'Mark not done' : 'Mark done'}: Take your meds">${checkSvg()}</button>
       <span class="day-todo-text">Take your meds</span>
       ${icons ? `<span class="meds-card-icons">${icons}</span>` : ''}
-    </div>
-  </div>`;
+    </div>`;
 }
 
 /* ── Cruise button ──
@@ -6945,10 +6756,6 @@ function blockMinutes(start, end, noEndMinutes = 30) {
 /* First free `duration`-minute start between dayStart and dayEnd, stepping
    by half hours, or null when the day is full. (Kept for the scheduler's
    conflict checks.) */
-function findFreeStart(blocks, duration, dayStart, dayEnd) {
-  const busy = blocks.filter(b => !b.allDay && b.time).map(b => blockMinutes(b.time, b.end, 15));
-  return freeStartsInDay(busy, duration, dayStart, dayEnd)[0] ?? null;
-}
 /* Every start where `duration` minutes fit between dayStart and dayEnd
    without touching a busy span ({s, e} minutes): the half hours, plus (with
    `afterBusy`) the moment each busy span ends. Earliest first. Ending
@@ -7028,10 +6835,10 @@ function setShotStatus(dateKey, status) {
 }
 function completeShot(dateKey) { setShotStatus(dateKey, 'done'); }
 function skipShot(dateKey) { setShotStatus(dateKey, 'skipped'); }
-/* Shot days from SHOT_TUESDAYS_FROM through today that are still open. */
+/* Shot days from SHOT_REMINDERS_FROM through today that are still open. */
 function openShotDates(dk = todayKey()) {
   const out = [];
-  let d = dateFromKey(SHOT_TUESDAYS_FROM);
+  let d = dateFromKey(SHOT_REMINDERS_FROM);
   while (d.getDay() !== SHOT_DOW) d = addDays(d, 1);
   for (; localDateKey(d) <= dk; d = addDays(d, 7)) {
     const k = localDateKey(d);
@@ -9200,7 +9007,7 @@ function getIncomeSources() {
   }
   let migrated = false;
   sources.forEach(src => {
-    // No account, or one that's been taken off the list (e.g. ***REMOVED***): checking.
+    // No account, or one that's been taken off the list: checking.
     if (defaultAcct && !accts.some(a => a.id === src.accountId)) { src.accountId = defaultAcct; migrated = true; }
     if (!src.schedule) { src.schedule = 'monthly'; migrated = true; }
     if (src.schedule === 'monthly' && !src.day) { src.day = 1; migrated = true; }
@@ -9500,11 +9307,7 @@ function submitCreditCardField(card, field, rawValue, shown) {
 /* Regular card spending that isn't a bill, e.g. gas every other Friday.
    Each one repeats weekly, every 2 weeks or monthly from its start date. */
 function getCreditEstimates() {
-  let list = ls('gnd-credit-estimates', null);
-  if (list === null) {
-    list = [{ id: 'est-gas', name: 'Gas fill-up', amount: 120, card: 'Capital One', start: '2026-10-16', freq: 'biweekly', everyDays: 14 }];
-    lsSeed('gnd-credit-estimates', list);
-  }
+  const list = ls('gnd-credit-estimates', []);
   return Array.isArray(list) ? list : [];
 }
 function saveCreditEstimates(list) { lsSave('gnd-credit-estimates', list); }
@@ -10890,8 +10693,8 @@ function renderMoneyPaychecks() {
         ${editOnly(`<button class="cleaning-assign-btn" type="button" onclick="pickPaycheckForBill('${attr(o.occId)}')">Assign</button>`)}
       </div>`;
   };
-  const poolCard = (title, hint, list, total) => `<div class="card theme-card paycheck-pool">${themeIcon('bill', 'theme-corner')}
-      <div class="card-title-row"><div class="card-title">${title}</div><div class="paycheck-pool-total">${formatMoney(total)}</div></div>
+  const poolCard = (title, hint, list, total) => `<div class="card theme-card paycheck-pool">
+      <div class="card-title-row"><div class="card-title">${title}</div>${themeIcon('bill', 'theme-corner')}<div class="paycheck-pool-total">${formatMoney(total)}</div></div>
       <div class="paycheck-pool-hint">${hint}</div>
       <div class="paycheck-pool-list">${list.sort((a, b) => a.date - b.date).map(poolRow).join('')}</div>
     </div>`;
@@ -11623,22 +11426,17 @@ function hideLoadingScreen() {
 }
 
 /* ═══════════════════════ GENTLE TOOLS ═══════════════════════
-   Bare Minimum Day and the Hard Day card (Home); the Dopamine Menu,
-   Thought Reset and Daily Journal (Notes); two extra lines in the Sunday
-   Weekly Reset. All of it is new. The rest of the app calls in through a
+   Bare Minimum Day (Home); the Dopamine Menu (Personal tab) and Daily
+   Journal (Notes); two extra lines in the Sunday Weekly Reset. The rest of the app calls in through a
    few small hooks, and with Bare Minimum Day off nothing else changes. */
 
 function careId() { return `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`; }
 
 /* ── Editable lists ──
-   Hard Day "Things that help" and "Go easy on", the Thought Reset
-   starters, and the four Dopamine Menu courses. Each item is
+   The four Dopamine Menu courses. Each item is
    { id, text, cost } — cost (the "$" tag) only shows on the menu.
    The starting lists are only defaults; everything is edited in the app. */
 const CARE_LISTS = {
-  helps: { key: 'gnd-hardday-helps', seed: ['Get outside', 'Go to the gym', 'Shower, bath, or nap', 'Read, journal, or watch a movie', 'Go out for coffee or a sweet treat'] },
-  easy: { key: 'gnd-hardday-go-easy', seed: ['Doomscrolling', 'Isolating', 'Skipping meals'] },
-  starters: { key: 'gnd-thought-starters', seed: ["I'm behind on everything", "I'm not doing enough", 'I always mess this up', "Everyone's disappointed in me", "I'll never get it together"] },
   appetizers: { key: 'gnd-dopamine-appetizers', seed: ['Step outside for 5 minutes', 'Play a favorite song', 'Stretch', 'Make a coffee', 'Text a friend'] },
   mains: { key: 'gnd-dopamine-mains', seed: ['Gym', 'Read', 'Watch a movie', ['Go out for coffee', true], 'Take a bath', 'Walk somewhere'] },
   sides: { key: 'gnd-dopamine-sides', seed: ['Podcast', 'Music playlist', 'A show in the background'] },
@@ -11658,10 +11456,7 @@ function getCareList(listId) {
 function saveCareList(listId, items) { lsSave(CARE_LISTS[listId].key, items); }
 
 const careEditing = new Set();
-/* Lists shown on the Notes page, which stays editable in View mode too. */
-const CARE_LISTS_IN_NOTES = new Set(['starters']);
-function careListInNotes(listId) { return CARE_LISTS_IN_NOTES.has(listId); }
-function careListEditable(listId) { return isEditMode() || careListInNotes(listId); }
+function careListEditable() { return isEditMode(); }
 function toggleCareEdit(listId) {
   if (!careListEditable(listId)) { editModeNeeded(); return; }
   if (careEditing.has(listId)) careEditing.delete(listId); else careEditing.add(listId);
@@ -11762,7 +11557,7 @@ function showCareToast(message, holdMs = 0) {
 function hideCareToast() { document.getElementById('care-toast')?.classList.remove('show'); }
 
 /* ── Bare Minimum Day ──
-   Turned on from Home (or the Hard Day card) for today only; it ends at
+   Turned on from Home for today only; it ends at
    midnight on its own. Stored per day as gnd-YYYY-MM-DD-bareminimum =
    { on, at, checks: { meds: true, … }, moved: { chores, school } },
    apart from the routine and med checks. */
@@ -11795,7 +11590,6 @@ function startBareMinimumDay() {
   renderActivePage();
   updateBookTabs();
   refreshDayModalIfOpen();
-  if (isHardDayOpen()) renderHardDay();
 }
 
 /* Each chore moves to tomorrow's to-do list. If tomorrow is next week and
@@ -11912,8 +11706,6 @@ function afterHomeRenderCare() {
   const on = isBareMinimumToday();
   document.getElementById('page-home')?.classList.toggle('bmd-on', on);
   if (on) bareMinimumShownOn = todayKey();
-  // Turned on from another device: bring the buttons up to date too.
-  if (on !== !!document.querySelector('#book-tabs .care-tab.on')) updateBookTabs();
 }
 setInterval(() => {
   if (!bareMinimumShownOn || bareMinimumShownOn === todayKey()) return;
@@ -11922,306 +11714,8 @@ setInterval(() => {
   if (currentTab === 'home') renderHome();
 }, 60000);
 
-/* The three buttons beside the section buttons (wide screens) and in the
-   row above the bottom bar (phones). */
-function careNavItems() {
-  const on = isBareMinimumToday();
-  return [
-    { label: 'Bare Minimum Day', short: 'Bare Minimum', color: 'var(--pal-green-strong)', on, icon: 'bareMinimum',
-      sub: on ? 'On till midnight' : '', onclick: on ? "switchTab('home')" : 'startBareMinimumDay()',
-      aria: on ? 'Bare Minimum Day is on until midnight. Show the checklist' : 'Make today a Bare Minimum Day' },
-    { label: 'Hard Day', short: 'Hard Day', color: 'var(--pal-purple-strong)', icon: 'hardDay', onclick: 'openHardDay()', aria: 'Open the Hard Day card' },
-    { label: 'Dopamine Menu', short: 'Dopamine Menu', color: 'var(--pal-yellow-strong)', icon: 'dopamineMenu', onclick: 'openDopamine()', aria: 'Open the Dopamine Menu',
-      sub: dessertTimer ? dessertTimeLeftText() : '', timer: !!dessertTimer },
-  ];
-}
-function careTabHtml(item, lead = false) {
-  const sub = item.sub ? `<span class="care-tab-sub${item.timer ? ' dm-timer-mini' : ''}">${esc(item.sub)}</span>` : '';
-  return `<button class="book-tab care-tab${item.on ? ' on' : ''}${lead ? ' lead' : ''}" type="button" style="--tab-color:${item.color}" onclick="${item.onclick}" aria-label="${attr(item.aria)}">
-    ${item.icon ? themeIcon(item.icon, 'book-tab-sticker care-tab-icon') : ''}<span class="book-tab-label">${esc(item.label)}</span>${sub}</button>`;
-}
-function careDockBtnHtml(item) {
-  const sub = item.on ? '<small>On</small>' : item.sub ? `<small class="${item.timer ? 'dm-timer-mini' : ''}">${esc(item.sub)}</small>` : '';
-  return `<button class="care-dock-btn${item.on ? ' on' : ''}" type="button" style="--tab-color:${item.color}" onclick="${item.onclick}" aria-label="${attr(item.aria)}">
-    <span class="care-dock-label">${item.icon ? themeIcon(item.icon, 'care-dock-icon') : ''}<span>${esc(item.short)}</span></span>${sub}</button>`;
-}
-
-/* ── Hard Day card ── */
-const HARD_DAY_PEOPLE_KEY = 'gnd-hardday-people';
-const HARD_DAY_MESSAGE_KEY = 'gnd-hardday-message';
-const HARD_DAY_DEFAULT_MESSAGE = 'Hey, having a rough day. Up for a quick call or text?';
-let hardDayGround = null; // null, { kind: 'box' } or { kind: 'senses', step, taps }
-
-function isHardDayOpen() { return !!document.getElementById('hard-day-modal')?.classList.contains('open'); }
-function openHardDay() {
-  stopBoxBreathing();
-  hardDayGround = null;
-  renderHardDay();
-  document.getElementById('hard-day-modal').classList.add('open');
-  const sheet = document.querySelector('#hard-day-modal .modal-sheet');
-  if (sheet) sheet.scrollTop = 0;
-}
-function closeHardDay() {
-  document.getElementById('hard-day-modal')?.classList.remove('open');
-  stopBoxBreathing();
-  hardDayGround = null;
-}
-
-function getHardDayPeople() {
-  const people = ls(HARD_DAY_PEOPLE_KEY, []);
-  return Array.isArray(people) ? people.filter(p => p && p.id) : [];
-}
-function saveHardDayPeople(people) { lsSave(HARD_DAY_PEOPLE_KEY, people); }
-function getHardDayMessage() {
-  const msg = ls(HARD_DAY_MESSAGE_KEY, null);
-  return typeof msg === 'string' && msg.trim() ? msg : HARD_DAY_DEFAULT_MESSAGE;
-}
-function saveHardDayMessage(text) {
-  if (String(text) === getHardDayMessage()) return;
-  lsSave(HARD_DAY_MESSAGE_KEY, String(text));
-}
-function smsHref(phone, body) {
-  const number = String(phone || '').replace(/[^\d+]/g, '');
-  return `sms:${number}${body ? `?&body=${encodeURIComponent(body)}` : ''}`;
-}
-/* Built when tapped, so it carries whatever the message box says now. */
-function hardDaySmsHref(personId) {
-  const person = getHardDayPeople().find(p => p.id === personId);
-  const box = document.getElementById('hard-day-message');
-  const msg = box && box.value.trim() ? box.value : getHardDayMessage();
-  return smsHref(person?.phone, msg);
-}
-function addHardDayPerson(form) {
-  const nameEl = form.querySelector('[name="name"]');
-  const phoneEl = form.querySelector('[name="phone"]');
-  const name = nameEl.value.trim();
-  const phone = phoneEl.value.trim();
-  if (!name) { nameEl.focus(); return; }
-  if (!phone.replace(/\D/g, '')) { phoneEl.focus(); return; }
-  const people = getHardDayPeople();
-  people.push({ id: careId(), name, phone });
-  saveHardDayPeople(people);
-  renderHardDay();
-  document.querySelector('#hard-day-body .care-person-add [name="name"]')?.focus();
-}
-function updateHardDayPerson(id, field, value) {
-  const clean = String(value || '').trim();
-  const people = getHardDayPeople();
-  const person = people.find(p => p.id === id);
-  if (!person || !clean || person[field] === clean) return;
-  person[field] = clean;
-  saveHardDayPeople(people);
-}
-function removeHardDayPerson(id) {
-  saveHardDayPeople(getHardDayPeople().filter(p => p.id !== id));
-  renderHardDay();
-}
-
-function hardDayListSection(listId, title, hint, soft = false, icon = '') {
-  const items = getCareList(listId);
-  const body = careEditing.has(listId) && careListEditable(listId)
-    ? careListEditorHtml(listId)
-    : items.length
-      ? `<ul class="care-list${soft ? ' soft' : ''}">${items.map(i => `<li>${esc(i.text)}</li>`).join('')}</ul>`
-      : `<div class="care-empty">Nothing here yet.${isEditMode() ? ' Tap Edit to add some.' : ''}</div>`;
-  return `<div class="care-section">
-    <div class="care-section-head"><div><div class="care-section-title">${icon ? themeIcon(icon, 'care-title-icon') : ''}${esc(title)}</div><div class="care-hint">${esc(hint)}</div></div>${careEditBtn(listId)}</div>
-    ${body}
-  </div>`;
-}
-function hardDayPeopleSection() {
-  const people = getHardDayPeople();
-  const msg = getHardDayMessage();
-  let body;
-  if (careEditing.has('people') && isEditMode()) {
-    body = `<div class="care-editor">
-      ${people.map(p => `<div class="care-person-edit">
-        <input type="text" class="modal-input" value="${attr(p.name)}" maxlength="60" aria-label="Name" onchange="updateHardDayPerson(${jsArg(p.id)}, 'name', this.value)">
-        <input type="tel" class="modal-input" value="${attr(p.phone)}" maxlength="30" aria-label="Phone number for ${attr(p.name)}" onchange="updateHardDayPerson(${jsArg(p.id)}, 'phone', this.value)">
-        <button class="day-todo-x" type="button" title="Remove" aria-label="Remove ${attr(p.name)}" onclick="removeHardDayPerson(${jsArg(p.id)})">&times;</button>
-      </div>`).join('')}
-    </div>`;
-  } else if (people.length) {
-    body = `<div class="care-people">${people.map(p => `<a class="care-person" href="${attr(smsHref(p.phone, msg))}" onclick="this.href=hardDaySmsHref(${jsArg(p.id)})">
-      <b>${esc(p.name)}</b><span>Text</span></a>`).join('')}</div>`;
-  } else {
-    body = `<div class="care-empty">${isEditMode() ? "Add someone you can text when it's a lot." : 'No one added yet.'}</div>`;
-  }
-  const addForm = isEditMode() && (careEditing.has('people') || !people.length)
-    ? `<form class="care-person-add" onsubmit="event.preventDefault();addHardDayPerson(this)">
-        <input type="text" class="modal-input" name="name" placeholder="Name" maxlength="60" autocomplete="off" aria-label="Name">
-        <input type="tel" class="modal-input" name="phone" placeholder="Phone" maxlength="30" autocomplete="off" aria-label="Phone number">
-        <button type="submit" aria-label="Add person">+</button>
-      </form>`
-    : '';
-  return `<div class="care-section">
-    <div class="care-section-head"><div><div class="care-section-title">${themeIcon('reachOut', 'care-title-icon')}Reach out</div><div class="care-hint">Tap someone to start a text.</div></div>${people.length ? careEditBtn('people') : ''}</div>
-    ${body}${addForm}
-    ${isEditMode() ? `<label class="care-msg"><span class="care-hint">Message (change it any time)</span>
-      <textarea class="text-area" id="hard-day-message" rows="2" maxlength="300" onblur="saveHardDayMessage(this.value)">${esc(msg)}</textarea>
-    </label>` : `<div class="care-msg"><span class="care-hint">Message</span><div>${esc(msg)}</div></div>`}
-  </div>`;
-}
-
-/* Grounding: box breathing or 5-4-3-2-1, picked when you open it. */
-const BOX_PHASES = ['Breathe in', 'Hold', 'Breathe out', 'Hold'];
-const BOX_SECONDS = 4;
-let boxBreath = null; // { phase, count, timer }
-const SENSES_STEPS = [
-  { n: 5, text: 'things you can see' },
-  { n: 4, text: 'things you can hear' },
-  { n: 3, text: 'things you can touch' },
-  { n: 2, text: 'things you can smell' },
-  { n: 1, text: 'thing you can taste' },
-];
-function hardDayGroundingSection() {
-  const kind = hardDayGround?.kind;
-  let panel = '';
-  if (kind === 'box') panel = boxBreathingHtml();
-  if (kind === 'senses') panel = sensesHtml();
-  return `<div class="care-section">
-    <div class="care-section-head"><div><div class="care-section-title">Grounding</div><div class="care-hint">Pick one.</div></div></div>
-    <div class="care-choice">
-      <button class="cat-btn${kind === 'box' ? ' active' : ''}" type="button" aria-pressed="${kind === 'box'}" onclick="startGrounding('box')">${themeIcon('boxBreathing', 'care-btn-icon')}Box breathing</button>
-      <button class="cat-btn${kind === 'senses' ? ' active' : ''}" type="button" aria-pressed="${kind === 'senses'}" onclick="startGrounding('senses')">${themeIcon('senses', 'care-btn-icon')}5-4-3-2-1 senses</button>
-    </div>
-    ${panel}
-  </div>`;
-}
-function startGrounding(kind) {
-  stopBoxBreathing();
-  hardDayGround = kind === 'box' ? { kind } : { kind: 'senses', step: 0, taps: 0 };
-  renderHardDay();
-  if (kind === 'box') startBoxBreathing();
-}
-function stopGrounding() {
-  stopBoxBreathing();
-  hardDayGround = null;
-  renderHardDay();
-}
-function boxBreathingHtml() {
-  const b = boxBreath || { phase: -1, count: BOX_SECONDS };
-  const started = b.phase >= 0;
-  return `<div class="ground-panel">
-    <div class="breath-box${started ? ` p${b.phase}` : ''}" id="breath-box">
-      <div class="breath-fill" aria-hidden="true"></div><div class="breath-dot" aria-hidden="true"></div>
-      <div class="breath-text"><div class="breath-phase" id="breath-phase" aria-live="polite">${started ? BOX_PHASES[b.phase] : 'Get comfy'}</div><div class="breath-count" id="breath-count" aria-hidden="true">${started ? b.count : ''}</div></div>
-    </div>
-    <div class="care-hint">In for 4 · hold 4 · out for 4 · hold 4. Follow the dot.</div>
-    <div class="ground-actions"><button class="routine-link-btn" type="button" onclick="stopGrounding()">Stop</button></div>
-  </div>`;
-}
-function startBoxBreathing() {
-  stopBoxBreathing();
-  boxBreath = { phase: -1, count: BOX_SECONDS, timer: null };
-  // A short beat first, so the dot starts from the corner.
-  boxBreath.timer = setTimeout(() => {
-    if (!boxBreath) return;
-    boxBreath.phase = 0;
-    boxBreath.count = BOX_SECONDS;
-    updateBoxBreathingDom();
-    boxBreath.timer = setInterval(tickBoxBreathing, 1000);
-  }, 800);
-}
-function tickBoxBreathing() {
-  if (!boxBreath) return;
-  if (!isHardDayOpen() || hardDayGround?.kind !== 'box') { stopBoxBreathing(); return; }
-  boxBreath.count -= 1;
-  if (boxBreath.count <= 0) {
-    boxBreath.phase = (boxBreath.phase + 1) % BOX_PHASES.length;
-    boxBreath.count = BOX_SECONDS;
-  }
-  updateBoxBreathingDom();
-}
-function updateBoxBreathingDom() {
-  const box = document.getElementById('breath-box');
-  if (!box || !boxBreath) return;
-  box.classList.remove('p0', 'p1', 'p2', 'p3');
-  if (boxBreath.phase >= 0) box.classList.add(`p${boxBreath.phase}`);
-  const label = boxBreath.phase >= 0 ? BOX_PHASES[boxBreath.phase] : 'Get comfy';
-  const phase = document.getElementById('breath-phase');
-  if (phase && phase.textContent !== label) phase.textContent = label;
-  const count = document.getElementById('breath-count');
-  if (count) count.textContent = boxBreath.phase >= 0 ? boxBreath.count : '';
-}
-function stopBoxBreathing() {
-  if (boxBreath?.timer) { clearTimeout(boxBreath.timer); clearInterval(boxBreath.timer); }
-  boxBreath = null;
-}
-function sensesHtml() {
-  const g = hardDayGround;
-  if (g.step >= SENSES_STEPS.length) {
-    return `<div class="ground-panel">
-      <div class="senses-prompt">That's all five. Take one more slow breath. You're here, right now.</div>
-      <div class="ground-actions"><button class="routine-link-btn" type="button" onclick="startGrounding('senses')">Start over</button><button class="routine-link-btn" type="button" onclick="stopGrounding()">Done</button></div>
-    </div>`;
-  }
-  const s = SENSES_STEPS[g.step];
-  const dots = Array.from({ length: s.n }, (_, i) =>
-    `<button type="button" class="senses-dot${i < g.taps ? ' on' : ''}" aria-pressed="${i < g.taps}" aria-label="Noticed ${i + 1} of ${s.n}" onclick="tapSense(${i})">${checkSvg()}</button>`).join('');
-  return `<div class="ground-panel">
-    <div class="senses-progress">Step ${g.step + 1} of ${SENSES_STEPS.length}</div>
-    <div class="senses-num" aria-hidden="true">${s.n}</div>
-    <div class="senses-prompt">Name ${s.n} ${s.text}.</div>
-    <div class="senses-dots">${dots}</div>
-    <div class="care-hint">Tap a circle for each one you notice, if that helps.</div>
-    <div class="ground-actions">
-      ${g.step > 0 ? `<button class="routine-link-btn" type="button" onclick="moveSenses(-1)">Back</button>` : ''}
-      <button class="routine-link-btn" type="button" onclick="moveSenses(1)">${g.step === SENSES_STEPS.length - 1 ? 'Finish' : 'Next'}</button>
-      <button class="routine-link-btn" type="button" onclick="stopGrounding()">Stop</button>
-    </div>
-  </div>`;
-}
-function tapSense(i) {
-  if (hardDayGround?.kind !== 'senses') return;
-  hardDayGround.taps = hardDayGround.taps === i + 1 ? i : i + 1;
-  renderHardDay();
-}
-function moveSenses(delta) {
-  if (hardDayGround?.kind !== 'senses') return;
-  hardDayGround.step = Math.max(0, hardDayGround.step + delta);
-  hardDayGround.taps = 0;
-  renderHardDay();
-}
-
-function crisisLinesHtml() {
-  return `<div class="crisis-box">
-    <div class="crisis-title">If you need to talk to someone now</div>
-    <div class="crisis-line">
-      <div class="crisis-name">988 Suicide &amp; Crisis Lifeline</div>
-      <div class="crisis-how">Call or text 988.</div>
-      <div class="crisis-links"><a href="tel:988">Call 988</a><a href="sms:988">Text 988</a></div>
-    </div>
-    <div class="crisis-line">
-      <div class="crisis-name">Veterans Crisis Line</div>
-      <div class="crisis-how">Dial 988, then press 1. Or text 838255, or chat at veteranscrisisline.net.</div>
-      <div class="crisis-links"><a href="tel:988">Call 988, then press 1</a><a href="sms:838255">Text 838255</a><a href="https://www.veteranscrisisline.net/" target="_blank" rel="noopener">Chat online</a></div>
-    </div>
-  </div>`;
-}
-
-function renderHardDay() {
-  const body = document.getElementById('hard-day-body');
-  if (!body) return;
-  const bmd = isBareMinimumToday()
-    ? `<div class="care-on-note">Today is a Bare Minimum Day. Your checklist is at the top of Home.</div>`
-    : `<button class="modal-submit care-bmd-btn" type="button" onclick="startBareMinimumDay()">Make today a Bare Minimum Day</button>`;
-  body.innerHTML = `<div class="care-sheet-head">
-      <div class="modal-title care-sheet-title" id="hard-day-title">${themeIcon('hardDay', 'care-sheet-icon')}Hard Day</div>
-      <button class="modal-close-btn" type="button" aria-label="Close" onclick="closeHardDay()">&times;</button>
-    </div>
-    <div class="care-intro">Rough one? That's allowed. Nothing here is homework. Pick whatever helps.</div>
-    ${hardDayListSection('helps', 'Things that help', 'Pick one. One is plenty.', false, 'careHelps')}
-    ${hardDayListSection('easy', 'Go easy on', 'Gentle reminders, not rules.', true, 'careEasy')}
-    ${hardDayPeopleSection()}
-    ${hardDayGroundingSection()}
-    <div class="care-section">${bmd}</div>
-    ${crisisLinesHtml()}`;
-}
-
 /* ── Notes: collapsible sections under Brainstorm ── */
-const NOTES_CARE_KEY = 'device-notes-open';
-const notesCareOpenState = { journal: false, thought: false };
+const notesCareOpenState = { journal: false };
 function getNotesCareOpen() { return notesCareOpenState; }
 function toggleNotesCareSection(id) {
   const open = getNotesCareOpen();
@@ -12261,22 +11755,6 @@ const DESSERT_MINUTES = 15;
 let dopaminePick = null;  // { course, id, text, cost }
 let dessertTimer = null;  // { id, text, endsAt, tick, audio }
 
-function isDopamineOpen() { return !!document.getElementById('dopamine-modal')?.classList.contains('open'); }
-function openDopamine() {
-  renderDopamine();
-  document.getElementById('dopamine-modal').classList.add('open');
-  const sheet = document.querySelector('#dopamine-modal .modal-sheet');
-  if (sheet) sheet.scrollTop = 0;
-}
-function closeDopamine() { document.getElementById('dopamine-modal')?.classList.remove('open'); }
-function renderDopamine() {
-  const body = document.getElementById('dopamine-body');
-  if (!body) return;
-  body.innerHTML = `<div class="care-sheet-head">
-      <div class="modal-title care-sheet-title" id="dopamine-title">${themeIcon('dopamineMenu', 'care-sheet-icon')}Dopamine Menu</div>
-      <button class="modal-close-btn" type="button" aria-label="Close" onclick="closeDopamine()">&times;</button>
-    </div>${buildDopamineMenu()}`;
-}
 /* Personal time page: the Dopamine Menu lists, on a page of their own. */
 function renderPersonalTime() {
   const el = document.getElementById('page-personal');
@@ -12401,121 +11879,6 @@ function playSoftChime(ctx) {
     });
     setTimeout(() => { try { ac.close(); } catch (e) {} }, 2600);
   } catch (e) {}
-}
-
-/* ── Thought Reset ──
-   A short guided form; each finished one is kept in gnd-thought-resets. */
-const THINKING_TRAPS = [
-  { name: 'All-or-nothing', about: 'Seeing it as total success or total failure' },
-  { name: 'Catastrophizing', about: 'Jumping to the worst possible outcome' },
-  { name: 'Mind reading', about: 'Assuming you know what others think' },
-  { name: 'Fortune telling', about: "Predicting it'll go badly" },
-  { name: '"Should" statements', about: 'Rules about how you must be' },
-  { name: 'Labeling', about: 'Calling yourself a name instead of describing what happened' },
-  { name: 'Discounting the good', about: 'Brushing off what went right' },
-  { name: 'Feelings as facts', about: '"I feel it, so it must be true"' },
-];
-const THOUGHT_RESETS_KEY = 'gnd-thought-resets';
-const emptyThoughtDraft = () => ({ thought: '', trap: '', before: 0, friend: '', kinder: '', after: 0 });
-let thoughtDraft = emptyThoughtDraft();
-let thoughtJustSaved = false;
-
-function getThoughtResets() {
-  const list = ls(THOUGHT_RESETS_KEY, []);
-  return Array.isArray(list) ? list.filter(r => r && r.id) : [];
-}
-function setThoughtDraft(field, value) { thoughtDraft[field] = value; }
-function useThoughtStarter(text) {
-  thoughtDraft.thought = text;
-  const box = document.getElementById('tr-thought');
-  if (box) { box.value = text; box.focus(); }
-}
-function pickThoughtTrap(name, btn) {
-  thoughtDraft.trap = thoughtDraft.trap === name ? '' : name;
-  btn.parentElement.querySelectorAll('.tr-trap').forEach(b => {
-    const on = b === btn && !!thoughtDraft.trap;
-    b.classList.toggle('active', on);
-    b.setAttribute('aria-checked', on);
-  });
-}
-function pickThoughtScale(field, n, btn) {
-  thoughtDraft[field] = thoughtDraft[field] === n ? 0 : n;
-  markScalePick(btn, !!thoughtDraft[field]);
-}
-function saveThoughtReset() {
-  const d = thoughtDraft;
-  if (!d.thought.trim()) { document.getElementById('tr-thought')?.focus(); return; }
-  const list = getThoughtResets();
-  list.push({ id: careId(), at: new Date().toISOString(), thought: d.thought.trim(), trap: d.trap, before: d.before, friend: d.friend.trim(), kinder: d.kinder.trim(), after: d.after });
-  lsSave(THOUGHT_RESETS_KEY, list);
-  thoughtDraft = emptyThoughtDraft();
-  thoughtJustSaved = true;
-  careRefresh();
-  thoughtJustSaved = false;
-}
-function deleteThoughtReset(id) {
-  if (!confirm('Delete this thought reset?')) return;
-  lsSave(THOUGHT_RESETS_KEY, getThoughtResets().filter(r => r.id !== id));
-  careRefresh();
-}
-function buildThoughtReset() {
-  const d = thoughtDraft;
-  const starters = careEditing.has('starters')
-    ? careListEditorHtml('starters', { placeholder: 'Add a starter…' })
-    : `<div class="tr-chips">${getCareList('starters').map(s => `<button type="button" class="tr-chip" onclick="useThoughtStarter(${jsArg(s.text)})">${esc(s.text)}</button>`).join('')}</div>`;
-  const traps = THINKING_TRAPS.map(t => {
-    const on = d.trap === t.name;
-    return `<button type="button" class="tr-trap${on ? ' active' : ''}" role="radio" aria-checked="${on}" onclick="pickThoughtTrap(${jsArg(t.name)}, this)"><b>${esc(t.name)}</b><span>${esc(t.about)}</span></button>`;
-  }).join('');
-  return `<div class="notes-care-intro">When your brain says something harsh, fact-check it. One step at a time.</div>
-    <div class="tr-form">
-      <div class="tr-step">
-        <div class="care-section-head"><div class="tr-step-label">1. The thought</div>${careEditBtn('starters', 'Edit starters')}</div>
-        <textarea class="text-area" id="tr-thought" rows="2" placeholder="What's your brain telling you?" oninput="setThoughtDraft('thought', this.value)">${esc(d.thought)}</textarea>
-        ${starters}
-      </div>
-      <div class="tr-step">
-        <div class="tr-step-label">2. Thinking trap</div>
-        <div class="tr-traps" role="radiogroup" aria-label="Thinking trap">${traps}</div>
-      </div>
-      <div class="tr-step">
-        <div class="tr-step-label">3. How true does it feel?</div>
-        ${careScaleHtml('How true it feels, 1 to 10', 10, d.before, "pickThoughtScale('before', ", 'Not at all', 'Completely')}
-      </div>
-      <div class="tr-step">
-        <div class="tr-step-label">4. What would you tell a friend who thought this?</div>
-        <textarea class="text-area" id="tr-friend" rows="2" placeholder="Probably something nicer than you tell yourself…" oninput="setThoughtDraft('friend', this.value)">${esc(d.friend)}</textarea>
-      </div>
-      <div class="tr-step">
-        <div class="tr-step-label">5. A kinder, truer version</div>
-        <textarea class="text-area" id="tr-kinder" rows="2" placeholder="Something true that's also fair to you" oninput="setThoughtDraft('kinder', this.value)">${esc(d.kinder)}</textarea>
-      </div>
-      <div class="tr-step">
-        <div class="tr-step-label">6. How true does the original feel now?</div>
-        ${careScaleHtml('How true it feels now, 1 to 10', 10, d.after, "pickThoughtScale('after', ", 'Not at all', 'Completely')}
-      </div>
-      <div class="care-form-actions">
-        <button class="modal-submit" type="button" onclick="saveThoughtReset()">Save</button>
-        ${thoughtJustSaved ? `<div class="care-saved" role="status">Saved. Nice job talking back to that one.</div>` : ''}
-      </div>
-    </div>
-    <div class="care-subhead">Past resets</div>
-    ${thoughtHistoryHtml()}`;
-}
-function thoughtHistoryHtml() {
-  const list = getThoughtResets().sort((a, b) => String(b.at).localeCompare(String(a.at)));
-  if (!list.length) return `<div class="care-empty">Saved resets show up here.</div>`;
-  return `<div class="care-history">${list.map(r => {
-    const badges = [r.before ? `Before ${r.before}/10` : '', r.after ? `Now ${r.after}/10` : ''].filter(Boolean);
-    return `<details class="care-entry"${careOpenEntries.has(r.id) ? ' open' : ''} ontoggle="careEntryToggle(this, ${jsArg(r.id)})">
-      <summary><span class="entry-stamp">${esc(formatStamp(r.at))}</span><span class="care-entry-title">${esc(r.thought)}</span>
-        ${badges.length ? `<span class="care-badges">${badges.map(b => `<span class="care-badge">${esc(b)}</span>`).join('')}</span>` : ''}</summary>
-      <div class="care-entry-body">
-        ${careKv('Thinking trap', r.trap)}${careKv("What I'd tell a friend", r.friend)}${careKv('Kinder, truer version', r.kinder)}
-        <button class="care-entry-del" type="button" onclick="deleteThoughtReset(${jsArg(r.id)})">Delete</button>
-      </div>
-    </details>`;
-  }).join('')}</div>`;
 }
 
 /* ── Daily Journal ──
@@ -13344,7 +12707,6 @@ function installLayoutEditor() {
 /* ═══════════════════════ INIT ═══════════════════════ */
 
 (async function init() {
-  purgeRemovedHealthData();
   await loadIconManifest(); // icon paths come from the manifest; draw after it's in
   applyTheme(savedTheme());
   applyPalette();
