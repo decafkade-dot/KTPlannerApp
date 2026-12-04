@@ -33,6 +33,16 @@ function seasonFor(date) {
   return 'fall';
 }
 document.documentElement.setAttribute('data-season', seasonFor(new Date()));
+/* Page palette: 'default', or the season's (picked by date, or forced in Settings). Kept per device. */
+function paletteFor(date) {
+  try {
+    if (localStorage.getItem('device-palette-mode') !== 'seasonal') return 'default';
+    const o = localStorage.getItem('device-palette-season');
+    if (['winter', 'spring', 'summer', 'fall'].includes(o)) return o;
+  } catch (e) {}
+  return seasonFor(date);
+}
+document.documentElement.setAttribute('data-palette', paletteFor(new Date()));
 </script>
 <style>
 img.img-missing { visibility: hidden; }
@@ -130,6 +140,78 @@ html[data-season="fall"][data-theme="dark"] {
   --pal-green: #E8FFD8;  --pal-green-strong: #E8FFD8;
 }
 /* ═══════════════════════ end of palettes ═══════════════════════ */
+/* ═══ Page palettes (Settings → Colors): Default or the season's. Light mode only; Dark Mode keeps its own colors. ═══ */
+/* Default · Napoleon Ice Cream */
+html[data-palette="default"]:not([data-theme="dark"]) {
+  --bg: #fde6d8; --bg-card: #FEF6F1; --bg-input: #FBD4CF; --bg-hover: #FAC6C8;
+  --text: #4a3a3d; --text-secondary: #6E5C5C; --text-muted: #8E7B78;
+  --espresso: #4a3a3d; --espresso-light: #FBD3CE;
+  --latte: #e7c9a5; --latte-light: #F9F2E8; --caramel: #f6a7b8; --caramel-light: #FDECEF;
+  --mocha: #75555C; --nude: #e7c9a5;
+  --border: #F3D9C1; --border-soft: #F9E0CE;
+  --pal-blue: #f6a7b8;   --pal-blue-strong: #DD96A6;
+  --pal-yellow: #f8c1c9;   --pal-yellow-strong: #DFAEB5;
+  --pal-pink: #e7c9a5;   --pal-pink-strong: #D0B594;
+  --pal-purple: #fde6d8;   --pal-purple-strong: #E4CFC2;
+  --pal-green: #f6a7b8;   --pal-green-strong: #DD96A6;
+}
+/* Fall · Autumn Oats */
+html[data-palette="fall"]:not([data-theme="dark"]) {
+  --bg: #eec4ab; --bg-card: #F9EAE2; --bg-input: #EFBC9C; --bg-hover: #F0B690;
+  --text: #504249; --text-secondary: #705C5D; --text-muted: #8C736E;
+  --espresso: #504249; --espresso-light: #EFBC9A;
+  --latte: #bb9f99; --latte-light: #EEE7E6; --caramel: #f2a974; --caramel-light: #FCECE0;
+  --mocha: #785C54; --nude: #bb9f99;
+  --border: #D7B3A3; --border-soft: #E4BDA7;
+  --pal-blue: #f2a974;   --pal-blue-strong: #DA9868;
+  --pal-yellow: #eec4ab;   --pal-yellow-strong: #D6B09A;
+  --pal-pink: #bb9f99;   --pal-pink-strong: #A88F8A;
+  --pal-purple: #B6A29D;   --pal-purple-strong: #A4928D;
+  --pal-green: #B0AAAD;   --pal-green-strong: #9E999C;
+}
+/* Spring · Spring Pink Green */
+html[data-palette="spring"]:not([data-theme="dark"]) {
+  --bg: #D6FFDB; --bg-card: #F1FFF2; --bg-input: #D7ECE3; --bg-hover: #D8DDEA;
+  --text: #274424; --text-secondary: #4A6949; --text-muted: #6A8B6A;
+  --espresso: #274424; --espresso-light: #D7EBE4;
+  --latte: #b6f290; --latte-light: #EDFCE3; --caramel: #d9bbf9; --caramel-light: #F7F0FE;
+  --mocha: #546259; --nude: #b6f290;
+  --border: #C8F9B9; --border-soft: #D0FCCC;
+  --pal-blue: #fbbeff;   --pal-blue-strong: #E2ABE6;
+  --pal-yellow: #d9bbf9;   --pal-yellow-strong: #C3A8E0;
+  --pal-pink: #adffb7;   --pal-pink-strong: #9CE6A5;
+  --pal-purple: #b6f290;   --pal-purple-strong: #A4DA82;
+  --pal-green: #8bf482;   --pal-green-strong: #7DDC75;
+}
+/* Summer · Early Summer */
+html[data-palette="summer"]:not([data-theme="dark"]) {
+  --bg: #FFEBD6; --bg-card: #FFF8F1; --bg-input: #FFD4B7; --bg-hover: #FFC29E;
+  --text: #4C2E1F; --text-secondary: #705444; --text-muted: #907665;
+  --espresso: #4C2E1F; --espresso-light: #FFD2B4;
+  --latte: #8be9fe; --latte-light: #E2FAFF; --caramel: #ff9966; --caramel-light: #FFE9DD;
+  --mocha: #794931; --nude: #8be9fe;
+  --border: #CBEAE8; --border-soft: #E8EBDE;
+  --pal-blue: #ff9966;   --pal-blue-strong: #E68A5C;
+  --pal-yellow: #ffcc99;   --pal-yellow-strong: #E6B88A;
+  --pal-pink: #ff9999;   --pal-pink-strong: #E68A8A;
+  --pal-purple: #8be9fe;   --pal-purple-strong: #7DD2E5;
+  --pal-green: #99ffff;   --pal-green-strong: #8AE6E6;
+}
+/* Winter · winter blush */
+html[data-palette="winter"]:not([data-theme="dark"]) {
+  --bg: #FFE8E3; --bg-card: #FFF7F5; --bg-input: #FCD6D2; --bg-hover: #FAC8C5;
+  --text: #4A0C13; --text-secondary: #6E383D; --text-muted: #8F6062;
+  --espresso: #4A0C13; --espresso-light: #FCD5D1;
+  --latte: #ee7d83; --latte-light: #FBDEE0; --caramel: #f6a9a7; --caramel-light: #FDECEC;
+  --mocha: #753338; --nude: #ee7d83;
+  --border: #F7B8B8; --border-soft: #FCD3D0;
+  --pal-blue: #ED929C;   --pal-blue-strong: #D5838C;
+  --pal-yellow: #F09EA6;   --pal-yellow-strong: #D88E95;
+  --pal-pink: #ee7d83;   --pal-pink-strong: #D67076;
+  --pal-purple: #f6a9a7;   --pal-purple-strong: #DD9896;
+  --pal-green: #ffd5cc;   --pal-green-strong: #E6C0B8;
+}
+
 
 :root {
   --bg: #F7F2EB;
@@ -2543,6 +2625,26 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 .care-dock-label > span { min-width: 0; overflow-wrap: anywhere; }
 .care-dock-icon { --sticker-size: 20px; flex-shrink: 0; }
 @media (min-width: 800px) { .book-tab.care-tab .care-tab-icon { width: 36px; height: 36px; } }
+
+/* ── Typography hierarchy: bold titles, regular body (weight + size only; no colors) ── */
+:root { --fw-title: 700; --fw-body: 400; }
+.home-index-title, .card-title, .page-greeting, .cleaning-picker-title, .bill-cat-name,
+.acct-card-name, .paycheck-card-label, .paycheck-row-name, .paycheck-pool-name, .credit-row-name,
+.ff-paycheck-name, .wg-title, .timeline-block-title, .timeline-pin-title, .day-money-name,
+.bill-edit-name, .agenda-day-title strong, .check-label {
+  font-weight: var(--fw-title);
+}
+.card-title { font-size: 19px; }
+.bill-cat-name, .acct-card-name, .paycheck-card-label, .cleaning-picker-title { font-size: 17px; }
+.paycheck-row-name, .paycheck-pool-name, .credit-row-name, .ff-paycheck-name,
+.day-money-name, .timeline-pin-title, .bill-edit-name, .check-label, .wg-title { font-size: 15px; }
+.page-date, .check-detail, .paycheck-card-date, .paycheck-pool-meta, .paycheck-row-meta,
+.credit-row-kind, .credit-row-avail, .day-money-meta, .timeline-block-time, .timeline-block-detail,
+.timeline-pin-detail, .bill-source, .bill-name, .bill-cat-sub, .acct-card-bal, .ff-paycheck-date,
+.bill-edit-detail, .field-hint, .paycheck-pool-hint, .credit-hint, .credit-sub, .agenda-day-title span {
+  font-weight: var(--fw-body); font-size: 12.5px;
+}
+.bill-name { font-size: 14px; }
 </style>
 </head>
 <body class="view-mode">
@@ -3127,6 +3229,22 @@ SELECT 'Agenda planner sync table is ready' AS status;</pre>
       <span><span class="card-title">Dark Mode</span><span class="settings-toggle-hint">Kept on this device only.</span></span>
       <input type="checkbox" id="theme-toggle" role="switch" onchange="setTheme(this.checked ? 'dark' : 'light')">
     </label>
+  </div>
+
+  <div class="card">
+    <label class="toggle-row settings-toggle">
+      <span><span class="card-title">Seasonal colors</span><span class="settings-toggle-hint">Off is the Default palette. On follows the season. Holidays and icons stay either way. Kept on this device only.</span></span>
+      <input type="checkbox" id="palette-toggle" role="switch" onchange="setPaletteMode(this.checked)">
+    </label>
+    <div id="palette-season-row" style="display:none;margin-top:8px;">
+      <select class="text-input" id="palette-season" aria-label="Season" onchange="setPaletteSeason(this.value)">
+        <option value="auto">Season: follow the date</option>
+        <option value="winter">Winter</option>
+        <option value="spring">Spring</option>
+        <option value="summer">Summer</option>
+        <option value="fall">Fall</option>
+      </select>
+    </div>
   </div>
 
   <div class="card">
@@ -11369,6 +11487,7 @@ function openSettings() {
   const toggle = document.getElementById('theme-toggle');
   if (toggle) toggle.checked = document.documentElement.getAttribute('data-theme') === 'dark';
   fillBirthdaySettings();
+  applyPalette();
   document.getElementById('settings-panel').classList.add('open');
 }
 
@@ -11398,6 +11517,7 @@ function applyTheme(mode) {
   if (toggle) toggle.checked = dark;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = dark ? '#1E1915' : '#F7F2EB';
+  if (!dark && typeof applyPalette === 'function') applyPalette();
 }
 
 /* ═══════════════════════ MODAL CLOSE ═══════════════════════ */
@@ -12871,6 +12991,29 @@ function renderCruise() {
    already has it). Called again whenever the date changes. */
 function applySeason() {
   document.documentElement.setAttribute('data-season', seasonFor(new Date()));
+  applyPalette();
+}
+/* Default or Seasonal page colors (Settings → Colors). */
+function applyPalette() {
+  const html = document.documentElement;
+  html.setAttribute('data-palette', paletteFor(new Date()));
+  const seasonal = (() => { try { return localStorage.getItem('device-palette-mode') === 'seasonal'; } catch (e) { return false; } })();
+  const toggle = document.getElementById('palette-toggle');
+  if (toggle) toggle.checked = seasonal;
+  const row = document.getElementById('palette-season-row');
+  if (row) row.style.display = seasonal ? '' : 'none';
+  const sel = document.getElementById('palette-season');
+  if (sel) { try { sel.value = localStorage.getItem('device-palette-season') || 'auto'; } catch (e) {} }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta && html.getAttribute('data-theme') !== 'dark') meta.content = getComputedStyle(html).getPropertyValue('--bg').trim() || '#F7F2EB';
+}
+function setPaletteMode(seasonal) {
+  try { localStorage.setItem('device-palette-mode', seasonal ? 'seasonal' : 'default'); } catch (e) {}
+  applyPalette();
+}
+function setPaletteSeason(v) {
+  try { if (v === 'auto') localStorage.removeItem('device-palette-season'); else localStorage.setItem('device-palette-season', v); } catch (e) {}
+  applyPalette();
 }
 
 /* ═══════════════════════ INIT ═══════════════════════ */
@@ -12879,6 +13022,7 @@ function applySeason() {
   purgeRemovedHealthData();
   await loadIconManifest(); // icon paths come from the manifest; draw after it's in
   applyTheme(savedTheme());
+  applyPalette();
   guardEditOnlyActions();
   updateModeToggle();
   dayChangeTick();
