@@ -461,7 +461,7 @@ select:focus-visible {
   background: var(--bg); /* content scrolls under the bar, never under the buttons */
 }
 .top-btn {
-  width: 34px; height: 34px; border-radius: 50%;
+  width: 40px; height: 40px; border-radius: 50%;
   background: var(--bg-card); border: 1px solid var(--border-soft);
   display: flex; align-items: center; justify-content: center;
   cursor: pointer; box-shadow: var(--shadow-sm);
@@ -613,7 +613,7 @@ body { background: var(--bg); }
   .book-tab { flex: 1 1 0; min-width: 0; height: var(--phone-tabs-h); padding: 4px 2px 2px; }
   .book-tab::before { top: 0; left: 20%; right: 20%; height: 3px; border-radius: 0 0 3px 3px; }
   .book-tab-sticker { width: 24px; height: 24px; }
-  .book-tab-label { font-size: 10px; letter-spacing: 0; }
+  .book-tab-label { font-size: 11px; letter-spacing: 0; }
   .app { padding-bottom: calc(var(--phone-tabs-h) + var(--safe-bottom)); }
 
   body .cleaning-picker-sheet { bottom: calc(var(--phone-tabs-h) + var(--safe-bottom) + 10px); }
@@ -696,7 +696,7 @@ body { background: var(--bg); }
 }
 .check-item:last-child { border-bottom: none; }
 .check-box {
-  width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
+  width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
   border: 2px solid var(--border); background: var(--bg-input);
   display: flex; align-items: center; justify-content: center;
   transition: all 0.25s ease;
@@ -750,7 +750,7 @@ body { background: var(--bg); }
   cursor: pointer; transition: transform 0.12s ease, background 0.15s ease;
 }
 .cleaning-picker-btn:hover { transform: translateY(-2px); background: var(--caramel-light, #f3d9c1); border-color: var(--espresso); }
-.cleaning-picker-day { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+.cleaning-picker-day { font-size: 12px; font-weight: 700; color: var(--text-muted); }
 .cleaning-picker-date { font-size: 16px; font-weight: 800; color: var(--text); }
 
 /* ── Week planner: 7-day strip + at-a-glance day view ── */
@@ -764,7 +764,7 @@ body { background: var(--bg); }
   font-size: 13px; font-weight: 700; color: var(--text);
 }
 .allday-chip-tag {
-  font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
   color: var(--text-muted);
 }
 
@@ -788,7 +788,7 @@ body { background: var(--bg); }
 .wg-item { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--text); }
 .wg-time { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--text-muted); min-width: 58px; }
 .wg-allday {
-  flex: 0 0 auto; font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;
+  flex: 0 0 auto; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;
   color: var(--text-muted); min-width: 58px;
 }
 .wg-title { flex: 1; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -855,7 +855,7 @@ body { background: var(--bg); }
   padding: 14px 6px; border: 1.5px dashed var(--border-soft); border-radius: 12px;
 }
 .paycheck-bill-chip-tag {
-  font-size: 9.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
   padding: 2px 6px; border-radius: 999px;
   background: var(--pal-yellow); color: #6b5400;
   border: 1px solid rgba(170,130,40,0.25);
@@ -885,7 +885,7 @@ body { background: var(--bg); }
 }
 .paycheck-pool-info { flex: 1; min-width: 0; }
 .paycheck-pool-name { font-size: 14px; font-weight: 700; color: var(--text); }
-.paycheck-pool-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.paycheck-pool-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 .paycheck-pool-amt { font-size: 14px; font-weight: 800; color: var(--espresso); }
 .paycheck-picker-grid {
   display: flex; flex-direction: column; gap: 6px;
@@ -918,7 +918,7 @@ body { background: var(--bg); }
 .paycheck-edited-badge {
   display: inline-block; padding: 1px 6px; margin-left: 4px;
   background: rgba(214,145,44,0.18); color: #8a5a10;
-  border-radius: 999px; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+  border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
   vertical-align: middle;
 }
 [data-theme="dark"] .paycheck-edited-badge { color: #f0c67a; background: rgba(240,198,122,0.22); }
@@ -959,7 +959,7 @@ body { background: var(--bg); }
 .paycheck-row-check input { width: 18px; height: 18px; accent-color: var(--espresso); cursor: pointer; }
 .paycheck-row-info { min-width: 0; }
 .paycheck-row-name { font-size: 14px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; }
-.paycheck-row-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.paycheck-row-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 .paycheck-row-amt-display {
   text-align: right; font-size: 15px; font-weight: 800; color: var(--espresso);
   white-space: nowrap; padding: 4px 2px; min-width: 72px;
@@ -1041,7 +1041,7 @@ body { background: var(--bg); }
 }
 /* Paycheck card: bills, then card payments, then what's left. */
 .paycheck-section-label {
-  font-size: 11px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
   color: var(--text-muted); margin: 12px 0 6px;
 }
 .paycheck-row-item.paycheck-card-pay.is-zero .paycheck-row-name { color: var(--text-muted); }
@@ -1086,7 +1086,7 @@ body { background: var(--bg); }
 .ledger-sub.over strong, .ledger-total.over strong, .checking-ledger strong.over { color: var(--danger); }
 .checking-ledger .ledger-total { padding-top: 4px; border-top: 1px dashed var(--border-soft); }
 .ff-item-sublabel {
-  font-size: 9.5px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
   color: var(--text-muted); margin-top: 4px;
 }
 /* Checking balance at the top of the Checking account section. */
@@ -1099,7 +1099,7 @@ body { background: var(--bg); }
 .checking-balance-input { width: 96px; }
 .checking-balance-asof { font-size: 12px; color: var(--text-muted); padding-bottom: 6px; }
 .checking-balance .checking-ledger { margin-top: 8px; padding: 8px 0 0; }
-.checking-note { font-size: 11px; color: var(--text-muted); margin-top: -2px; }
+.checking-note { font-size: 12px; color: var(--text-muted); margin-top: -2px; }
 .paycheck-random .bill-row:last-of-type { border-bottom: none; }
 .card-icon { width: 20px; height: 14px; flex: 0 0 auto; vertical-align: -2px; }
 .card-icon.lg { width: 26px; height: 18px; }
@@ -1132,13 +1132,13 @@ body { background: var(--bg); }
 .credit-row.already { opacity: 0.45; }
 .credit-row-date { font-size: 12px; font-weight: 700; color: var(--text-muted); }
 .credit-row-name { font-size: 14px; font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
-.credit-row-kind { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.credit-row-kind { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 .credit-row-right { text-align: right; white-space: nowrap; }
 .credit-row-amt { font-size: 14px; font-weight: 800; color: var(--espresso); }
 .credit-row.is-payment .credit-row-amt { color: var(--success); }
-.credit-row-avail { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.credit-row-avail { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 .credit-row-avail.over { color: var(--danger); font-weight: 700; }
-.credit-skip-btn { margin-top: 5px; padding: 3px 10px; font-size: 11px; }
+.credit-skip-btn { margin-top: 5px; padding: 3px 10px; font-size: 12px; }
 .credit-row.skipped .credit-row-name,
 .credit-row.skipped .credit-row-amt { text-decoration: line-through; opacity: 0.5; }
 .credit-empty { font-size: 13px; color: var(--text-muted); font-style: italic; padding: 8px 0; }
@@ -1162,7 +1162,7 @@ body { background: var(--bg); }
   border-top: 1px solid var(--border-soft);
 }
 .paycheck-card-totals > div { display: flex; flex-direction: column; }
-.paycheck-card-totals span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; color: var(--text-muted); font-weight: 700; }
+.paycheck-card-totals span { font-size: 12px; text-transform: uppercase; letter-spacing: 0.3px; color: var(--text-muted); font-weight: 700; }
 .paycheck-card-totals strong { font-size: 16px; font-weight: 800; color: var(--espresso); margin-top: 2px; }
 
 /* Long-press drag visuals. */
@@ -1277,7 +1277,7 @@ body.paycheck-dragging .paycheck-pool-row {
   gap: 6px;
 }
 .month-weekday {
-  text-align: center; font-size: 11px; font-weight: 700; color: var(--text-muted);
+  text-align: center; font-size: 12px; font-weight: 700; color: var(--text-muted);
   padding: 2px 0 4px;
 }
 .month-cell {
@@ -1309,7 +1309,7 @@ body.paycheck-dragging .paycheck-pool-row {
 .cal-action-btn .theme-sticker svg { filter: drop-shadow(0 1px 1px rgba(60,40,25,0.18)); }
 .week-planner-actions { display: flex; gap: 6px; align-items: center; }
 .tiny-nav-btn {
-  width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border-soft);
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-soft);
   background: var(--bg-input); color: var(--espresso); cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center;
 }
@@ -1337,7 +1337,7 @@ body.paycheck-dragging .paycheck-pool-row {
   display: inline-flex; align-items: center; max-width: 52%;
   padding: 3px 8px; border-radius: 999px;
   background: color-mix(in srgb, var(--pal-blue) 35%, #fff); color: #234D83;
-  font-size: 11px; font-weight: 900; line-height: 1.1;
+  font-size: 12px; font-weight: 900; line-height: 1.1;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .due-soon-countdown {
@@ -1372,7 +1372,7 @@ body.paycheck-dragging .paycheck-pool-row {
   margin: 2px 0 6px;
 }
 .agenda-day-title strong { font-size: 14px; color: var(--espresso); }
-.agenda-day-title span { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+.agenda-day-title span { font-size: 12px; color: var(--text-muted); font-weight: 700; }
 
 .timeline { margin-bottom: 8px; }
 .timeline-shell {
@@ -1404,15 +1404,15 @@ body.paycheck-dragging .paycheck-pool-row {
   background: var(--block-color);
 }
 .timeline-block-title { font-size: 13px; font-weight: 800; color: var(--text); line-height: 1.2; }
-.timeline-block-time { font-size: 9.5px; color: var(--text-muted); margin-top: 2px; }
-.timeline-block-detail { font-size: 9.5px; color: var(--text-secondary); margin-top: 2px; }
+.timeline-block-time { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.timeline-block-detail { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
 .timeline-block-title { overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .timeline-block-time, .timeline-block-detail { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Medium blocks: title and time only. */
 .timeline-block.mid .timeline-block-detail { display: none; }
 /* Short blocks: just the title on one line (the time is on the ruler). */
 .timeline-block.compact { padding-top: 4px; padding-bottom: 4px; display: flex; align-items: center; }
-.timeline-block.compact .timeline-block-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 11.5px; letter-spacing: -0.2px; }
+.timeline-block.compact .timeline-block-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 12px; letter-spacing: -0.2px; }
 .timeline-block.compact .timeline-block-time,
 .timeline-block.compact .timeline-block-detail { display: none; }
 .timeline-block .inline-edit-btn {
@@ -1426,9 +1426,9 @@ body.paycheck-dragging .paycheck-pool-row {
   display: grid; grid-template-columns: 54px 1fr; gap: 8px; align-items: center;
   padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-input);
 }
-.timeline-pin-time { font-size: 11px; font-weight: 800; color: var(--text-muted); }
+.timeline-pin-time { font-size: 12px; font-weight: 800; color: var(--text-muted); }
 .timeline-pin-title { font-size: 14px; font-weight: 700; color: var(--text); }
-.timeline-pin-detail { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.timeline-pin-detail { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 .day-money-section {
   margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-soft);
 }
@@ -1441,7 +1441,7 @@ body.paycheck-dragging .paycheck-pool-row {
   padding: 9px 10px; border-radius: var(--radius-sm); background: var(--bg-input);
 }
 .day-money-name { font-size: 14px; font-weight: 700; color: var(--text); }
-.day-money-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.day-money-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 .day-money-amount { font-size: 14px; font-weight: 800; color: var(--espresso); }
 .day-money-amount.neg { color: var(--danger); }
 .day-money-amount.pos { color: var(--success); }
@@ -1450,17 +1450,17 @@ body.paycheck-dragging .paycheck-pool-row {
 .bill-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border-soft); }
 .bill-row:last-child { border-bottom: none; }
 .bill-check {
-  width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border);
+  width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border);
   background: transparent; cursor: pointer; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center; transition: all 0.2s;
 }
 .bill-row.paid .bill-check { background: var(--success); border-color: var(--success); }
-.bill-check svg { width: 11px; height: 11px; stroke: #fff; stroke-width: 2.5; opacity: 0; }
+.bill-check svg { width: 13px; height: 13px; stroke: #fff; stroke-width: 2.5; opacity: 0; }
 .bill-row.paid .bill-check svg { opacity: 1; }
 .bill-info { flex: 1; }
 .bill-name { font-size: 14px; color: var(--text); }
 .bill-row.paid .bill-name { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--nude); }
-.bill-source { font-size: 11px; color: var(--text-muted); }
+.bill-source { font-size: 12px; color: var(--text-muted); }
 .bill-amount { font-size: 14px; font-weight: 600; color: var(--espresso); }
 .bill-row.paid .bill-amount { color: var(--text-muted); }
 #rand-exp-paid { width: 20px; height: 20px; accent-color: var(--espresso); cursor: pointer; flex-shrink: 0; }
@@ -1554,7 +1554,7 @@ body.paycheck-dragging .paycheck-pool-row {
 .ff-paycheck-date { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 .ff-paycheck-total { text-align: right; }
 .ff-paycheck-total-label {
-  font-size: 9.5px; font-weight: 800; letter-spacing: 0.4px;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.4px;
   text-transform: uppercase; color: var(--text-muted);
 }
 .ff-paycheck-total-amt {
@@ -1623,7 +1623,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 }
 .bill-card-cat-tag {
   display: inline-block; margin-left: 6px; padding: 1px 6px;
-  font-size: 9.5px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
   color: var(--text-muted); background: var(--bg-input);
   border-radius: 999px; vertical-align: middle;
 }
@@ -1641,7 +1641,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 .bill-edit-name { font-size: 15px; color: var(--text); font-weight: 500; }
 .bill-freq-tag {
   display: inline-block; margin-left: 6px; padding: 1px 6px;
-  font-size: 9.5px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
   color: var(--espresso); background: rgba(217,180,138,0.35);
   border-radius: 999px; vertical-align: middle;
 }
@@ -1650,7 +1650,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 .bill-edit-right { display: flex; align-items: center; gap: 8px; }
 .bill-edit-amt { font-size: 15px; font-weight: 700; color: var(--espresso); white-space: nowrap; }
 .bill-edit-btn {
-  width: 28px; height: 28px; border-radius: 50%; border: none;
+  width: 34px; height: 34px; border-radius: 50%; border: none;
   background: var(--bg-input); color: var(--text-muted); font-size: 14px;
   cursor: pointer; display: flex; align-items: center; justify-content: center;
 }
@@ -1673,7 +1673,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
   font-size: 15px; font-weight: 700; cursor: pointer;
 }
 .tx-del {
-  width: 24px; height: 24px; border-radius: 50%; border: none;
+  width: 30px; height: 30px; border-radius: 50%; border: none;
   background: var(--danger-light); color: var(--danger); font-size: 15px;
   cursor: pointer; display: flex; align-items: center; justify-content: center;
   opacity: 0; transition: opacity 0.2s;
@@ -1771,7 +1771,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 .day-modal-title { font-size: 21.5px; font-weight: 800; color: var(--espresso); }
 .day-modal-date { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
 .modal-close-btn {
-  width: 30px; height: 30px; border-radius: 50%;
+  width: 36px; height: 36px; border-radius: 50%;
   border: 1px solid var(--border-soft); background: var(--bg-input);
   color: var(--text-secondary); cursor: pointer; font-size: 19.5px;
 }
@@ -1807,12 +1807,12 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 
 .day-todo-row {
   display: flex; align-items: center; gap: 8px;
-  padding: 7px 4px; border-bottom: 1px solid var(--border-soft);
+  padding: 9px 4px; border-bottom: 1px solid var(--border-soft);
   min-width: 0;
 }
 .day-todo-row:last-of-type { border-bottom: none; }
 .day-todo-check {
-  width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0;
+  width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;
   border: 1.5px solid var(--border); background: var(--bg-input);
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
   padding: 0; transition: background 0.2s, border-color 0.2s;
@@ -1820,7 +1820,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
 .day-todo-row.checked .day-todo-check {
   background: var(--espresso); border-color: var(--espresso);
 }
-.day-todo-check svg { width: 12px; height: 12px; stroke: #fff; stroke-width: 2.5; opacity: 0; transition: opacity 0.2s; }
+.day-todo-check svg { width: 15px; height: 15px; stroke: #fff; stroke-width: 2.5; opacity: 0; transition: opacity 0.2s; }
 .day-todo-row.checked .day-todo-check svg { opacity: 1; }
 .day-todo-text {
   flex: 1; min-width: 0; font-size: 14px; color: var(--text);
@@ -1831,7 +1831,7 @@ body.bill-card-dragging .bill-card-section .bill-cat-body {
   text-decoration-color: var(--nude);
 }
 .day-todo-x {
-  width: 24px; height: 24px; border-radius: 50%;
+  width: 32px; height: 32px; border-radius: 50%;
   border: 0; background: transparent; color: var(--text-muted);
   cursor: pointer; font-size: 17.5px; line-height: 1; padding: 0;
   display: inline-flex; align-items: center; justify-content: center;
@@ -2034,7 +2034,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
   display: block; font-size: 9px; letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--text-secondary); line-height: 1; margin-bottom: 1px;
 }
-.month-cell .cell-party { font-size: 11px; margin-left: 2px; line-height: 1; }
+.month-cell .cell-party { font-size: 12px; margin-left: 2px; line-height: 1; }
 .month-cell.birthday .month-date { display: inline-flex; align-items: baseline; flex-wrap: wrap; }
 .month-today-btn { width: auto; padding: 0 10px; font-size: 12px; }
 .month-today-btn[disabled] { opacity: 0.45; cursor: default; }
@@ -2071,7 +2071,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 .wg-day.past { opacity: 0.6; }
 .wg-daycol { gap: 1px; }
 .wg-off {
-  font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
   color: var(--success); background: var(--success-light);
   border-radius: 999px; padding: 1px 6px; margin-top: 3px;
 }
@@ -2083,7 +2083,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
   -webkit-tap-highlight-color: transparent;
 }
 .wg-item .wg-time { display: flex; flex-direction: column; min-width: 54px; line-height: 1.15; }
-.wg-item .wg-time small { font-size: 10.5px; font-weight: 600; opacity: 0.85; }
+.wg-item .wg-time small { font-size: 11.5px; font-weight: 600; opacity: 0.85; }
 .wg-icon { --sticker-size: 22px; }
 .wg-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .wg-detail {
@@ -2097,7 +2097,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
   padding: 2px 0 2px 10px; margin-top: 12px;
 }
 .todo-group-label {
-  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+  font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
   color: var(--text-secondary); margin-bottom: 2px;
 }
 .todo-row .todo-icon { --sticker-size: 20px; }
@@ -2112,7 +2112,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 .today-times .card-title-row { margin-bottom: 8px; }
 .time-row {
   position: relative; display: flex; align-items: flex-start; gap: 10px;
-  padding: 9px 4px 9px 10px;
+  padding: 11px 4px 11px 10px;
   border-left: 3px solid var(--block-color, var(--nude));
   border-bottom: 1px solid var(--border-soft);
   border-radius: 0 10px 10px 0; transform-origin: left center;
@@ -2151,7 +2151,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
   flex: 0 0 60px; display: flex; flex-direction: column; line-height: 1.2;
   font-size: 13px; font-weight: 800; color: var(--espresso);
 }
-.time-row-time small { font-size: 11px; font-weight: 600; color: var(--text-muted); }
+.time-row-time small { font-size: 12px; font-weight: 600; color: var(--text-muted); }
 .time-row-icon { --sticker-size: 26px; }
 .time-row-icon-blank { width: 26px; flex-shrink: 0; }
 .time-row-icon-wrap { position: relative; display: inline-flex; flex-shrink: 0; }
@@ -2173,9 +2173,37 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 .time-row.past > .time-row-time, .time-row.past > .theme-sticker, .time-row.past .time-row-title, .time-row.past .time-row-detail { opacity: 0.5; }
 .time-row.past.open > .time-row-time, .time-row.past.open > .theme-sticker, .time-row.past.open .time-row-title, .time-row.past.open .time-row-detail { opacity: 1; }
 .time-row-now {
-  font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
   color: #fff; background: var(--espresso); border-radius: 999px; padding: 2px 7px;
 }
+
+/* Time cues: chips on timeline rows, day bars, Whenever tray */
+.cue-chip { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; vertical-align: middle;
+  font-size: 12.5px; font-weight: 800; line-height: 1; padding: 4px 9px; border-radius: 999px;
+  background: var(--caramel-light); color: var(--espresso); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cue-chip svg { width: 12px; height: 12px; flex: none; }
+.cue-chip.leave { background: var(--espresso); color: #fff; }
+.cue-chip.now { position: relative; overflow: hidden; background: var(--caramel-light); padding: 4px 10px; min-width: 56px; justify-content: center; }
+.cue-chip.now i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--caramel); opacity: .45; transition: width .6s; }
+.cue-chip.now b { position: relative; font-weight: 800; }
+.cue-leave { display: inline-flex; align-items: center; gap: 4px; margin-top: 3px; font-size: 12.5px; font-weight: 800; color: var(--espresso); font-variant-numeric: tabular-nums; }
+.cue-leave svg { width: 12px; height: 12px; }
+.day-bars { display: flex; flex-direction: column; gap: 7px; margin: 0 2px 14px; }
+.day-bar { display: flex; align-items: center; gap: 8px; }
+.day-bar-icon { width: 18px; height: 18px; flex: none; color: var(--espresso); display: inline-flex; }
+.day-bar-icon svg { width: 18px; height: 18px; }
+.day-bar-track { flex: 1; height: 8px; border-radius: 999px; background: var(--border-soft); overflow: hidden; }
+.day-bar-track i { display: block; height: 100%; border-radius: 999px; background: var(--caramel); transition: width .6s; }
+.day-bar.work .day-bar-track i, .day-bar.work.on .day-bar-track i { background: var(--espresso); }
+.day-bar.asleep .day-bar-track i { opacity: .35; }
+.day-bar-text { min-width: 54px; text-align: right; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--espresso); }
+.catchup-count { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 13px; background: var(--caramel-light); color: var(--espresso); }
+.catchup-body { padding-top: 4px; }
+.catchup-move { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 16px; border-radius: 999px; border: 0; cursor: pointer;
+  font-family: inherit; font-size: 15px; font-weight: 800; background: var(--espresso); color: #fff; min-height: 40px; }
+.catchup-move svg { width: 16px; height: 16px; }
+[data-theme="dark"] :is(.cue-chip.leave, .catchup-move) { color: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .cue-chip.now i, .day-bar-track i { transition: none; } }
 .time-row.anytime { border-left-color: var(--pal-pink-strong); }
 .time-row.anytime .time-row-main { display: flex; flex-direction: column; gap: 4px; }
 .today-notes { margin-bottom: 14px; }
@@ -2222,7 +2250,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
   color: var(--text-secondary); margin-bottom: 4px;
 }
 .reset-last-text { font-size: 14px; color: var(--text); white-space: pre-wrap; }
-.entry-stamp { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-top: 6px; }
+.entry-stamp { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-top: 6px; }
 
 /* ── Notes ── */
 .notes-heading { font-family: var(--font-display); font-size: 16px; color: var(--espresso); margin: 0 0 10px; }
@@ -2244,7 +2272,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
   display: flex; flex-direction: column; align-items: center; gap: 1px;
   padding: 6px 0; border-radius: 10px; cursor: pointer;
   border: 1px solid var(--border-soft); background: var(--bg-input);
-  font-size: 10.5px; font-weight: 700; color: var(--text-muted);
+  font-size: 11.5px; font-weight: 700; color: var(--text-muted);
 }
 .chore-day-btn b { font-size: 14px; color: var(--text); }
 .chore-day-btn:disabled { opacity: 0.35; cursor: default; }
@@ -2256,7 +2284,10 @@ body.edit-mode .lk-gone { opacity: 0.3; }
   background: var(--success-light); border: 1px solid var(--success);
 }
 
-/* ── Scheduler (batch entry, Calendar in Edit mode) ── */
+.cruise-track { margin: 8px 0; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-input); font-size: 14px; }
+.cruise-track.behind { border-left: 4px solid var(--danger); }
+.cruise-auto { margin: 4px 0 10px; font-size: 13px; color: var(--text-muted); }
+/* ── Scheduler (batch entry, Calendar) ── */
 .sched-entry { margin-bottom: 10px; }
 .sched-entry-head { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--espresso); margin-bottom: 6px; }
 .sched-entry-icon { --sticker-size: 24px; width: 24px; height: 24px; }
@@ -2293,7 +2324,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 .sched-conflict { margin-top: 14px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--danger); background: var(--bg-card); }
 .sched-conflict-head { display: flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
 .sched-clash { font-size: 13.5px; color: var(--text); padding: 4px 0; overflow-wrap: anywhere; }
-.sched-clash-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
+.sched-clash-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
 .sched-slot-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); margin-top: 10px; }
 .sched-result { margin-top: 10px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-input); }
 .sched-result-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
@@ -2327,7 +2358,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 .cruise-tbd-input { padding: 6px 8px; font-size: 14px; margin-top: 2px; }
 .cruise-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 10px; }
 .cruise-fig { background: var(--bg-input); border-radius: var(--radius-sm); padding: 8px; text-align: center; }
-.cruise-fig-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
+.cruise-fig-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
 .cruise-fig-value { font-size: 17px; font-weight: 700; color: var(--text); margin-top: 2px; }
 .cruise-fig-input { padding: 6px; font-size: 15px; text-align: center; margin-top: 2px; }
 .cruise-next { padding: 10px 12px; border-radius: var(--radius-sm); border-left: 4px solid var(--pal-green-strong); background: var(--bg-input); font-size: 14px; color: var(--text); line-height: 1.45; }
@@ -2383,7 +2414,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
   font-size: 13px; line-height: 1.25; overflow-wrap: anywhere;
 }
 .rs-opt.active { background: var(--espresso); border-color: var(--espresso); color: #fff; }
-.rs-best { margin-left: 6px; font-size: 11px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+.rs-best { margin-left: 6px; font-size: 12px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
 .rs-opt.active .rs-best { color: rgba(255,255,255,0.85); }
 [data-theme="dark"] .rs-opt.active, [data-theme="dark"] .rs-opt.active .rs-best { color: var(--bg); }
 .rs-open-day { margin-top: 8px; background: var(--bg-card); }
@@ -2401,7 +2432,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 .bmd-count { font-size: 13px; font-weight: 700; color: var(--text-muted); flex-shrink: 0; }
 .bmd-sub { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 2px; }
 .care-subhead {
-  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+  font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
   color: var(--text-secondary); margin: 14px 0 4px;
 }
 .care-muted { font-size: 12.5px; color: var(--text-muted); margin-top: 8px; overflow-wrap: anywhere; }
@@ -2447,7 +2478,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 .dm-pick { display: grid; gap: 8px; margin-bottom: 6px; }
 .dm-pick .modal-submit { margin-top: 0; }
 .dm-pick-result { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--pal-yellow); color: #3A2F28; overflow-wrap: anywhere; }
-.dm-pick-result small { display: block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; }
+.dm-pick-result small { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; }
 .dm-pick-result .routine-link-btn { margin-top: 8px; }
 .dm-course { padding: 12px 0 10px; border-top: 1px solid var(--border-soft); }
 .dm-items { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -2458,7 +2489,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 }
 .dm-cost {
   display: inline-block; flex-shrink: 0; padding: 0 7px; border-radius: 999px;
-  background: var(--pal-green-strong); color: #3A2F28; font-size: 11.5px; font-weight: 800; line-height: 1.6;
+  background: var(--pal-green-strong); color: #3A2F28; font-size: 12px; font-weight: 800; line-height: 1.6;
 }
 .dm-dessert-row {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
@@ -2489,7 +2520,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 }
 .care-entry[open] .care-entry-title { display: block; -webkit-line-clamp: unset; overflow: visible; }
 .care-entry-body { padding: 0 12px 12px; display: grid; gap: 8px; }
-.care-kv b { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
+.care-kv b { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
 .care-kv p { font-size: 14px; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
 .care-entry-del {
   justify-self: start; padding: 5px 12px; border-radius: 999px; cursor: pointer;
@@ -2504,7 +2535,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
 .dj-form { display: grid; gap: 10px; }
 
 .dj-prompt { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--pal-purple); color: #3A2F28; overflow-wrap: anywhere; }
-.dj-prompt small { display: block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; }
+.dj-prompt small { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; }
 .dj-prompt p { font-size: 16px; margin-top: 2px; }
 .dj-prompt-row { display: flex; justify-content: flex-end; margin-top: -4px; }
 /* Weekly Reset (Sundays): Bare Minimum days + this week's journal */
@@ -2547,6 +2578,9 @@ body.edit-mode .lk-gone { opacity: 0.3; }
   font-weight: var(--fw-body); font-size: 12.5px;
 }
 .bill-name { font-size: 14px; }
+
+/* Quick taps: no double-tap delay on buttons. */
+button, [role="button"] { touch-action: manipulation; }
 </style>
 </head>
 <body class="view-mode">
@@ -2791,7 +2825,7 @@ body.edit-mode .lk-gone { opacity: 0.3; }
     <div class="modal-field" id="ev-commute-wrap">
       <div class="field-label">Commute (minutes)</div>
       <input type="number" class="modal-input" id="ev-commute" min="0" step="5" inputmode="numeric" placeholder="0">
-      <div class="field-hint">It shows on the calendar at the time to leave, getting you there 10 minutes early.</div>
+      <div class="field-hint">Shows when to leave, to arrive 10 minutes early.</div>
     </div>
     <div class="modal-field">
       <div class="field-label">Type</div>
@@ -3150,6 +3184,22 @@ SELECT 'Agenda planner sync table is ready' AS status;</pre>
   </div>
 
   <div class="card">
+    <div class="card-title" style="margin-bottom:4px;">Routine times</div>
+    <div class="settings-toggle-hint" style="margin-bottom:8px;">When the morning and evening routines run. Home and the schedule follow these. Leave the evening end blank to size it to its steps.</div>
+    <div class="field-label">Morning routine</div>
+    <div class="birthday-fields"><input type="time" class="text-input" id="rt-m-start" aria-label="Morning routine start" onchange="saveRoutineTimes()"><input type="time" class="text-input" id="rt-m-end" aria-label="Morning routine end" onchange="saveRoutineTimes()"></div>
+    <div class="field-label" style="margin-top:8px;">Evening routine</div>
+    <div class="birthday-fields"><input type="time" class="text-input" id="rt-e-start" aria-label="Evening routine start" onchange="saveRoutineTimes()"><input type="time" class="text-input" id="rt-e-end" aria-label="Evening routine end" onchange="saveRoutineTimes()"></div>
+    <button class="add-btn" type="button" style="margin-top:10px;border-style:solid;" onclick="resetRoutineTimes()">Use the defaults</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:4px;">Weekly shot day</div>
+    <div class="settings-toggle-hint" style="margin-bottom:8px;">Which day the weekly shot reminder lands on. Change it here whenever the day moves; past shots stay where they were.</div>
+    <select class="text-input" id="shot-day" aria-label="Weekly shot day" onchange="saveShotDay(this.value)"></select>
+  </div>
+
+  <div class="card">
     <div class="card-title" style="margin-bottom:4px;">Birthday</div>
     <div class="settings-toggle-hint" style="margin-bottom:8px;">Shows a little celebration on Home and Calendar that day. Saved with your data and synced, not in the app's code.</div>
     <div class="birthday-fields">
@@ -3184,30 +3234,53 @@ const DEFAULT_EVENING_ITEMS = [
   { key: 'washFace', label: 'Wash face', minutes: 5 },
   { key: 'brushTeeth', label: 'Brush teeth', minutes: 2 },
   { key: 'planTomorrow', label: 'Plan tomorrow', minutes: 10, detail: 'Any to-dos, any bills to plan for' },
-  { key: 'sleepBy11', label: 'Sleep by 11 PM', detail: 'At the latest' },
+  { key: 'sleepBy11', label: 'Ready for work by 10 PM', detail: 'Overnight shift starts at 10 PM' },
 ];
 /* Routine steps and start times can be edited on the Routines page; the
    lists above are the starting point until then. */
 let MORNING_ITEMS = DEFAULT_MORNING_ITEMS;
 let EVENING_ITEMS = DEFAULT_EVENING_ITEMS;
-/* The morning routine is fixed at 6:00–8:00 AM every day until a job
-   needs otherwise; its steps can still be edited. */
-const MORNING_ROUTINE_START = 6 * 60;
-const MORNING_ROUTINE_END = 8 * 60;
-let EVENING_ROUTINE_START = 22 * 60;
+/* The morning routine's time and steps follow Settings → Routine times. */
+/* These start as the defaults below and follow Settings → Routine times. */
+let MORNING_ROUTINE_START = 15 * 60 + 30;
+let MORNING_ROUTINE_END = 17 * 60 + 30;
+let EVENING_ROUTINE_START = 19 * 60 + 30;
+let EVENING_ROUTINE_END = null; // null = start + the length of its steps
+/* Overnight work schedule: shifts run 10 PM – 7 AM. Sleep is after the
+   shift; the day (routines, free time) happens between waking and 10 PM. */
+const SLEEP_START = '08:30';
+const SLEEP_END = '15:30';
+const OVERNIGHT_DAY_END = 22 * 60;
 function getRoutineSetup() {
   const saved = ls('gnd-routine-setup', null) || {};
   const pick = (type, defItems, defStart) => ({
     start: /^\d{2}:\d{2}$/.test(saved[type]?.start || '') ? saved[type].start : defStart,
     items: Array.isArray(saved[type]?.items) ? saved[type].items : defItems.map(i => ({ ...i })),
   });
-  return { morning: pick('morning', DEFAULT_MORNING_ITEMS, '05:00'), evening: pick('evening', DEFAULT_EVENING_ITEMS, '22:00') };
+  const setup = { morning: pick('morning', DEFAULT_MORNING_ITEMS, '15:30'), evening: pick('evening', DEFAULT_EVENING_ITEMS, '19:30') };
+  const hhmm = v => /^\d{2}:\d{2}$/.test(v || '');
+  // Times set in Settings → Routine times win over the defaults.
+  const m = saved.morning || {};
+  const custom = !!m.custom && hhmm(m.start) && hhmm(m.end) && timeToMinutes(m.end) > timeToMinutes(m.start);
+  setup.morning.start = custom ? m.start : '15:30';
+  setup.morning.end = custom ? m.end : '17:30';
+  setup.morning.custom = custom;
+  const eEnd = saved.evening?.end;
+  setup.evening.end = hhmm(eEnd) && timeToMinutes(eEnd) > timeToMinutes(setup.evening.start) ? eEnd : '';
+  return setup;
 }
 function loadRoutineSetup() {
   const setup = getRoutineSetup();
   MORNING_ITEMS = setup.morning.items;
   EVENING_ITEMS = setup.evening.items;
   EVENING_ROUTINE_START = timeToMinutes(setup.evening.start);
+  EVENING_ROUTINE_END = setup.evening.end ? timeToMinutes(setup.evening.end) : null;
+  MORNING_ROUTINE_START = timeToMinutes(setup.morning.start);
+  MORNING_ROUTINE_END = timeToMinutes(setup.morning.end);
+  // Home's morning / day / evening switch times follow the routines.
+  HOME_MORNING_START = Math.max(0, MORNING_ROUTINE_START - 30);
+  HOME_EVENING_START = EVENING_ROUTINE_START;
+  HOME_DAY_START = Math.min(Math.max(MORNING_ROUTINE_END, HOME_MORNING_START + 1), HOME_EVENING_START);
 }
 function saveRoutineSetup(setup) {
   lsSave('gnd-routine-setup', setup);
@@ -4688,9 +4761,64 @@ function getTimeGreeting() {
 function formatDate(d) { return (d || new Date()).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); }
 /* The weekly shot reminder falls on Fridays. Reminders start from
    SHOT_REMINDERS_FROM; earlier weeks never get one. */
-const SHOT_DOW = 5; // Friday (0=Sun … 6=Sat)
 const SHOT_REMINDERS_FROM = '2026-12-01';
-function isShotDay(date = new Date()) { return date.getDay() === SHOT_DOW; }
+/* The shot day is picked in Settings (saved and synced): { dow, from,
+   prevDow }. Dates before `from` keep the previous day, so changing it
+   never rewrites the past or creates missed reminders. Default Friday. */
+const SHOT_DAY_KEY = 'gnd-shot-day';
+function getShotConfig() {
+  const v = ls(SHOT_DAY_KEY, null) || {};
+  const ok = n => Number.isInteger(n) && n >= 0 && n <= 6;
+  const dow = ok(v.dow) ? v.dow : 5; // Friday (0=Sun … 6=Sat)
+  return { dow, from: /^\d{4}-\d{2}-\d{2}$/.test(v.from || '') ? v.from : '', prevDow: ok(v.prevDow) ? v.prevDow : dow };
+}
+function shotDayName() { return FULL_DAY_NAMES[getShotConfig().dow]; }
+function isShotDay(date = new Date()) {
+  const cfg = getShotConfig();
+  const dow = cfg.from && localDateKey(date) < cfg.from ? cfg.prevDow : cfg.dow;
+  return date.getDay() === dow;
+}
+function saveShotDay(value) {
+  const dow = Number(value);
+  const cfg = getShotConfig();
+  if (!Number.isInteger(dow) || dow < 0 || dow > 6 || dow === cfg.dow) return;
+  lsSave(SHOT_DAY_KEY, { dow, from: todayKey(), prevDow: cfg.dow });
+  renderActivePage();
+}
+function fillRoutineTimeSettings() {
+  const setup = getRoutineSetup();
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+  set('rt-m-start', setup.morning.start); set('rt-m-end', setup.morning.end);
+  set('rt-e-start', setup.evening.start); set('rt-e-end', setup.evening.end);
+}
+function saveRoutineTimes() {
+  const v = id => document.getElementById(id)?.value || '';
+  const ok = t => /^\d{2}:\d{2}$/.test(t);
+  const setup = getRoutineSetup();
+  if (ok(v('rt-m-start')) && ok(v('rt-m-end')) && timeToMinutes(v('rt-m-end')) > timeToMinutes(v('rt-m-start'))) {
+    setup.morning.start = v('rt-m-start'); setup.morning.end = v('rt-m-end'); setup.morning.custom = true;
+  }
+  if (ok(v('rt-e-start'))) setup.evening.start = v('rt-e-start');
+  setup.evening.end = ok(v('rt-e-end')) && timeToMinutes(v('rt-e-end')) > timeToMinutes(setup.evening.start) ? v('rt-e-end') : '';
+  saveRoutineSetup(setup);
+  fillRoutineTimeSettings();
+  renderActivePage();
+}
+function resetRoutineTimes() {
+  const setup = getRoutineSetup();
+  setup.morning.custom = false;
+  setup.evening.start = '19:30';
+  setup.evening.end = '';
+  saveRoutineSetup(setup);
+  fillRoutineTimeSettings();
+  renderActivePage();
+}
+function fillShotDaySettings() {
+  const sel = document.getElementById('shot-day');
+  if (!sel) return;
+  const cur = getShotConfig().dow;
+  sel.innerHTML = FULL_DAY_NAMES.map((n, i) => `<option value="${i}" ${i === cur ? 'selected' : ''}>${n}</option>`).join('');
+}
 
 function ordinal(n) { const s = ['th','st','nd','rd']; const v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); }
 
@@ -4744,8 +4872,8 @@ function isEditMode() { return appEditMode; }
 function editOnly(html) { return appEditMode ? html : ''; }
 
 /* Sheets that add or change things. Leaving Edit closes them unsaved. */
-const EDIT_SHEET_IDS = ['income-add-modal', 'bill-edit-modal', 'random-expense-modal', 'deposit-modal', 'event-modal',
-  'shift-modal', 'syllabus-modal', 'due-soon-modal', 'chores-modal', 'reschedule-modal', 'sched-modal', 'lk-sheet'];
+const EDIT_SHEET_IDS = ['income-add-modal', 'bill-edit-modal', 'random-expense-modal', 'deposit-modal',
+  'due-soon-modal', 'lk-sheet'];
 
 function updateModeToggle() {
   document.getElementById('mode-view')?.setAttribute('aria-pressed', String(!appEditMode));
@@ -4791,16 +4919,15 @@ function setAppMode(mode) {
    received ticks are not on this list. */
 const EDIT_ONLY_ACTIONS = [
   // To-dos, plans and the calendar
-  'addTodoForDate', 'deleteTodoForDate', 'openEventModal', 'saveEvent', 'deleteEventEdit',
-  'openShiftImportModal', 'saveBulkShifts', 'openSchoolTimeModal', 'openSyllabusImportModal', 'saveSyllabusImport',
-  'openChoresModal', 'openReschedule', 'applyReschedule',
-  // Scheduler (batch entry) and the event icon grid
-  'startSchedulerBatch', 'resumeScheduler', 'schedConfirm', 'schedSkip', 'schedAnswer', 'schedPickIcon',
-  'schedStartEdit', 'schedSaveEdit', 'schedPickConflict', 'schedPickSlot', 'toggleEventIcon', 'clearEventIcons',
+  // (Not here, so they work in View mode: the Scheduler bot, Work shifts, School,
+  // Appointment, Chores and Reschedule buttons on Calendar, and what they save.)
+  'addTodoForDate', 'deleteTodoForDate', 'deleteEventEdit',
+  // The event icon grid
+  'toggleEventIcon', 'clearEventIcons',
   // Routines, school and chores
   'setRoutineEditing', 'addRoutineStep', 'removeRoutineStep', 'updateRoutineStep', 'updateRoutineStart', 'resetRoutineSetup',
   'addSchoolTask', 'finishAcademicClass', 'openDueSoonEdit', 'saveDueSoonEdit', 'deleteDueSoonItem',
-  'addCleaningTask', 'unassignCleaningTaskFromUI', 'openCleaningAssignPicker', 'pickCleaningDay',
+  'addCleaningTask', 'unassignCleaningTaskFromUI',
   // Money
   'openBillEditModal', 'saveBillEdit', 'deleteBillEdit', 'setBillCard', 'onBillToCardDragStart', 'onBillToCardDrop',
   'openIncomeAddModal', 'saveIncomeAdd', 'updateIncomeSource', 'removeIncomeSource',
@@ -5380,7 +5507,7 @@ function paycheckOtherExtras(instance) {
 /* Home: the day at a glance, with What to do when at the top under the
    greeting. Sections that fold up work like the Routines page. */
 /* Dropdowns always start closed on every load (nothing is saved between visits). */
-const homeOpenState = { todo: false, bills: false, week: false, notes: false };
+const homeOpenState = { todo: false, bills: false, week: false, notes: false, whenever: false };
 function getHomeOpen() { return homeOpenState; }
 function toggleHomeSection(id) {
   const open = getHomeOpen();
@@ -5420,11 +5547,14 @@ function renderHome() {
     html += buildHomeShotReminder(dk, false);
     html += homeSection('everything', 'Everything else', '', buildTodayTodoBody(dk).html + buildTodayTimeList(dk) + buildTodayNotesCard(dk), 'todayTab');
   } else {
+    html += buildHomeDayBars();
     html += buildTodayTimeList(dk);
     html += buildHomeHomework(dk);
     html += buildHomeFreeTimes(dk);
+    html += buildHomePayHours();
     html += mode === 'morning' ? buildHomeMorning(dk) : mode === 'day' ? buildHomeDay(dk) : buildHomeEvening(dk);
     html += buildHomeShotReminder(dk);
+    html += buildHomeCatchUp(dk);
     html += buildHomeBillsToCheck(dk);
     html += buildHomeCruiseButton();
     if (isEditMode()) {
@@ -5442,13 +5572,13 @@ function renderHome() {
    under the date steps to the next mode until the next switch time. The
    override, skipped routine steps and "Show full list" live in memory
    only and reset on reload. */
-const HOME_MORNING_START = 4 * 60;   // 4:00 AM
-const HOME_DAY_START = 13 * 60;      // 1:00 PM
-const HOME_EVENING_START = 20 * 60;  // 8:00 PM
+let HOME_MORNING_START = 15 * 60;       // waking up for the overnight shift
+let HOME_DAY_START = 17 * 60 + 30;      // 5:30 PM
+let HOME_EVENING_START = 19 * 60 + 30;  // 7:30 PM, getting ready for work (all follow Routine times in Settings)
 /* Shortest gap listed under Open time today, and where the day ends
    when there's no evening routine block. */
 const HOME_OPEN_TIME_MIN = 15;
-const HOME_DAY_END_FALLBACK = 21 * 60;
+const HOME_DAY_END_FALLBACK = 22 * 60;
 /* Events that count as the day having started, and as commitments. */
 const HOME_TIMED_TYPES = ['work', 'academic', 'appointment'];
 const HOME_COMMITMENT_TYPES = ['work', 'appointment'];
@@ -5491,6 +5621,140 @@ function homeModeLabelHtml(mode) {
   return `<div class="page-date" role="button" tabindex="0" aria-label="Showing ${HOME_MODE_LABELS[mode]} until ${time}. Tap to switch"
     onclick="cycleHomeMode()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cycleHomeMode()}">${HOME_MODE_LABELS[mode]} · until ${time}</div>`;
 }
+
+/* ── Time cues ──
+   Short, visual chips instead of sentences. A chip on each timeline row
+   counts down to it ("2h 15m"), shrinks as the current block runs out,
+   and counts to the leave time first when there's a commute. Two thin
+   bars on Home show awake time left and time until work. Everything
+   redraws in place once a minute, with no page re-render. */
+const CUE_ICONS = {
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+  leave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><polyline points="13 6 19 12 13 18"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  work: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
+};
+function cueDur(m) {
+  m = Math.max(0, Math.ceil(m));
+  const h = Math.floor(m / 60), r = m % 60;
+  return h ? (r ? `${h}h ${r}m` : `${h}h`) : `${r}m`;
+}
+/* One chip: start/end/leave in minutes (end may pass 1440 for overnight). */
+function cueChipFor(start, end, leave, now) {
+  const attrs = `data-s="${start}" data-e="${end === null ? '' : end}" data-l="${leave === null ? '' : leave}"`;
+  if (leave !== null && now < leave) return `<span class="cue-chip leave" ${attrs}>${CUE_ICONS.leave}${cueDur(leave - now)}</span>`;
+  if (now < start) return `<span class="cue-chip soon" ${attrs}>${CUE_ICONS.clock}${cueDur(start - now)}</span>`;
+  if (end !== null && now < end) {
+    const pct = Math.max(0, Math.min(100, ((end - now) / (end - start)) * 100));
+    return `<span class="cue-chip now" ${attrs}><i style="width:${pct.toFixed(0)}%"></i><b>${cueDur(end - now)}</b></span>`;
+  }
+  return '';
+}
+function cueChipHtml(b, now) {
+  if (!b.time) return '';
+  const start = timeToMinutes(b.time);
+  let end = null;
+  if (b.end && b.end !== b.time) {
+    end = timeToMinutes(b.end);
+    if (end < start) end += 1440;
+  }
+  const leave = typeof b.leaveAt === 'number' ? b.leaveAt : null;
+  return cueChipFor(start, end, leave, now);
+}
+/* Home: awake-time bar and work bar, both shrinking. */
+function buildHomeDayBars() {
+  const now = nowMinutes();
+  const sleepS = timeToMinutes(SLEEP_START), sleepE = timeToMinutes(SLEEP_END);
+  const bar = (cls, icon, pct, text) => `<div class="day-bar ${cls}"><span class="day-bar-icon">${icon}</span><span class="day-bar-track"><i style="width:${Math.max(0, Math.min(100, pct)).toFixed(1)}%"></i></span><span class="day-bar-text">${text}</span></div>`;
+  let html = '';
+  if (now >= sleepS && now < sleepE) {
+    html += bar('awake asleep', CUE_ICONS.moon, 100, cueDur(sleepE - now));
+  } else {
+    const t = now >= sleepE ? now : now + 1440;
+    const len = sleepS + 1440 - sleepE;
+    html += bar('awake', CUE_ICONS.sun, ((len - (t - sleepE)) / len) * 100, cueDur(len - (t - sleepE)));
+  }
+  const works = getScheduleBlocksForDate(todayKey()).filter(b => b.type === 'work' && !b.allDay && b.time).map(b => {
+    const start = timeToMinutes(b.time);
+    let end = b.end && b.end !== b.time ? timeToMinutes(b.end) : start + 1;
+    if (end < start) end += 1440;
+    return { start, end };
+  }).sort((a, b) => a.start - b.start);
+  const active = works.find(w => now >= w.start && now < w.end);
+  const next = works.find(w => w.start > now);
+  if (active) {
+    html += bar('work on', CUE_ICONS.work, ((active.end - now) / (active.end - active.start)) * 100, cueDur(active.end - now));
+  } else if (next) {
+    const span = Math.max(1, next.start - Math.min(sleepE, next.start - 1));
+    const pct = now >= sleepS && now < sleepE ? 100 : ((next.start - now) / span) * 100;
+    html += bar('work', CUE_ICONS.work, pct, cueDur(next.start - now));
+  }
+  return html ? `<div class="day-bars" id="day-bars" aria-label="Time left today">${html}</div>` : '';
+}
+function cueTick() {
+  if (document.hidden) return;
+  const now = nowMinutes();
+  document.querySelectorAll('.cue-chip').forEach(el => {
+    const n = v => (v === '' ? null : Number(v));
+    const html = cueChipFor(Number(el.dataset.s), n(el.dataset.e), n(el.dataset.l), now);
+    if (!html) { el.remove(); return; }
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    el.replaceWith(tmp.firstChild);
+  });
+  const bars = document.getElementById('day-bars');
+  if (bars && currentTab === 'home') {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = buildHomeDayBars();
+    if (tmp.firstChild) bars.replaceWith(tmp.firstChild); else bars.remove();
+  }
+}
+setInterval(cueTick, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) cueTick(); });
+
+/* ── Whenever tray (forgiving catch-up) ──
+   Unchecked to-dos from the last two weeks wait here, quietly: no red,
+   no "overdue". Tick one off where it sits, or send them all to today. */
+const CATCHUP_DAYS = 14;
+function catchUpItems(dk) {
+  const out = [];
+  for (let i = 1; i <= CATCHUP_DAYS; i++) {
+    const d = addDays(dateFromKey(dk), -i);
+    const key = localDateKey(d);
+    getTodosForDate(key).forEach(t => { if (t && !t.done && t.title) out.push({ key, id: t.id, title: t.title, day: d.toLocaleDateString('en-US', { weekday: 'short' }) }); });
+  }
+  return out;
+}
+function moveCatchUpToToday() {
+  const dk = todayKey();
+  const items = catchUpItems(dk);
+  if (!items.length) return;
+  const today = getTodosForDate(dk);
+  const byDay = {};
+  items.forEach((it, n) => {
+    byDay[it.key] = byDay[it.key] || getTodosForDate(it.key);
+    const i = byDay[it.key].findIndex(x => x.id === it.id);
+    if (i < 0) return;
+    const [t] = byDay[it.key].splice(i, 1);
+    today.push({ ...t, id: 'td' + Date.now() + '-' + n, done: false });
+  });
+  Object.keys(byDay).forEach(k => saveTodosForDate(k, byDay[k]));
+  saveTodosForDate(dk, today);
+  renderActivePage();
+}
+function buildHomeCatchUp(dk) {
+  const items = catchUpItems(dk);
+  if (!items.length) return '';
+  const rows = items.map(it => todoRowHtml({
+    title: it.title, done: false, meta: it.day,
+    toggle: `toggleTodoForDate('${attr(it.key)}','${attr(it.id)}');renderActivePage()`,
+    remove: isEditMode() ? `deleteTodoForDate('${attr(it.key)}','${attr(it.id)}');renderActivePage()` : '',
+  })).join('');
+  const move = `<button class="catchup-move" type="button" onclick="moveCatchUpToToday()" aria-label="Move all ${items.length} to today">${CUE_ICONS.leave}<span>${items.length}</span></button>`;
+  return homeSection('whenever', `Whenever <span class="catchup-count">${items.length}</span>`, '', `<div class="catchup-body">${rows}${move}</div>`);
+}
+
 /* Every minute (and on coming back to the app): redraw Home if the mode or
    the day changed, unless something on Home is being typed in. */
 function homeModeTick() {
@@ -5574,8 +5838,8 @@ function buildHomeHomework(dk) {
 const FREE_TIME_MIN_MINUTES = 30;
 function freeTimesForDate(dk) {
   const blocks = homeTimedBlocks(dk);
-  const sleep = blocks.find(b => b.blockKey === 'sleep');
-  const dayEnd = sleep ? timeToMinutes(sleep.time) : 23 * 60;
+  const shiftStarts = blocks.filter(b => b.source === 'event' && b.type === 'work' && timeToMinutes(b.time) > MORNING_ROUTINE_START).map(b => timeToMinutes(b.time));
+  const dayEnd = shiftStarts.length ? Math.min(...shiftStarts) : OVERNIGHT_DAY_END;
   let t = MORNING_ROUTINE_START;
   if (dk === todayKey()) t = Math.max(t, Math.ceil(nowMinutes() / 5) * 5);
   const busy = blocks.filter(b => b.blockKey !== 'sleep').map(homeBlockSpan).filter(sp => sp.hasEnd).sort((a, b) => a.start - b.start);
@@ -5597,12 +5861,12 @@ function homeIconCard(extraClass, iconHtml, bodyHtml) {
 function buildHomeFreeTimes(dk) {
   const free = freeTimesForDate(dk);
   const total = free.reduce((sum, f) => sum + f.e - f.s, 0);
-  const rows = free.map(f => `<div class="day-todo-row free-time-row">
+  const rows = free.map(f => `<div class="day-todo-row todo-row free-time-row">
       <span class="day-todo-text">${esc(shortTimeRange(f.s, f.e))}</span>
       <span class="todo-meta">${esc(minutesLabel(f.e - f.s))}</span>
     </div>`).join('');
   const head = total ? `<div class="home-icon-card-total">${esc(minutesLabel(total))} total</div>` : '';
-  return homeIconCard('home-free-card', `${themeIcon('freeTime', 'title-icon title-icon-lg')}<span class="sr-only">Free time today</span>`, head + (rows || '<div class="day-panel-empty">No open stretches left today.</div>'));
+  return homeIconCard('home-free-card home-icon-card-center', `${themeIcon('freeTime', 'title-icon title-icon-lg title-icon-xl')}<span class="sr-only">Free time today</span>`, head + (rows || '<div class="day-panel-empty">No open stretches left today.</div>'));
 }
 
 /* One routine step at a time: Done checks it off, Skip shows the next one
@@ -5722,7 +5986,7 @@ function buildHomeEvening(dk) {
   if (!afterMidnight) {
     const wins = getTodayTodoGroups(dk).flatMap(g => g.rows).concat(homeTodoRows(dk)).filter(r => r.done);
     if (wins.length) html += homeRowsCard("Today's wins", wins, false, 'wins');
-    html += buildHomeCommitmentLine('Tomorrow', localDateKey(addDays(dateFromKey(dk), 1)));
+    html += buildHomeCommitmentLine('Tonight', dk, now) || buildHomeCommitmentLine('Tomorrow', localDateKey(addDays(dateFromKey(dk), 1)));
   } else {
     html += buildHomeCommitmentLine('Later today', dk, now);
   }
@@ -5817,10 +6081,8 @@ function buildHomeBillsToCheck(dk) {
     meta: `${localDateKey(date) === dk ? 'Due today' : `Due ${formatShortDate(date)}`} · ${formatMoney(Number(b.amount || 0))}`,
     toggle: `toggleBill('${attr(b.key)}','${localDateKey(date)}',true);renderActivePage()`,
   })).join('');
-  return `<div class="card theme-card home-bills-card">
-    <div class="card-title-row"><div class="card-title">${themeIcon('billsToCheck', 'title-icon title-icon-lg')}<span class="sr-only">Bills to check</span>${urgentPair('Due today or overdue')}</div><span class="due-list-left">${formatMoney(total)}</span></div>
-    ${list}
-  </div>`;
+  return homeIconCard('home-bills-card home-icon-card-center', `${themeIcon('billsToCheck', 'title-icon title-icon-lg title-icon-xl')}<span class="sr-only">Bills to check</span>`,
+    `<div class="home-icon-card-total">${esc(formatMoney(total))} total</div>${list}`);
 }
 
 /* The To do card's add box on its own. */
@@ -5885,7 +6147,7 @@ function renderCalendar() {
   const accent = holidayAccentHtml();
   if (accent) html = html.replace('One day at a time.</div>', `One day at a time.${accent}</div>`);
   html += homeSection('week', 'This week', '', buildScheduleSection());
-  if (isEditMode()) html += buildCalendarActions();
+  html += buildCalendarActions(); // Scheduler bot and schedule buttons stay on in View mode
   html += buildMonthCalendar();
   html += buildDueListCard(getScheduleWeekStart());
   document.getElementById('page-calendar').innerHTML = html;
@@ -6055,15 +6317,16 @@ function buildTodayTimeList(dateKey) {
     const isFocus = idx === focusIdx;
     const state = [isFocus ? 'focus' : '', end <= now && !isFocus ? 'past' : ''].filter(Boolean).join(' ');
     const rowId = timeRowId(b);
-    const opens = timeRowHasDetails(b, dateKey);
-    const open = opens && timeRowOpen.has(rowId);
+    const opens = false; // plain rows: nothing opens
+    const open = false;
     const tap = opens ? ` role="button" tabindex="0" aria-expanded="${open}"
       onclick="toggleTimeRow(this, ${jsArg(rowId)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTimeRow(this, ${jsArg(rowId)})}"` : '';
     html += `<div class="time-row ${state}${open ? ' open' : ''}" style="--block-color:${evColor(b.type)}"${tap}>
       <div class="time-row-time">${formatTime(b.time)}${hasEnd ? `<small>${formatTime(b.end)}</small>` : ''}</div>
       ${timeRowIconHtml(b, dateKey, end <= now && !isFocus)}
       <div class="time-row-main">
-        <div class="time-row-title">${esc(b.title)}${isFocus ? `<span class="time-row-now">${focusLabel}</span>` : ''}</div>
+        <div class="time-row-title">${esc(b.title)}${isFocus ? `<span class="time-row-now">${focusLabel}</span>` : ''}${now > -1 ? cueChipHtml(b, now) : ''}</div>
+        ${b.leaveAt != null ? `<div class="cue-leave">${CUE_ICONS.leave}${esc(formatTime(minutesToClock(b.leaveAt)))}</div>` : ''}
         ${b.detail ? `<div class="time-row-detail">${esc(b.detail)}</div>` : ''}
         ${opens ? `<div class="time-row-more" onclick="event.stopPropagation()">${timeRowDetails(b, dateKey)}</div>` : ''}
       </div>
@@ -6116,9 +6379,7 @@ function toggleTimeRow(el, rowId) {
    routine steps, the weekly reset, school time, and plans with notes.
    Work, sleep and the shot are plain rows. */
 function timeRowHasDetails(b, dateKey) {
-  if (b.blockKey === 'morning' || b.blockKey === 'evening') return true;
-  if (b.source === 'reset') return true;
-  return true; // every timed row opens as a dropdown
+  return false; // What to do when has no dropdowns; rows are plain
 }
 
 /* What a row shows when it's opened. */
@@ -6412,15 +6673,15 @@ function nowMinutes() {
   return n.getHours() * 60 + n.getMinutes();
 }
 
-/* Morning routine is fixed at 6:00–8:00 AM. Evening routine starts at its
+/* Morning routine follows Settings → Routine times. Evening routine starts at its
    set time, or once a plan running over it ends
    (adaptEveningRoutineBlockForDate), and lasts as long as its steps. */
 
 function getBaseScheduleBlocks(dayOfWeek, dateKey = null) {
   return [
     { blockKey: 'morning', time: minutesToClock(MORNING_ROUTINE_START), end: minutesToClock(MORNING_ROUTINE_END), title: 'Morning Routine', type: 'routine', editable: false },
-    { blockKey: 'evening', time: minutesToClock(EVENING_ROUTINE_START), end: minutesToClock(EVENING_ROUTINE_START + routineMinutes(EVENING_ITEMS)), title: 'Evening Routine', type: 'routine' },
-    { blockKey: 'sleep', time: '23:00', end: '23:59', title: 'Sleep', type: 'sleep' },
+    { blockKey: 'evening', time: minutesToClock(EVENING_ROUTINE_START), end: minutesToClock(EVENING_ROUTINE_END !== null ? EVENING_ROUTINE_END : EVENING_ROUTINE_START + routineMinutes(EVENING_ITEMS)), title: 'Evening Routine', type: 'routine' },
+    { blockKey: 'sleep', time: SLEEP_START, end: SLEEP_END, title: 'Sleep', type: 'sleep' },
   ];
 }
 
@@ -6722,12 +6983,23 @@ function getScheduleBlocksForDate(dateKey, events = getEvents()) {
     // Appointments with a commute start when it's time to leave, so you
     // arrive 10 minutes early.
     const commute = Number(ev.commute) || 0;
-    if (commute > 0 && ev.start && !ev.allDay) {
+    // A work shift keeps its real start (hours count from it); the leave
+    // time shows as a small chip on its row instead.
+    if (commute > 0 && ev.start && !ev.allDay && ev.type === 'work') {
+      block.leaveAt = Math.max(0, timeToMinutes(ev.start) - commute - APPOINTMENT_EARLY_MINUTES);
+    } else if (commute > 0 && ev.start && !ev.allDay) {
       const leave = Math.max(0, timeToMinutes(ev.start) - commute - APPOINTMENT_EARLY_MINUTES);
       block.time = minutesToClock(leave);
       block.detail = [`Leave by ${formatTime(block.time)} · appointment at ${formatTime(ev.start)}`, ev.detail].filter(Boolean).join(' · ');
     }
     blocks.push(block);
+  });
+
+  // An overnight shift (ends before it starts) carries into the next morning.
+  getEventsForDateFromList(localDateKey(addDays(viewDate, -1)), events).forEach(ev => {
+    if (ev.type !== 'work' || ev.allDay || !ev.start || !ev.end) return;
+    if (timeToMinutes(ev.end) >= timeToMinutes(ev.start)) return;
+    blocks.push({ id: `${ev.id}-cont`, source: 'event-cont', time: '00:00', end: ev.end, title: ev.title, type: 'work', detail: 'Overnight shift from last night' });
   });
 
   const evening = blocks.findIndex(b => b.blockKey === 'evening');
@@ -6803,8 +7075,8 @@ function getShotBlockForDate(dateKey) {
   return {
     id: `shot-${dateKey}`,
     source: 'shot',
-    time: '08:00',
-    end: '08:00',
+    time: '16:00',
+    end: '16:00',
     title: SHOT_LABEL,
     type: 'health',
     detail: status === 'done' ? 'Done' : status === 'skipped' ? 'Skipped' : '',
@@ -6838,11 +7110,9 @@ function skipShot(dateKey) { setShotStatus(dateKey, 'skipped'); }
 /* Shot days from SHOT_REMINDERS_FROM through today that are still open. */
 function openShotDates(dk = todayKey()) {
   const out = [];
-  let d = dateFromKey(SHOT_REMINDERS_FROM);
-  while (d.getDay() !== SHOT_DOW) d = addDays(d, 1);
-  for (; localDateKey(d) <= dk; d = addDays(d, 7)) {
+  for (let d = dateFromKey(SHOT_REMINDERS_FROM); localDateKey(d) <= dk; d = addDays(d, 1)) {
     const k = localDateKey(d);
-    if (shotStatus(k) === 'open') out.push(k);
+    if (isShotDay(d) && shotStatus(k) === 'open') out.push(k);
   }
   return out;
 }
@@ -7409,7 +7679,7 @@ function buildCollapseSection(id, title, sub, isOpen, content, icon = '') {
 }
 
 function routineTimeRangeLabel(block) {
-  if (!block) return '6:00 AM - 7:00 AM';
+  if (!block) return `${formatTime(minutesToClock(MORNING_ROUTINE_START))} - ${formatTime(minutesToClock(MORNING_ROUTINE_END))}`;
   if (!block.end || block.end === block.time) return formatTime(block.time);
   return `${formatTime(block.time)} - ${formatTime(block.end)}`;
 }
@@ -7458,7 +7728,7 @@ function renderRoutines() {
 
   html += buildCollapseSection('morning', 'Morning Routine', morningRoutineSub(mDone, morningItems.length, morningBlock), routineOpenState.morning,
     (routineEditing.morning && isEditMode() ? buildRoutineEditor('morning') :
-    `<div class="edit-hint routine-auto-hint">Set for 6:00–8:00 AM every day, for now.</div>` +
+    `<div class="edit-hint routine-auto-hint">Set for ${formatTime(minutesToClock(MORNING_ROUTINE_START))}–${formatTime(minutesToClock(MORNING_ROUTINE_END))} every day (after sleep, before the overnight shift).</div>` +
     ring(mDone, morningItems.length) + buildRoutineChecklist('morning', morningItems, morn, morningBlock) + routineEditButton('morning')),
     'morning'
   );
@@ -7714,7 +7984,7 @@ function buildWeeklyResetContent() {
   const r = getWeeklyReset();
   return `<div class="check-item ${r.meds ? 'checked' : ''}" onclick="toggleWeeklyResetMeds()">
       <div class="check-box">${checkSvg()}</div>
-      <div style="flex:1"><div class="check-label">Reload and prep meds for the week</div><div class="check-detail">Fill the pill organizer · check there's enough for Friday's shot</div></div>
+      <div style="flex:1"><div class="check-label">Reload and prep meds for the week</div><div class="check-detail">Fill the pill organizer · check there's enough for ${shotDayName()}'s shot</div></div>
     </div>
     ${buildWeeklyResetCareExtras()}
     <div class="reset-journal">
@@ -8977,6 +9247,7 @@ function incomeOccurrencesForMonth(monthDate = getBillMonthDate()) {
       while (d < start) d = addDays(d, step);
       while (d <= end) {
         const dateKey = localDateKey(d);
+        if (src.startDate && dateKey < src.startDate) { d = addDays(d, step); continue; }
         const received = isIncomeReceived(src.id, dateKey);
         entries.push({ id: incomeOccurrenceId(src, dateKey), sourceId: src.id, accountId: src.accountId, date: new Date(d), dateKey, label: src.name, amount: Number(src.amount), cadence: src.schedule, received, status: received ? 'Received income' : 'Expected income' });
         d = addDays(d, step);
@@ -8984,6 +9255,7 @@ function incomeOccurrencesForMonth(monthDate = getBillMonthDate()) {
     } else {
       const d = clampMonthDate(monthDate, src.day || 1);
       const dateKey = localDateKey(d);
+      if (src.startDate && dateKey < src.startDate) return;
       const received = isIncomeReceived(src.id, dateKey);
       entries.push({ id: incomeOccurrenceId(src, dateKey), sourceId: src.id, accountId: src.accountId, date: d, dateKey, label: src.name, amount: Number(src.amount), cadence: 'monthly', received, status: received ? 'Received income' : 'Expected income' });
     }
@@ -9030,6 +9302,8 @@ function updateIncomeSource(id, field, value) {
     if ((value === 'biweekly' || value === 'weekly') && !src.lastDate) src.lastDate = todayKey();
   }
   else src[field] = value;
+  // A source added with a start date keeps it in step with its payday.
+  if (field === 'lastDate' && src.startDate !== undefined && /^\d{4}-\d{2}-\d{2}$/.test(value || '')) src.startDate = value;
   saveIncomeSources(sources);
 }
 
@@ -10974,6 +11248,8 @@ function renderMoneyIncome() {
       <div style="font-family:var(--font-display);font-size:26px;color:var(--espresso);font-weight:800;">${formatMoney(totalMonthly)}</div></div>`;
   }
 
+  html += payHoursDetailHtml();
+
   const paydays = incomeOccurrencesForMonth(billMonth);
   if (paydays.length) {
     html += `<div class="card theme-card" style="margin-top:14px;">
@@ -11003,6 +11279,81 @@ function renderMoneyIncome() {
   </div>`;
 
   return html;
+}
+
+
+/* ── Expected pay-period hours ──
+   A pay period runs Saturday 12:00 AM to Friday 11:59 PM. Hours come from
+   the work shifts on the calendar. An overnight shift (10 PM – 7 AM) is
+   split at midnight, so a Friday shift counts 2 hours in the period that
+   ends that night and the rest in the next. The unpaid lunch is always at
+   2:00 AM and comes off the hours. */
+const UNPAID_LUNCH_START = 2 * 60;
+const UNPAID_LUNCH_MINUTES = 60;
+function workSegments(ev) {
+  if (!ev || ev.type !== 'work' || ev.allDay || !ev.start) return [];
+  const s = timeToMinutes(ev.start);
+  const e = ev.end ? timeToMinutes(ev.end) : s;
+  if (e === s) return [];
+  const raw = e > s ? [{ off: 0, s, e }] : [{ off: 0, s, e: 1440 }, { off: 1, s: 0, e }];
+  const ls0 = UNPAID_LUNCH_START, le = UNPAID_LUNCH_START + UNPAID_LUNCH_MINUTES;
+  return raw.map(g => ({ ...g, min: Math.max(0, g.e - g.s - Math.max(0, Math.min(g.e, le) - Math.max(g.s, ls0))) }));
+}
+/* Paid minutes that fall on one calendar day, and how many of a day's
+   own shifts carry past midnight into the next day. */
+function workMinutesOnDate(dk, events) {
+  const prev = localDateKey(addDays(dateFromKey(dk), -1));
+  let own = 0, spill = 0, carried = 0;
+  getEventsForDateFromList(dk, events).forEach(ev => workSegments(ev).forEach(g => {
+    if (g.off === 0) own += g.min; else spill += g.min;
+  }));
+  getEventsForDateFromList(prev, events).forEach(ev => workSegments(ev).forEach(g => { if (g.off === 1) carried += g.min; }));
+  return { min: own + carried, toNext: spill };
+}
+function payPeriodStart(date = new Date()) {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  d.setDate(d.getDate() - ((d.getDay() + 1) % 7)); // back to Saturday
+  return d;
+}
+function payPeriodHours(startDate) {
+  const events = getEvents();
+  const days = [];
+  let total = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(startDate, i);
+    const w = workMinutesOnDate(localDateKey(d), events);
+    days.push({ date: d, min: w.min, toNext: w.toNext });
+    total += w.min;
+  }
+  return { start: startDate, end: addDays(startDate, 6), days, total };
+}
+function hoursText(min) {
+  const h = Math.round(min / 6) / 10;
+  return `${h} hr${h === 1 ? '' : 's'}`;
+}
+function payPeriodLabel(p) { return `${formatShortDate(p.start)} – ${formatShortDate(p.end)}`; }
+/* Home: a small summary of this pay period and the next. */
+function buildHomePayHours() {
+  const cur = payPeriodHours(payPeriodStart());
+  const next = payPeriodHours(addDays(cur.start, 7));
+  if (!cur.total && !next.total) return '';
+  const row = (label, p) => `<div class="day-todo-row todo-row"><span class="day-todo-text">${esc(label)}<span class="todo-meta"> · ${esc(payPeriodLabel(p))}</span></span><span class="todo-meta">${esc(hoursText(p.total))}</span></div>`;
+  return homeIconCard('home-pay-card home-icon-card-center', `${themeIcon('work', 'title-icon title-icon-lg')}<span class="sr-only">Expected pay period hours</span>`,
+    row('This pay period', cur) + row('Next pay period', next));
+}
+/* Money > Income: the full detail, day by day. */
+function payHoursDetailHtml() {
+  const cur = payPeriodHours(payPeriodStart());
+  const periods = [['This pay period', cur], ['Next pay period', payPeriodHours(addDays(cur.start, 7))]];
+  const body = periods.map(([label, p]) => `<div class="cruise-sub">${esc(label)} <span class="cruise-note">${esc(payPeriodLabel(p))}</span></div>
+    ${p.days.map((d, i) => `<div class="day-todo-row todo-row"><span class="day-todo-text">${esc(d.date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }))}</span>
+      <span class="todo-meta">${d.min ? esc(hoursText(d.min)) : '—'}${i === 6 && d.toNext ? ` · +${esc(hoursText(d.toNext))} counts next period` : ''}</span></div>`).join('')}
+    <div class="day-todo-row todo-row"><span class="day-todo-text"><b>Total expected</b></span><span class="todo-meta"><b>${esc(hoursText(p.total))}</b></span></div>`).join('');
+  return `<div class="card theme-card" style="margin-top:14px;">
+    <div class="card-title">Expected hours</div>
+    <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">Pay periods run Saturday 12:00 AM to Friday 11:59 PM. From the work shifts on your calendar, with the unpaid ${UNPAID_LUNCH_MINUTES}-minute lunch at ${esc(formatTime(minutesToClock(UNPAID_LUNCH_START)))} taken out. An overnight shift splits at midnight.</div>
+    ${body}
+  </div>`;
 }
 
 let incomeAddSchedule = 'monthly';
@@ -11048,8 +11399,14 @@ function saveIncomeAdd() {
   };
   if (incomeAddSchedule === 'monthly') {
     src.day = Math.max(1, Math.min(31, parseInt(document.getElementById('income-add-day').value) || 1));
+    // First payday: the next time that day of the month comes around (today counts).
+    const now = new Date();
+    let first = clampMonthDate(new Date(now.getFullYear(), now.getMonth(), 1), src.day);
+    if (localDateKey(first) < todayKey()) first = clampMonthDate(new Date(now.getFullYear(), now.getMonth() + 1, 1), src.day);
+    src.startDate = localDateKey(first);
   } else {
     src.lastDate = document.getElementById('income-add-lastdate').value || todayKey();
+    src.startDate = src.lastDate; // nothing is filled in before the first payday
   }
   sources.push(src);
   saveIncomeSources(sources);
@@ -11239,7 +11596,7 @@ function showEventTypeFields() {
   document.getElementById('ev-allday').parentElement.style.display = custom ? 'none' : '';
   document.getElementById('ev-times').style.display = allDay ? 'none' : 'flex';
   document.getElementById('ev-recurring-wrap').style.display = (evType === 'work' || evType === 'academic') && !custom ? 'block' : 'none';
-  document.getElementById('ev-commute-wrap').style.display = evType === 'appointment' && !custom ? 'block' : 'none';
+  document.getElementById('ev-commute-wrap').style.display = (evType === 'appointment' || evType === 'work') && !custom ? 'block' : 'none';
   document.getElementById('ev-for-wrap').style.display = evType === 'academic' && !custom ? 'block' : 'none';
   document.getElementById('ev-title').placeholder = evType === 'academic' ? 'e.g. Group meeting' : 'e.g. Dentist';
 }
@@ -11300,7 +11657,7 @@ function saveEvent() {
   if (previousEvent?.skipDates) ev.skipDates = previousEvent.skipDates;
   if (previousEvent?.movedFrom) ev.movedFrom = previousEvent.movedFrom;
   const commute = parseInt(document.getElementById('ev-commute').value, 10);
-  if (evType === 'appointment' && commute > 0) ev.commute = commute;
+  if ((evType === 'appointment' || evType === 'work') && commute > 0) ev.commute = commute;
   if ((evType === 'work' || evType === 'academic') && evRecurDays.length > 0) {
     ev.recurring = true;
     ev.recurDays = evRecurDays;
@@ -11360,6 +11717,8 @@ function openSettings() {
   const toggle = document.getElementById('theme-toggle');
   if (toggle) toggle.checked = document.documentElement.getAttribute('data-theme') === 'dark';
   fillBirthdaySettings();
+  fillShotDaySettings();
+  fillRoutineTimeSettings();
   applyPalette();
   document.getElementById('settings-panel').classList.add('open');
 }
@@ -12196,8 +12555,8 @@ function addCruisePayment() {
   const plan = getCruisePlan();
   openRandomExpenseModal(null, todayKey());
   const f = plan ? cruiseFigures(plan) : null;
-  document.getElementById('rand-exp-name').value = 'Cruise payment';
-  if (f?.next) document.getElementById('rand-exp-amount').value = f.next.needed.toFixed(2);
+  document.getElementById('rand-exp-name').value = 'Cruise fund payment';
+  if (f?.next) document.getElementById('rand-exp-amount').value = f.next.needed.toFixed(2); // change it if you can only pay part
   document.getElementById('rand-exp-cruise').checked = true;
   randomExpenseOpenedWith = readRandomExpenseForm();
 }
@@ -12253,11 +12612,38 @@ function cruiseFigures(plan) {
     m.covered = paid >= cum - 0.004;
     if (!next && !m.covered) next = { m, needed: money2(cum - paid) };
   });
+  /* Catching up: what should be paid by the last month already past due
+     is "expected". Any gap is spread evenly over the months still ahead,
+     so each of them goes up to get back on track. Extra paid beyond what
+     was expected counts toward the months ahead in order. */
+  const today = todayKey();
+  const pastDue = milestones.filter(m => m.due && m.due < today);
+  const expected = pastDue.length ? pastDue[pastDue.length - 1].through : 0;
+  const shortfall = money2(Math.max(0, expected - paid));
+  const ahead = milestones.filter(m => !(m.due && m.due < today));
+  pastDue.forEach(m => { m.target = Number(m.amount || 0); m.extra = 0; m.needed = m.covered ? 0 : money2(Math.max(0, m.through - paid)); });
+  let credit = money2(Math.max(0, paid - expected));
+  let extraLeft = shortfall;
+  ahead.forEach((m, i) => {
+    const left = ahead.length - i;
+    const extra = left === 1 ? money2(extraLeft) : Math.ceil(shortfall / ahead.length * 100) / 100;
+    extraLeft = money2(extraLeft - extra);
+    m.extra = extra;
+    m.target = money2(Number(m.amount || 0) + extra);
+    const applied = Math.min(m.target, credit);
+    credit = money2(credit - applied);
+    m.needed = money2(m.target - applied);
+    m.covered = m.needed <= 0.004;
+  });
+  next = null;
+  const first = ahead.find(m => !m.covered);
+  if (first) next = { m: first, needed: first.needed, target: first.target, extra: first.extra };
+  else if (shortfall > 0) next = null;
   if (next) {
     next.paydays = cruisePaydaysThrough(plan.paySchedule, next.m.due);
     next.perPaycheck = next.paydays.length ? Math.ceil(next.needed / next.paydays.length * 100) / 100 : null;
   }
-  return { payments, paid, goal, remaining, milestones, next };
+  return { payments, paid, goal, remaining, milestones, next, expected, shortfall, monthsAhead: ahead.filter(m => !m.covered).length };
 }
 function cruiseDaysUntil(plan) {
   const to = plan.trip?.countdownTo || plan.trip?.startDate;
@@ -12310,9 +12696,16 @@ function cruiseSavingsHtml(plan, f) {
         ? `<div class="cruise-per">${formatMoney(n.perPaycheck)} per paycheck <span class="cruise-note">· ${n.paydays.length} payday${n.paydays.length === 1 ? '' : 's'} left through ${esc(cruiseLongDate(n.m.due))}</span></div>`
         : `<div class="cruise-per">No paydays left before it's due: ${formatMoney(n.needed)} due ${esc(cruiseLongDate(n.m.due))}</div>`;
     next = `<div class="cruise-next"><div class="cruise-fig-label">Next payment</div>
-      <div class="cruise-next-main">${esc(cruiseMonthLabel(n.m))} · ${formatMoney(n.m.amount)} · due ${esc(cruiseLongDate(n.m.due))}</div>
-      <div>Still needed for it: <b>${formatMoney(n.needed)}</b></div>${per}</div>`;
+      <div class="cruise-next-main">${esc(cruiseMonthLabel(n.m))} · ${formatMoney(n.target)} · due ${esc(cruiseLongDate(n.m.due))}</div>
+      ${n.extra > 0 ? `<div class="cruise-note">Usually ${formatMoney(n.m.amount)}; ${formatMoney(n.extra)} added to catch up.</div>` : ''}
+      <div>Still needed for it: <b>${formatMoney(n.needed)}</b></div>${per}
+      <div class="cruise-note">Can't pay the full amount? Log what you can. Whatever is left spreads evenly over the months before the cruise.</div></div>`;
+  } else if (f.shortfall > 0) {
+    next = `<div class="cruise-next"><div class="cruise-fig-label">Behind</div><div>${formatMoney(f.shortfall)} is past due and there are no months left to spread it over.</div></div>`;
   }
+  const track = f.shortfall > 0
+    ? `<div class="cruise-track behind"><b>Behind by ${formatMoney(f.shortfall)}.</b> Spread over the ${f.monthsAhead} month${f.monthsAhead === 1 ? '' : 's'} ahead.</div>`
+    : `<div class="cruise-track">On track.</div>`;
   const payRows = f.payments.map(e => `<div class="bill-row ${e.paid ? 'paid' : ''}">
       <button class="bill-check" onclick="toggleRandomExpensePaid('${attr(e.id)}',${!e.paid})" aria-label="${e.paid ? 'Mark not paid' : 'Mark paid'}: ${attr(e.name)}"><svg viewBox="0 0 12 12"><polyline points="2.5 6 5 8.5 9.5 3.5"/></svg></button>
       <div style="flex:1;min-width:0"><div class="bill-edit-name">${esc(e.name)}${e.paid ? ' <span class="bill-paid-tag">Paid</span>' : ''}</div><div class="bill-edit-detail">${esc(cruiseLongDate(e.date))}${e.paid ? '' : ' · not counted until paid'}</div></div>
@@ -12329,18 +12722,21 @@ function cruiseSavingsHtml(plan, f) {
       <span class="cruise-ms-month">${esc(cruiseMonthLabel(m))}</span>
       ${edit ? `<input class="modal-input cruise-ms-amt" type="number" min="0" step="0.01" value="${attr(m.amount)}" aria-label="Amount for ${attr(cruiseMonthLabel(m))}" onchange="setCruiseMilestone('${attr(m.id)}','amount',this.value)">
         <input class="modal-input cruise-ms-due" type="date" value="${attr(m.due)}" aria-label="Due date for ${attr(cruiseMonthLabel(m))}" onchange="setCruiseMilestone('${attr(m.id)}','dueDate',this.value)">`
-      : `<span class="cruise-ms-amt">${formatMoney(m.amount)}</span><span class="cruise-ms-due">due ${esc(cruiseLongDate(m.due))}</span>`}
+      : `<span class="cruise-ms-amt">${formatMoney(m.target ?? m.amount)}${m.extra > 0 ? '*' : ''}</span><span class="cruise-ms-due">due ${esc(cruiseLongDate(m.due))}</span>`}
       <span class="cruise-ms-state">${m.covered ? '✓' : ''}</span>
     </div>`).join('');
   return `<div class="card theme-card cruise-card">
-    <div class="card-title-row"><div class="card-title">Savings</div></div>
+    <div class="card-title-row"><div class="card-title">Cruise fund</div></div>
+    <div class="cruise-note">This is the money to hold yourself accountable for saving.</div>
+    ${track}
+    <div class="cruise-auto">Tammy's Pontoon Party is an automatic payment plan. Nothing to do there; it's not part of what you have to remember to save.</div>
     <div class="cruise-figs">${fig('Savings goal', f.goal, 'goal')}${fig('Paid', f.paid)}${fig('Remaining', f.remaining)}</div>
     ${edit ? `<div class="cruise-figs">${fig('Paid before tracking', Number(plan.paidBefore || 0), 'paidBefore')}</div>` : ''}
     ${next}
     ${payView}${payEdit}
     <div class="cruise-sub">Payments <span class="cruise-note">(on Money, marked for the cruise)</span></div>
     ${payRows || '<div class="day-panel-empty">No cruise payments yet.</div>'}
-    ${editOnly(`<button class="add-btn" type="button" style="margin-top:8px" onclick="addCruisePayment()">+ Add a cruise payment</button>`)}
+    ${editOnly(`<button class="add-btn" type="button" style="margin-top:8px" onclick="addCruisePayment()">+ Log a cruise payment (any amount)</button>`)}
     <details class="cruise-details-inline"><summary>Monthly milestones (${f.milestones.length})</summary>${milestones}</details>
   </div>`;
 }
